@@ -165,10 +165,10 @@ export function SearchForm({ value, onValueChange, onSubmit, placeholder, classN
   const t = useT()
   const label = placeholder ?? t("common.search")
   return (
-    <form role="search" className={className} onSubmit={(e) => { e.preventDefault(); onSubmit?.(value) }}>
+    <form role="search" aria-label={label} className={className} onSubmit={(e) => { e.preventDefault(); onSubmit?.(value) }}>
       <InputGroup>
         <InputGroupAddon><SearchIcon /></InputGroupAddon>
-        <InputGroupInput type="text" value={value} onChange={(e) => onValueChange(e.target.value)} placeholder={label} aria-label={label} />
+        <InputGroupInput type="search" className="[&::-webkit-search-cancel-button]:hidden" value={value} onChange={(e) => onValueChange(e.target.value)} placeholder={label} aria-label={label} />
         {value && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-xs" aria-label={t("common.clear")} onClick={() => onValueChange("")}><XIcon /></InputGroupButton></InputGroupAddon>}
       </InputGroup>
     </form>

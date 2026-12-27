@@ -99,7 +99,7 @@ export function ApprovalRequest({ title, description, decision, onApprove, onDen
       <div className="flex gap-2">
         <ShieldAlertIcon className="text-warning mt-0.5 size-4 shrink-0" aria-hidden />
         <div className="flex min-w-0 flex-col gap-0.5 text-sm">
-          <h3 id={id} className="font-medium">{title ?? t("ai.approvalTitle")}</h3>
+          <p id={id} className="font-medium">{title ?? t("ai.approvalTitle")}</p>
           <div className="text-muted-foreground">{description}</div>
         </div>
       </div>

@@ -13,6 +13,14 @@ import { useText } from "./text.ts"
 type Slot = React.ReactNode
 type Div = Omit<React.ComponentProps<"div">, "title">
 
+const EmbeddedContext = React.createContext(false)
+/** Wrap a page shown inside another page, e.g. a preview, so the document keeps a single `main` landmark. */
+export const Embedded = ({ children }: { children: Slot }) => <EmbeddedContext value>{children}</EmbeddedContext>
+export function Main(props: React.ComponentPropsWithoutRef<"main">) {
+  const Tag = React.useContext(EmbeddedContext) ? "div" : "main"
+  return <Tag {...props} />
+}
+
 export interface WorkspaceShellProps extends Omit<Div, "children"> {
   title?: Slot
   /** Title bar with window controls. Leave out inside a native frame. */
@@ -62,7 +70,7 @@ export function WorkspaceShell({ title, titlebar, windowControls = true, activit
         {primary && !narrow && <DockPanel side="start" open={layout.primaryOpen} onOpenChange={(primaryOpen) => update({ primaryOpen })} size={layout.primaryWidth} onSizeChange={(primaryWidth) => update({ primaryWidth })}>{primary}</DockPanel>}
         <div className="flex min-w-0 flex-1 flex-col">
           {tabs && <WorkspaceTabs {...tabs} />}
-          <main id={tabs?.panelId} className="min-h-0 flex-1 overflow-auto">{children}</main>
+          <Main id={tabs?.panelId} className="min-h-0 flex-1 overflow-auto">{children}</Main>
           {bottom && <BottomPanel open={layout.bottomOpen} onOpenChange={(bottomOpen) => update({ bottomOpen })} size={layout.bottomHeight} onSizeChange={(bottomHeight) => update({ bottomHeight })}>{bottom}</BottomPanel>}
         </div>
         {secondary && !narrow && <DockPanel side="end" open={layout.secondaryOpen} onOpenChange={(secondaryOpen) => update({ secondaryOpen })} size={layout.secondaryWidth} onSizeChange={(secondaryWidth) => update({ secondaryWidth })}>{secondary}</DockPanel>}
@@ -112,7 +120,7 @@ export function FloatingWindowLayout({ title, footer, children, className, ...pr
   return (
     <WindowFrame className={cn("shadow-floating max-h-full w-full max-w-md rounded-lg border", className)} {...props}>
       <WindowTitlebar title={title} />
-      <main className="min-h-0 flex-1 overflow-auto p-4">{children}</main>
+      <Main className="min-h-0 flex-1 overflow-auto p-4">{children}</Main>
       {footer && <footer className="flex justify-end gap-2 border-t p-2.5">{footer}</footer>}
     </WindowFrame>
   )
@@ -123,7 +131,7 @@ export function TrayPopupLayout({ header, footer, children, className, ...props 
   return (
     <div className={cn("bg-popover text-popover-foreground shadow-floating flex max-h-full w-80 flex-col overflow-hidden rounded-lg border text-sm", className)} {...props}>
       {header && <header className="flex min-h-(--k-toolbar) items-center gap-2 border-b px-3">{header}</header>}
-      <main className="min-h-0 flex-1 overflow-auto p-1.5">{children}</main>
+      <Main className="min-h-0 flex-1 overflow-auto p-1.5">{children}</Main>
       {footer && <footer className="flex items-center gap-1 border-t p-1.5">{footer}</footer>}
     </div>
   )
@@ -144,7 +152,7 @@ export function SettingsWindowLayout({ title, navigation, children, controls, cl
       )}
       <div className="flex min-h-0 flex-1">
         {!narrow && <div className="bg-sidebar w-56 shrink-0 overflow-y-auto border-e p-2">{navigation}</div>}
-        <main className="min-w-0 flex-1 overflow-y-auto"><div className="mx-auto w-full max-w-2xl px-6 py-6">{children}</div></main>
+        <Main className="min-w-0 flex-1 overflow-y-auto"><div className="mx-auto w-full max-w-2xl px-6 py-6">{children}</div></Main>
       </div>
       {narrow && (
         <Sheet open={open} onOpenChange={setOpen}>
@@ -160,7 +168,7 @@ export function ApplicationShell({ header, footer, children, className, ...props
   return (
     <div className={cn("bg-background flex size-full min-h-0 flex-col text-sm", className)} {...props}>
       <header className="bg-toolbar flex min-h-(--k-toolbar) shrink-0 items-center gap-2 border-b px-3">{header}</header>
-      <main className="min-h-0 flex-1 overflow-auto">{children}</main>
+      <Main className="min-h-0 flex-1 overflow-auto">{children}</Main>
       {footer && <footer className="text-muted-foreground border-t px-4 py-3 text-xs">{footer}</footer>}
     </div>
   )
@@ -211,10 +219,10 @@ export function DocumentationLayout({ header, navigation, toc, children, classNa
 }
 export function CenteredFormLayout({ children, footer, className, ...props }: Div & { footer?: Slot }) {
   return (
-    <main className={cn("bg-background flex min-h-full flex-col items-center justify-center gap-6 p-6 text-sm", className)} {...props}>
+    <Main className={cn("bg-background flex min-h-full flex-col items-center justify-center gap-6 p-6 text-sm", className)} {...props}>
       <div className="w-full max-w-sm">{children}</div>
       {footer && <footer className="text-muted-foreground text-center text-xs">{footer}</footer>}
-    </main>
+    </Main>
   )
 }
 export const AuthenticationLayout = ({ brand, children, ...props }: React.ComponentProps<typeof CenteredFormLayout> & { brand?: Slot }) => <CenteredFormLayout {...props}>{brand && <div className="mb-8 flex justify-center">{brand}</div>}{children}</CenteredFormLayout>
@@ -222,7 +230,7 @@ export const AuthenticationLayout = ({ brand, children, ...props }: React.Compon
 export function SplitScreenLayout({ aside, children, className, ...props }: Div & { aside: Slot }) {
   return (
     <div className={cn("bg-background grid min-h-full text-sm md:grid-cols-2", className)} {...props}>
-      <main className="flex flex-col items-center justify-center p-6"><div className="w-full max-w-sm">{children}</div></main>
+      <Main className="flex flex-col items-center justify-center p-6"><div className="w-full max-w-sm">{children}</div></Main>
       <aside className="bg-surface-recessed hidden flex-col justify-center border-s p-10 md:flex">{aside}</aside>
     </div>
   )
@@ -246,7 +254,7 @@ export function MasterDetailLayout({ list, detail, showDetail, onBack, listLabel
 export function FullscreenWorkspace({ toolbar, children, className, ...props }: Div & { toolbar?: Slot }) {
   return (
     <div className={cn("bg-background relative size-full overflow-hidden text-sm", className)} {...props}>
-      <main className="size-full overflow-auto">{children}</main>
+      <Main className="size-full overflow-auto">{children}</Main>
       {toolbar && <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center *:pointer-events-auto">{toolbar}</div>}
     </div>
   )
