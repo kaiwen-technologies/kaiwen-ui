@@ -1,0 +1,38 @@
+{
+  "name": "@kaiwen/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/stories.mjs && storybook dev -p 5190 --no-open --disable-telemetry",
+    "build": "node scripts/stories.mjs && storybook build -o dist --disable-telemetry",
+    "typecheck": "node scripts/stories.mjs && tsc"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@kaiwen/ui": "workspace:^",
+    "@kaiwen/ui-core": "workspace:^",
+    "@kaiwen/ui-desktop": "workspace:^",
+    "@kaiwen/ui-examples": "workspace:^",
+    "@kaiwen/ui-manifest": "workspace:^",
+    "@kaiwen/ui-templates": "workspace:^",
+    "@kaiwen/ui-tokens": "workspace:^",
+    "@tanstack/react-table": "^8.21.3",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "storybook": "^11.1.0",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

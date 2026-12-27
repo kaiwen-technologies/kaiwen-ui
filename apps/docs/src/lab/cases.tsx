@@ -29,15 +29,18 @@ class Harness {
   el?: HTMLElement
   root?: Root
   setState: (n: number) => void = () => {}
-  open() { this.el = stage(); this.root = createRoot(this.el) }
+  failure: unknown
+  open() { this.failure = undefined; this.el = stage(); this.root = createRoot(this.el, { onUncaughtError: (e) => { this.failure = e } }) }
+  /** A case that crashes must not count as a fast one. */
+  private height() { if (this.failure) throw this.failure; return this.el!.offsetHeight }
   /** Renders and forces layout, which is part of what a user waits for. */
-  render(node: Node) { flushSync(() => this.root!.render(node)); return this.el!.offsetHeight }
-  change(n: number) { flushSync(() => this.setState(n)); return this.el!.offsetHeight }
+  render(node: Node) { flushSync(() => this.root!.render(node)); return this.height() }
+  change(n: number) { flushSync(() => this.setState(n)); return this.height() }
   unmount() { this.root?.unmount(); this.root = undefined }
   close() { this.unmount(); this.el?.remove(); this.el = undefined }
 }
 const memory = createMemoryStorage()
-const Page = ({ children }: { children: Node }) => <LocaleProvider locale="en"><ThemeProvider storage={null}>{children}</ThemeProvider></LocaleProvider>
+const Page = ({ children }: { children: Node }) => <LocaleProvider locale="en"><ThemeProvider storage={null}><TooltipProvider>{children}</TooltipProvider></ThemeProvider></LocaleProvider>
 const times = (n: number, f: (i: number) => Node) => Array.from({ length: n }, (_, i) => f(i))
 
 interface Options { samples?: number; iterations?: number; wrap?: boolean }
@@ -166,7 +169,7 @@ function inspector(open: boolean): BenchmarkCase {
   let n = 0
   return {
     id: `semantic/update-with-inspector-${open ? "open" : "closed"}`, suite: "semantic", samples: 20,
-    setup: () => { h.open(); h.render(<Page><TooltipProvider><SemanticUIProvider store={store}><SemanticPage id="p" title="Page">{regions(200)}</SemanticPage>{open && <Inspector defaultTab="runtime" className="h-96" />}</SemanticUIProvider></TooltipProvider></Page>) },
+    setup: () => { h.open(); h.render(<Page><SemanticUIProvider store={store}><SemanticPage id="p" title="Page">{regions(200)}</SemanticPage>{open && <Inspector defaultTab="runtime" className="h-96" />}</SemanticUIProvider></Page>) },
     run: () => { const node = store.findNodes({})[0]; flushSync(() => store.updateNode(node.instanceId, { label: `Changed ${++n}` })); return h.el!.offsetHeight },
     teardown: () => h.close(),
   }

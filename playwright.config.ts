@@ -12,10 +12,14 @@ export default defineConfig({
   snapshotPathTemplate: ".visual/{arg}{ext}",
   expect: { timeout: 15_000 },
   use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:4100", locale: "en-US", trace: "retain-on-failure" },
-  webServer: { command: "node scripts/serve.mjs apps/docs/dist 4100", port: 4100, reuseExistingServer: !process.env.CI },
+  webServer: [
+    { command: "node scripts/serve.mjs apps/docs/dist 4100", port: 4100, reuseExistingServer: !process.env.CI },
+    { command: "node scripts/serve.mjs apps/storybook/dist 4102", port: 4102, reuseExistingServer: !process.env.CI },
+  ],
   projects: [
     { name: "site", testMatch: /(site|studio|lab)\.spec\.ts/ },
     { name: "catalog", testMatch: /catalog\.spec\.ts/ },
+    { name: "storybook", testMatch: /storybook\.spec\.ts/, use: { trace: "off" } },
     { name: "visual", testMatch: /visual\.spec\.ts/ },
   ],
 })

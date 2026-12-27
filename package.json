@@ -23,6 +23,8 @@
     "bundle": "node scripts/bundle.mjs",
     "site": "turbo run build --filter=@kaiwen/docs",
     "test:e2e": "playwright test --project=site --project=catalog",
+    "test:storybook": "playwright test --project=storybook",
+    "storybook": "pnpm --filter @kaiwen/storybook dev",
     "test:visual": "playwright test --project=visual",
     "changeset": "changeset"
   },
