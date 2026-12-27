@@ -74,7 +74,7 @@ export const onboardingSteps = {
   "language-selection": { id: "language-selection", title: ["Choose a language", "Dil seçin"], body: () => <LanguageChoice /> },
   "device-setup": { id: "device-setup", title: ["Audio devices", "Ses aygıtları"], description: ["Allow access to see device names.", "Aygıt adlarını görmek için erişime izin verin."], optional: true, body: () => <Devices /> },
   "import-data": { id: "import-data", title: ["Bring your data", "Verilerinizi getirin"], description: ["Markdown, text, JSON or CSV. Originals are not changed.", "Markdown, metin, JSON ya da CSV. Asıl dosyalar değişmez."], optional: true, body: (p) => <Import {...p} /> },
-  "setup-complete": { id: "setup-complete", title: ["Everything is ready", "Her şey hazır"], description: ["Press Ctrl+K any time to find a command.", "İstediğiniz an Ctrl+K ile komut bulabilirsiniz."], body: () => <CheckIcon className="text-success mx-auto size-8" /> },
+  "setup-complete": { id: "setup-complete", title: ["Everything is ready", "Her şey hazır"], description: ["Press Ctrl+K any time to find a command.", "İstediğiniz an Ctrl+K ile komut bulabilirsiniz."], body: () => <CheckIcon className="text-success mx-auto size-6" /> },
 } satisfies Record<string, Step>
 export type OnboardingStepId = keyof typeof onboardingSteps
 

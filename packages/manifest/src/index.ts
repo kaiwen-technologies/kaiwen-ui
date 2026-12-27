@@ -1,10 +1,15 @@
 import data from "./generated/manifest.json" with { type: "json" }
 import upstreamData from "./generated/upstream.json" with { type: "json" }
-import type { ItemKind, Manifest, ManifestItem, Platform, UpstreamInventory } from "./types.ts"
+import type { GuideDoc, ItemKind, Manifest, ManifestItem, Platform, UpstreamInventory } from "./types.ts"
 
 export type * from "./types.ts"
+export * from "./registry.ts"
+export * from "./starters.ts"
+import docsData from "./generated/docs.json" with { type: "json" }
 export const manifest = data as unknown as Manifest
 export const upstream = upstreamData as unknown as UpstreamInventory
+/** Guides from docs/guides, as Markdown. */
+export const docs = docsData as GuideDoc[]
 
 export const getItem = (id: string): ManifestItem | undefined =>
   manifest.items.find((i) => i.id === id) ?? manifest.items.find((i) => i.name.toLowerCase() === id.toLowerCase() || i.exports.includes(id))

@@ -26,7 +26,8 @@
       "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
@@ -40,6 +41,12 @@
   },
   "devDependencies": {
     "typescript": "catalog:",
-    "@types/node": "^22.16.0"
+    "@types/node": "^22.16.0",
+    "eslint": "^10.17.0"
+  },
+  "dependencies": {
+    "@kaiwen/ui-manifest": "workspace:^",
+    "@kaiwen/ui-tokens": "workspace:^",
+    "@typescript-eslint/parser": "^8.77.0"
   }
 }

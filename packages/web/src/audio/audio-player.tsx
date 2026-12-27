@@ -429,7 +429,7 @@ const PlayButton = ({
         />
       )}
       {loading && (
-        <div className="absolute inset-0 flex items-center justify-center rounded-[inherit] backdrop-blur-xs">
+        <div className="absolute inset-0 flex items-center justify-center bg-background/60 rounded-[inherit]">
           <Spinner />
         </div>
       )}

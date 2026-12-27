@@ -20,7 +20,7 @@ export function SiteFrame({ current, children, onNavigate = () => {} }: { curren
   return <TopNavigationLayout brand={<span className="font-medium">Kaiwen</span>} navigation={<TopNavigation items={nav} value={current} onNavigate={onNavigate} />} actions={<Button size="sm" onClick={() => onNavigate("download")}>{x(["Download", "İndir"])}</Button>} footer={<p className="text-muted-foreground mx-auto max-w-5xl px-6 py-6 text-xs">{x(["Example site built with Kaiwen UI.", "Kaiwen UI ile yapılmış örnek site."])}</p>}>{children}</TopNavigationLayout>
 }
 const Page = ({ children, wide }: { children: React.ReactNode; wide?: boolean }) => <div className={`mx-auto grid gap-8 px-6 py-12 ${wide ? "max-w-5xl" : "max-w-2xl"}`}>{children}</div>
-const Title = ({ title, lead }: { title: L; lead?: L }) => { const x = useText(); return <div><Text variant="title" className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{x(title)}</Text>{lead && <p className="text-muted-foreground mt-3 max-w-xl text-lg text-pretty">{x(lead)}</p>}</div> }
+const Title = ({ title, lead }: { title: L; lead?: L }) => { const x = useText(); return <div><Text variant="title" className="text-3xl leading-tight font-semibold tracking-tight text-balance">{x(title)}</Text>{lead && <p className="text-muted-foreground mt-3 max-w-xl text-lg text-pretty">{x(lead)}</p>}</div> }
 
 /** The product itself is the hero: the preview below the headline is the real workspace, not a picture. */
 export function LandingPage() {

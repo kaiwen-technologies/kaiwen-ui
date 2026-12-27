@@ -1,10 +1,12 @@
 // Generates packages/manifest/src/generated/manifest.json from the TypeScript sources.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { basename, dirname, relative, resolve } from "node:path"
 import { Node, Project, SyntaxKind, type ExportedDeclarations, type SourceFile, type Type } from "ts-morph"
 import type { ItemKind, ManifestItem, Platform, PropInfo, Source, UpstreamInventory } from "../packages/manifest/src/types.ts"
 import { accessibility, fileCategories, itemMeta, uiMeta } from "../packages/manifest/meta.ts"
 import { templates } from "../packages/templates/src/catalog.ts"
+import { registryName } from "../packages/manifest/src/registry.ts"
+import { starters } from "../packages/manifest/src/starters.ts"
 
 const root = resolve(".").replaceAll("\\", "/")
 const rel = (path: string) => relative(root, path).replaceAll("\\", "/")
@@ -220,16 +222,25 @@ for (const item of items) {
   }
   if (single) for (const [key, id] of itemOfFileExport) { const [p, n] = key.split("#"); if (p === item.file && id !== item.id && new RegExp(`<${n}\\b|\\b${n}\\(`).test(single)) names.add(id) }
   item.uses = [...names].sort()
+  if (/^packages\/(web|desktop|templates|native|core)\/src\/(?!catalog|templates\/catalog)/.test(item.file)) item.registry = registryName(item.id)
   const twin = item.id.startsWith("native/") ? item.id.slice(7) : `native/${item.id}`
   if (byId.has(twin)) item.overlaps = [twin]
   item.related = items.filter((o) => o !== item && o.kind === item.kind && o.category === item.category && o.package === item.package).map((o) => o.id).slice(0, 6)
 }
+for (const s of starters) for (const [id, ids] of [["template/", s.pages], ["native/template/", s.mobilePages ?? []]] as const) for (const p of ids) if (!byId.has(id + p)) throw new Error(`Starter ${s.id} refers to missing template ${p}`)
 items.sort((a, b) => a.id.localeCompare(b.id))
 const out = JSON.stringify({ version: json("packages/manifest/package.json").version, items }, null, 1) + "\n"
 const target = "packages/manifest/src/generated/manifest.json"
+const guides = readdirSync("docs/guides").filter((f) => f.endsWith(".md")).sort().map((f) => {
+  const [, order, title, description, body] = /^---\norder: (\d+)\ntitle: (.+)\ndescription: (.+)\n---\n+([\s\S]+)$/.exec(readFileSync(`docs/guides/${f}`, "utf8").replaceAll("\r\n", "\n")) ?? []
+  if (!body) throw new Error(`docs/guides/${f} needs order, title and description`)
+  return { order: Number(order), id: f.slice(0, -3), title, description, body }
+}).sort((a, b) => a.order - b.order).map(({ order: _order, ...g }) => g)
+const docsOut = JSON.stringify(guides, null, 1) + "\n"
+const docsTarget = "packages/manifest/src/generated/docs.json"
 if (process.argv.includes("--check")) {
-  if (!existsSync(target) || readFileSync(target, "utf8").replaceAll("\r\n", "\n") !== out) { console.error("The manifest is out of date. Run pnpm generate."); process.exit(1) }
-} else writeFileSync(target, out)
+  if ([[target, out], [docsTarget, docsOut]].some(([f, text]) => !existsSync(f!) || readFileSync(f!, "utf8").replaceAll("\r\n", "\n") !== text)) { console.error("The manifest is out of date. Run pnpm generate."); process.exit(1) }
+} else { writeFileSync(target, out); writeFileSync(docsTarget, docsOut) }
 const counts = Object.entries(Object.groupBy(items, (i) => `${i.package} ${i.kind}`)).map(([k, v]) => `${k}: ${v!.length}`)
 console.log(counts.join("\n"))
 const gaps = items.filter((i) => ["component", "block", "layout"].includes(i.kind) && (!i.description || !i.usage))

@@ -42,7 +42,7 @@ export function ActivityBar({ items, value, onValueChange, footer, className, ..
           >
             {i.icon}
           </IconButton>
-          {!!i.badge && <span aria-hidden className="bg-brand text-brand-foreground pointer-events-none absolute -end-0.5 -top-0.5 min-w-3.5 rounded-full px-1 text-center text-[0.5625rem] leading-3.5 font-semibold tabular-nums">{i.badge > 99 ? "99+" : i.badge}</span>}
+          {!!i.badge && <span aria-hidden className="bg-brand text-brand-foreground pointer-events-none absolute -end-0.5 -top-0.5 min-w-3.5 rounded-full px-1 text-center text-2xs leading-3.5 font-semibold tabular-nums">{i.badge > 99 ? "99+" : i.badge}</span>}
         </span>
       ))}
       {footer && <div className="mt-auto flex flex-col items-center gap-1">{footer}</div>}

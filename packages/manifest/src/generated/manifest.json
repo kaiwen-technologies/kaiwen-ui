@@ -74,6 +74,7 @@
     "native/accordion"
    ],
    "stability": "beta",
+   "registry": "accordion",
    "category": "disclosure",
    "description": "Stacked sections that expand one at a time or together.",
    "exports": [
@@ -134,6 +135,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "account-menu",
    "category": "navigation",
    "description": "Signed-in person with profile, settings and sign-out.",
    "exports": [
@@ -206,6 +208,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "account-switcher",
    "category": "workspace",
    "description": "Chooses between signed-in accounts.",
    "exports": [
@@ -353,6 +356,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "activity-bar",
    "category": "workspace",
    "description": "Vertical icon strip that switches the primary sidebar.",
    "exports": [
@@ -434,6 +438,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "activity-bar-layout",
    "category": "layout",
    "description": "Workspace whose sidebar is chosen from an icon bar.",
    "exports": [
@@ -554,6 +559,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "activity-feed",
    "category": "data",
    "description": "Recent events with person, text and relative time.",
    "exports": [
@@ -618,6 +624,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "agent-activity",
    "category": "ai",
    "description": "Compact, latest-first view of the same events.",
    "exports": [
@@ -680,6 +687,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "agent-activity-panel",
    "category": "ai",
    "description": "Agents, plan and recent events in one column.",
    "exports": [
@@ -760,6 +768,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "agent-configuration-panel",
    "category": "ai",
    "description": "Edits the name, instructions, tools and approval rule of an agent.",
    "exports": [
@@ -830,6 +839,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "agent-selector",
    "category": "ai",
    "description": "Chooses the agent that answers.",
    "exports": [
@@ -927,6 +937,7 @@
     "native/agent-status"
    ],
    "stability": "beta",
+   "registry": "agent-status",
    "category": "ai",
    "description": "Run status of one agent, with name and detail.",
    "exports": [
@@ -995,6 +1006,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "agent-timeline",
    "category": "ai",
    "description": "Chronological agent activity. Items with detail expand in place.",
    "exports": [
@@ -1053,6 +1065,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "agent-tree",
    "category": "ai",
    "description": "Agents and their sub-agents with live status.",
    "exports": [
@@ -1118,6 +1131,7 @@
     "native/alert"
    ],
    "stability": "beta",
+   "registry": "alert",
    "category": "feedback",
    "description": "Inline message about the current page or task.",
    "exports": [
@@ -1190,6 +1204,7 @@
     "native/alert-dialog"
    ],
    "stability": "beta",
+   "registry": "alert-dialog",
    "category": "overlay",
    "description": "Asks for a decision before an action that is hard to undo.",
    "exports": [
@@ -1263,6 +1278,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "api-key-form",
    "category": "forms",
    "description": "Connects a provider with a key that is shown once.",
    "exports": [
@@ -1336,6 +1352,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "application-header",
    "category": "navigation",
    "description": "Bar with brand, content and actions.",
    "exports": [
@@ -1470,6 +1487,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "application-shell",
    "category": "layout",
    "description": "Header over content. The base of most web applications.",
    "exports": [
@@ -1536,6 +1554,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "application-sidebar",
    "category": "navigation",
    "description": "Use inside SidebarApplicationLayout.",
    "exports": [
@@ -1617,6 +1636,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "apply-theme",
    "category": "theme",
    "description": "Mirrors resolved settings onto an element. Exported so detached windows can reuse it for their document.",
    "exports": [
@@ -1662,6 +1682,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "approval-request",
    "category": "ai",
    "description": "Asks a person to allow or deny an action.",
    "exports": [
@@ -1756,6 +1777,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "artifact-panel",
    "category": "ai",
    "description": "Generated file with title, kind and actions.",
    "exports": [
@@ -1820,6 +1842,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "artifact-preview",
    "category": "ai",
    "description": "Frame around a generated file or view.",
    "exports": [
@@ -1889,6 +1912,7 @@
     "native/aspect-ratio"
    ],
    "stability": "beta",
+   "registry": "aspect-ratio",
    "category": "layout",
    "description": "Keeps media at a fixed ratio while it scales.",
    "exports": [
@@ -1938,6 +1962,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "attachment",
    "category": "ai",
    "description": "File attached to a message, with upload state.",
    "exports": [
@@ -2041,6 +2066,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "attachment-preview",
    "category": "ai",
    "description": "Attached file with name, detail and removal.",
    "exports": [
@@ -2110,6 +2136,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audio-device-selector",
    "category": "audio",
    "description": "Lists devices without prompting; asks for permission only when the user presses the button.",
    "exports": [
@@ -2192,6 +2219,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audio-file-list",
    "category": "audio",
    "description": "Selectable recordings with duration and size.",
    "exports": [
@@ -2267,6 +2295,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audio-file-preview",
    "category": "audio",
    "description": "One audio file as a compact row.",
    "exports": [
@@ -2354,6 +2383,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audio-playback-panel",
    "category": "audio",
    "description": "Waveform, timeline, speed and volume for one track.",
    "exports": [
@@ -2433,6 +2463,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audio-player",
    "category": "audio",
    "description": "Player state, button, progress, time and speed for an audio element.",
    "exports": [
@@ -2463,6 +2494,7 @@
     "use-t"
    ],
    "tokens": [
+    "background",
     "foreground",
     "muted",
     "muted-foreground",
@@ -2510,6 +2542,7 @@
     "native/audio-recorder"
    ],
    "stability": "beta",
+   "registry": "audio-recorder",
    "category": "audio",
    "description": "Records from the microphone after an explicit press.",
    "exports": [
@@ -2580,6 +2613,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audio-settings",
    "category": "audio",
    "description": "Microphone and speaker choice as settings rows.",
    "exports": [
@@ -2647,6 +2681,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audio-timeline",
    "category": "audio",
    "description": "Ruler with ticks, markers and a keyboard-operable playhead.",
    "exports": [
@@ -2724,6 +2759,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audio-transport",
    "category": "audio",
    "description": "Ready-made player row. Needs an AudioPlayerProvider above it.",
    "exports": [
@@ -2858,6 +2894,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "audit-log",
    "category": "data",
    "description": "Who did what, when, and whether it was allowed.",
    "exports": [
@@ -2983,6 +3020,7 @@
     "native/authentication-layout"
    ],
    "stability": "beta",
+   "registry": "authentication-layout",
    "category": "layout",
    "description": "Centered column for sign-in pages with room for a brand.",
    "exports": [
@@ -3043,6 +3081,7 @@
     "native/avatar"
    ],
    "stability": "beta",
+   "registry": "avatar",
    "category": "display",
    "description": "Picture or initials of a person or workspace.",
    "exports": [
@@ -3117,6 +3156,7 @@
     "native/badge"
    ],
    "stability": "beta",
+   "registry": "badge",
    "category": "display",
    "description": "Short status or category label.",
    "exports": [
@@ -3200,6 +3240,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "bar-visualizer",
    "category": "audio",
    "description": "Frequency bars that react to a stream or an agent state.",
    "exports": [
@@ -3301,6 +3342,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "bottom-panel",
    "category": "panels",
    "description": "Resizable panel at the bottom edge.",
    "exports": [
@@ -3382,6 +3424,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "breadcrumb",
    "category": "navigation",
    "description": "Path from the root to the current page.",
    "exports": [
@@ -3445,6 +3488,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "breadcrumb-bar",
    "category": "workspace",
    "description": "Path of the open document, for desktop windows.",
    "exports": [
@@ -3512,6 +3556,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "breadcrumb-navigation",
    "category": "navigation",
    "description": "Breadcrumbs that shorten long paths into a menu.",
    "exports": [
@@ -3572,6 +3617,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "bubble",
    "category": "ai",
    "description": "Message surface for conversations.",
    "exports": [
@@ -3672,6 +3718,7 @@
     "native/button"
    ],
    "stability": "beta",
+   "registry": "button",
    "category": "actions",
    "description": "Starts an action.",
    "exports": [
@@ -3774,6 +3821,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "button-group",
    "category": "actions",
    "description": "Joins related buttons into one control.",
    "exports": [
@@ -3843,6 +3891,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "calendar",
    "category": "forms",
    "description": "Month grid for picking a date or range.",
    "exports": [
@@ -3903,6 +3952,7 @@
     "native/card"
    ],
    "stability": "beta",
+   "registry": "card",
    "category": "layout",
    "description": "Bordered container for one self-contained subject.",
    "exports": [
@@ -3973,6 +4023,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "carousel",
    "category": "display",
    "description": "Horizontally or vertically paged content.",
    "exports": [
@@ -4055,6 +4106,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "centered-form-layout",
    "category": "layout",
    "description": "Places one form in the middle of the page.",
    "exports": [
@@ -4108,6 +4160,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "chart",
    "category": "data",
    "description": "Themed container, tooltip and legend for Recharts.",
    "exports": [
@@ -4187,6 +4240,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "chart-panel",
    "category": "data",
    "description": "Titled chart with an equivalent table.",
    "exports": [
@@ -4290,6 +4344,7 @@
     "native/chat-composer"
    ],
    "stability": "beta",
+   "registry": "chat-composer",
    "category": "ai",
    "description": "Prompt field with attachments, tools and a stop button.",
    "exports": [
@@ -4403,6 +4458,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "chat-history",
    "category": "ai",
    "description": "Earlier conversations grouped by day.",
    "exports": [
@@ -4480,6 +4536,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "chat-message",
    "category": "ai",
    "description": "Transcript row: user text in a quiet bubble, assistant text flush with the content column.",
    "exports": [
@@ -4556,6 +4613,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "chat-panel",
    "category": "ai",
    "description": "Conversation, composer and error recovery for one chat.",
    "exports": [
@@ -4632,6 +4690,7 @@
     "native/checkbox"
    ],
    "stability": "beta",
+   "registry": "checkbox",
    "category": "forms",
    "description": "Turns an option on or off, with a mixed state.",
    "exports": [
@@ -4691,6 +4750,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "citation",
    "category": "ai",
    "description": "Inline reference marker with a preview. Links are limited to http(s) because model output is untrusted.",
    "exports": [
@@ -4763,6 +4823,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "close-button",
    "category": "window",
    "description": "Closes the window through the active adapter.",
    "exports": [
@@ -4807,6 +4868,7 @@
     "native/cn"
    ],
    "stability": "beta",
+   "registry": "cn",
    "category": "utility",
    "description": "",
    "exports": [
@@ -4853,6 +4915,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "code-block",
    "category": "display",
    "description": "Code with header, line numbers and copy.",
    "exports": [
@@ -4932,6 +4995,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "code-snippet",
    "category": "display",
    "description": "Read-only code with a copy button. No highlighter is loaded; use `@kaiwen/ui/highlight` when you need colors.",
    "exports": [
@@ -4996,6 +5060,7 @@
     "native/collapsible"
    ],
    "stability": "beta",
+   "registry": "collapsible",
    "category": "disclosure",
    "description": "One region that opens and closes.",
    "exports": [
@@ -5048,6 +5113,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "collapsible-panel",
    "category": "panels",
    "description": "Panel that collapses to an edge.",
    "exports": [
@@ -5133,6 +5199,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "collapsible-sidebar",
    "category": "navigation",
    "description": "Collapses to icons with tooltips.",
    "exports": [
@@ -5213,6 +5280,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "combobox",
    "category": "forms",
    "description": "Text field with a filterable list of options.",
    "exports": [
@@ -5296,6 +5364,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "command",
    "category": "navigation",
    "description": "Searchable list of commands.",
    "exports": [
@@ -5366,6 +5435,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "command-palette",
    "category": "workspace",
    "description": "Searches and runs application commands from the keyboard.",
    "exports": [
@@ -5446,6 +5516,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "compact-utility-window",
    "category": "layout",
    "description": "Small window for a single quick task.",
    "exports": [
@@ -5507,6 +5578,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "compare-catalogs",
    "category": "core",
    "description": "Compares a catalog with a reference one; used by tests, the CLI and consumers' CI.",
    "exports": [
@@ -5553,6 +5625,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "connection-panel",
    "category": "system",
    "description": "Endpoints with connection state and reconnect.",
    "exports": [
@@ -5618,6 +5691,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "connection-status",
    "category": "ai",
    "description": "Online, offline or connecting, as text and color.",
    "exports": [
@@ -5678,6 +5752,7 @@
     "native/context-menu"
    ],
    "stability": "beta",
+   "registry": "context-menu",
    "category": "overlay",
    "description": "Menu opened with the secondary button or a long press.",
    "exports": [
@@ -5750,6 +5825,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "context-usage",
    "category": "ai",
    "description": "How much of the context window is used.",
    "exports": [
@@ -5814,6 +5890,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "conversation",
    "category": "ai",
    "description": "Scrolling transcript that follows new messages until the reader scrolls away.",
    "exports": [
@@ -5890,6 +5967,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "conversation-branch",
    "category": "ai",
    "description": "Moves between alternative versions of a reply. `current` is 1-based.",
    "exports": [
@@ -5963,6 +6041,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "conversation-controls",
    "category": "ai",
    "description": "Copy, regenerate and branch actions under an answer.",
    "exports": [
@@ -6042,6 +6121,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "conversation-list",
    "category": "ai",
    "description": "Grouped by day, searchable, with rename-free quick actions.",
    "exports": [
@@ -6128,6 +6208,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "copy-button",
    "category": "actions",
    "description": "Copies text and confirms it, both visually and to screen readers.",
    "exports": [
@@ -6217,6 +6298,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "cost-indicator",
    "category": "ai",
    "description": "Cost of a run in the active locale's format.",
    "exports": [
@@ -6274,6 +6356,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "create-demo-speech-to-text",
    "category": "adapters",
    "description": "",
    "exports": [
@@ -6313,6 +6396,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "create-demo-transport",
    "category": "adapters",
    "description": "Demo adapters. They never touch the network or the microphone; swap them for real ones in your app.",
    "exports": [
@@ -6351,6 +6435,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "create-electron-adapter",
    "category": "window",
    "description": "",
    "exports": [
@@ -6399,6 +6484,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "create-i18n",
    "category": "core",
    "description": "",
    "exports": [
@@ -6446,6 +6532,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "create-memory-storage",
    "category": "core",
    "description": "",
    "exports": [
@@ -6605,6 +6692,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "create-tauri-adapter",
    "category": "window",
    "description": "`createTauriAdapter(getCurrentWindow())`. Requires the core:window permissions allow-minimize, allow-toggle-maximize, allow-close and allow-start-dragging.",
    "exports": [
@@ -6645,6 +6733,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "create-web-preview-adapter",
    "category": "window",
    "description": "",
    "exports": [
@@ -6692,6 +6781,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "dashboard-layout",
    "category": "layout",
    "description": "Title row, then a grid that fills the width without wrapping everything in cards.",
    "exports": [
@@ -6755,6 +6845,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "data-table",
    "category": "data",
    "description": "Sortable, filterable and selectable table with pagination.",
    "exports": [
@@ -6889,6 +6980,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "date-picker",
    "category": "forms",
    "description": "Date field that opens a calendar.",
    "exports": [
@@ -7044,6 +7136,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "desktop-app-shell",
    "category": "layout",
    "description": "Title bar, sidebar and status bar.",
    "exports": [
@@ -7163,6 +7256,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "desktop-toolbar",
    "category": "navigation",
    "description": "Icon actions grouped by separators.",
    "exports": [
@@ -7215,6 +7309,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "detect-platform",
    "category": "window",
    "description": "",
    "exports": [
@@ -7261,6 +7356,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "device-selection-panel",
    "category": "audio",
    "description": "Chooses the microphone and speaker.",
    "exports": [
@@ -7335,6 +7431,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "diagnostics-panel",
    "category": "system",
    "description": "Runs checks and reports each result.",
    "exports": [
@@ -7400,6 +7497,7 @@
     "native/dialog"
    ],
    "stability": "beta",
+   "registry": "dialog",
    "category": "overlay",
    "description": "Window above the page that takes focus.",
    "exports": [
@@ -7470,6 +7568,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "dictation-input",
    "category": "audio",
    "description": "Text area that also accepts speech.",
    "exports": [
@@ -7536,6 +7635,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "direction",
    "category": "utility",
    "description": "Sets reading direction for primitives.",
    "exports": [
@@ -7593,6 +7693,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "direction-of",
    "category": "core",
    "description": "",
    "exports": [
@@ -7641,6 +7742,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "dock-panel",
    "category": "panels",
    "description": "Fixed-pixel docked panel, the behavior desktop sidebars need. Dragging writes to the DOM directly and commits once on release, so the workspace does not re-render per pointer event.",
    "exports": [
@@ -7736,6 +7838,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "documentation-layout",
    "category": "layout",
    "description": "Navigation, article and table of contents. Both side columns drop out as space shrinks.",
    "exports": [
@@ -7801,6 +7904,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "download-queue",
    "category": "system",
    "description": "Transfers with progress, pause, resume and retry.",
    "exports": [
@@ -7868,6 +7972,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "drawer",
    "category": "overlay",
    "description": "Panel that slides in and can be dragged away.",
    "exports": [
@@ -7939,6 +8044,7 @@
     "native/dropdown-menu"
    ],
    "stability": "beta",
+   "registry": "dropdown-menu",
    "category": "overlay",
    "description": "Menu of actions opened by a button.",
    "exports": [
@@ -8014,6 +8120,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "dual-sidebar-layout",
    "category": "layout",
    "description": "Workspace with sidebars on both sides.",
    "exports": [
@@ -8133,6 +8240,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "editor-workspace",
    "category": "layout",
    "description": "Files, tabs and an editor area.",
    "exports": [
@@ -8252,6 +8360,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "embedded",
    "category": "layout",
    "description": "Wrap a page shown inside another page, e.g. a preview, so the document keeps a single `main` landmark.",
    "exports": [
@@ -8302,6 +8411,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "empty",
    "category": "feedback",
    "description": "Explains an empty area and offers a next step.",
    "exports": [
@@ -8371,6 +8481,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "empty-state-panel",
    "category": "data",
    "description": "Localized empty state with one action.",
    "exports": [
@@ -8449,6 +8560,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "error-recovery-panel",
    "category": "system",
    "description": "Explains a failure, offers a retry and shows details on request.",
    "exports": [
@@ -8587,6 +8699,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "execution-plan",
    "category": "ai",
    "description": "Steps an agent will take, with progress.",
    "exports": [
@@ -8649,6 +8762,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "field",
    "category": "forms",
    "description": "Label, control, description and error as one unit.",
    "exports": [
@@ -8731,6 +8845,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "file-attachment",
    "category": "ai",
    "description": "File chip with upload state and removal.",
    "exports": [
@@ -8803,6 +8918,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "file-tree",
    "category": "navigation",
    "description": "Files and folders with rename and drag-to-move.",
    "exports": [
@@ -8919,6 +9035,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "file-upload-form",
    "category": "forms",
    "description": "Drop zone and picker with type and size checks. The parent owns the upload.",
    "exports": [
@@ -9004,6 +9121,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "filter-form",
    "category": "forms",
    "description": "Dropdown filters plus removable badges for what is active.",
    "exports": [
@@ -9083,6 +9201,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "filter-toolbar",
    "category": "data",
    "description": "Search field, filters and actions above a list.",
    "exports": [
@@ -9170,6 +9289,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "floating-toolbar",
    "category": "workspace",
    "description": "Toolbar that floats above content.",
    "exports": [
@@ -9222,6 +9342,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "floating-window-layout",
    "category": "layout",
    "description": "Small always-on-top style surface with a drag region.",
    "exports": [
@@ -9284,6 +9405,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "form",
    "category": "forms",
    "description": "React Hook Form bindings for fields.",
    "exports": [
@@ -9347,6 +9469,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "format-duration",
    "category": "core",
    "description": "75 → \"1:15\", 3725 → \"1:02:05\". Digits stay ASCII so tabular layouts keep their width.",
    "exports": [
@@ -9394,6 +9517,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "fullscreen-workspace",
    "category": "layout",
    "description": "Edge-to-edge work area with a slim toolbar.",
    "exports": [
@@ -9487,6 +9611,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "global-search",
    "category": "workspace",
    "description": "Search field look-alike that opens a palette.",
    "exports": [
@@ -9556,6 +9681,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "headings-to-tree",
    "category": "navigation",
    "description": "Nests a flat list of document headings.",
    "exports": [
@@ -9602,6 +9728,7 @@
     "native/hover-card"
    ],
    "stability": "beta",
+   "registry": "hover-card",
    "category": "overlay",
    "description": "Preview shown when a link is hovered or focused.",
    "exports": [
@@ -9658,6 +9785,7 @@
     "native/icon-button"
    ],
    "stability": "beta",
+   "registry": "icon-button",
    "category": "actions",
    "description": "Icon-only button that cannot be rendered without an accessible name.",
    "exports": [
@@ -9752,6 +9880,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "icon-sidebar",
    "category": "navigation",
    "description": "Always icon-only.",
    "exports": [
@@ -9823,6 +9952,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "initials",
    "category": "navigation",
    "description": "",
    "exports": [
@@ -9870,6 +10000,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "inline-rename",
    "category": "navigation",
    "description": "Text that turns into a field to rename an item.",
    "exports": [
@@ -9942,6 +10073,7 @@
     "native/input"
    ],
    "stability": "beta",
+   "registry": "input",
    "category": "forms",
    "description": "Single-line text field.",
    "exports": [
@@ -10000,6 +10132,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "input-group",
    "category": "forms",
    "description": "Input with attached text, icons or buttons.",
    "exports": [
@@ -10078,6 +10211,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "input-otp",
    "category": "forms",
    "description": "One-time code entry with a slot per character.",
    "exports": [
@@ -10233,6 +10367,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "inspector-panel",
    "category": "panels",
    "description": "Side panel for details of the selection.",
    "exports": [
@@ -10295,6 +10430,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "inspector-workspace",
    "category": "layout",
    "description": "Workspace with a details panel at the end side.",
    "exports": [
@@ -10455,6 +10591,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "item",
    "category": "display",
    "description": "Row with media, text and actions.",
    "exports": [
@@ -10549,6 +10686,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "kbd",
    "category": "display",
    "description": "Keyboard key or combination.",
    "exports": [
@@ -10607,6 +10745,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "knowledge-workspace",
    "category": "layout",
    "description": "Ribbon, sidebars, tabs and status bar for knowledge tools.",
    "exports": [
@@ -10725,6 +10864,7 @@
     "native/label"
    ],
    "stability": "beta",
+   "registry": "label",
    "category": "forms",
    "description": "Name of a form control.",
    "exports": [
@@ -10777,6 +10917,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "language-of",
    "category": "core",
    "description": "",
    "exports": [
@@ -10823,6 +10964,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "language-settings",
    "category": "settings",
    "description": "Language choice with a sample of local formats.",
    "exports": [
@@ -10877,6 +11019,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "live-captions",
    "category": "audio",
    "description": "Shows the last lines of live speech, e.g. over video or in a compact window.",
    "exports": [
@@ -10940,6 +11083,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "live-waveform",
    "category": "audio",
    "description": "Waveform of live microphone input.",
    "exports": [
@@ -11105,6 +11249,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "locale-provider",
    "category": "core",
    "description": "Supplies language, direction, messages and formatters.",
    "exports": [
@@ -11205,6 +11350,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "login-form",
    "category": "forms",
    "description": "Email and password with validation.",
    "exports": [
@@ -11272,6 +11418,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "main",
    "category": "layout",
    "description": "The page's main landmark, or a plain element inside Embedded.",
    "exports": [
@@ -11319,6 +11466,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "managed-item",
    "category": "settings",
    "description": "Generic list of connected things: sessions, providers, extensions, keys.",
    "exports": [
@@ -11394,6 +11542,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "marker",
    "category": "ai",
    "description": "Separates parts of a conversation, such as days or unread messages.",
    "exports": [
@@ -11475,6 +11624,7 @@
     "native/master-detail-layout"
    ],
    "stability": "beta",
+   "registry": "master-detail-layout",
    "category": "layout",
    "description": "List and detail side by side; on phones the detail replaces the list with a way back.",
    "exports": [
@@ -11553,6 +11703,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "match-locale",
    "category": "core",
    "description": "Picks the best supported locale from a preference list such as navigator.languages.",
    "exports": [
@@ -11597,6 +11748,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "matrix",
    "category": "audio",
    "description": "Dot matrix for levels, digits and small animations.",
    "exports": [
@@ -11744,6 +11896,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "maximize-button",
    "category": "window",
    "description": "Maximizes the window.",
    "exports": [
@@ -11795,6 +11948,7 @@
     "native/menubar"
    ],
    "stability": "beta",
+   "registry": "menubar",
    "category": "navigation",
    "description": "Row of menus as in desktop applications.",
    "exports": [
@@ -11868,6 +12022,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "message",
    "category": "ai",
    "description": "Layout of one message with avatar, content and actions.",
    "exports": [
@@ -11935,6 +12090,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "message-scroller",
    "category": "ai",
    "description": "Keeps a conversation scrolled to the newest message until the reader scrolls away.",
    "exports": [
@@ -12001,6 +12157,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "metric-group",
    "category": "data",
    "description": "Titled row of figures.",
    "exports": [
@@ -12062,6 +12219,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "mic-selector",
    "category": "audio",
    "description": "Chooses a microphone after permission is granted.",
    "exports": [
@@ -12135,6 +12293,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "minimize-button",
    "category": "window",
    "description": "Minimizes the window.",
    "exports": [
@@ -12186,6 +12345,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "mobile-header",
    "category": "navigation",
    "description": "Header with a menu for narrow windows.",
    "exports": [
@@ -12269,6 +12429,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "model-configuration-panel",
    "category": "ai",
    "description": "Model, temperature, output length and streaming.",
    "exports": [
@@ -12340,6 +12501,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "model-selector",
    "category": "ai",
    "description": "Chooses a model from grouped options.",
    "exports": [
@@ -12429,6 +12591,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "msg",
    "category": "core",
    "description": "Renders a built-in message where a hook would be awkward, e.g. inside a visually hidden label.",
    "exports": [
@@ -12488,6 +12651,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "multi-agent-status",
    "category": "ai",
    "description": "Counts agents per status across the whole tree.",
    "exports": [
@@ -12548,6 +12712,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "multi-level-navigation",
    "category": "navigation",
    "description": "One or more nesting levels; branches containing the active page start open.",
    "exports": [
@@ -12616,6 +12781,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "multi-panel-workspace",
    "category": "layout",
    "description": "Two to four resizable panes side by side.",
    "exports": [
@@ -12734,6 +12900,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "native-select",
    "category": "forms",
    "description": "Styled browser select.",
    "exports": [
@@ -12800,6 +12967,7 @@
     "accordion"
    ],
    "stability": "beta",
+   "registry": "rn-accordion",
    "category": "disclosure",
    "description": "Stacked sections that expand one at a time or together.",
    "exports": [
@@ -12864,6 +13032,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-action-sheet",
    "category": "overlay",
    "description": "List of actions that rises from the bottom edge.",
    "exports": [
@@ -12954,6 +13123,7 @@
     "agent-status"
    ],
    "stability": "beta",
+   "registry": "rn-agent-status",
    "category": "ai",
    "description": "One agent, or a nested tree of agents, with live status.",
    "exports": [
@@ -13017,6 +13187,7 @@
     "alert"
    ],
    "stability": "beta",
+   "registry": "rn-alert",
    "category": "feedback",
    "description": "Inline message about the current page or task.",
    "exports": [
@@ -13098,6 +13269,7 @@
     "alert-dialog"
    ],
    "stability": "beta",
+   "registry": "rn-alert-dialog",
    "category": "overlay",
    "description": "Asks for a decision before an action that is hard to undo.",
    "exports": [
@@ -13169,6 +13341,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-app-header",
    "category": "navigation",
    "description": "Top bar with title and actions.",
    "exports": [
@@ -13247,6 +13420,7 @@
     "aspect-ratio"
    ],
    "stability": "beta",
+   "registry": "rn-aspect-ratio",
    "category": "layout",
    "description": "Keeps media at a fixed ratio while it scales.",
    "exports": [
@@ -13297,6 +13471,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-audio-layout",
    "category": "utility",
    "description": "Large visual area above fixed transport controls.",
    "exports": [
@@ -13377,6 +13552,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-audio-levels",
    "category": "audio",
    "description": "Levels between 0 and 1, newest last.",
    "exports": [
@@ -13446,6 +13622,7 @@
     "audio-recorder"
    ],
    "stability": "beta",
+   "registry": "rn-audio-recorder",
    "category": "audio",
    "description": "Records through a recorder adapter, with levels and time.",
    "exports": [
@@ -13523,6 +13700,7 @@
     "authentication-layout"
    ],
    "stability": "beta",
+   "registry": "rn-authentication-layout",
    "category": "utility",
    "description": "Centered form that stays above the keyboard and keeps a readable width on tablets.",
    "exports": [
@@ -13597,6 +13775,7 @@
     "avatar"
    ],
    "stability": "beta",
+   "registry": "rn-avatar",
    "category": "display",
    "description": "Picture or initials of a person or workspace.",
    "exports": [
@@ -13655,6 +13834,7 @@
     "badge"
    ],
    "stability": "beta",
+   "registry": "rn-badge",
    "category": "display",
    "description": "Short status or category label.",
    "exports": [
@@ -13743,6 +13923,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-bottom-sheet",
    "category": "overlay",
    "description": "Drag down, tap outside, press back or use the escape gesture to close.",
    "exports": [
@@ -13823,6 +14004,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-bottom-tab-bar",
    "category": "navigation",
    "description": "Main destinations at the bottom edge.",
    "exports": [
@@ -13898,6 +14080,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-bottom-tab-layout",
    "category": "utility",
    "description": "Main destinations at the bottom. Each child renders its own header.",
    "exports": [
@@ -13967,6 +14150,7 @@
     "button"
    ],
    "stability": "beta",
+   "registry": "rn-button",
    "category": "actions",
    "description": "Starts an action.",
    "exports": [
@@ -14058,6 +14242,7 @@
     "card"
    ],
    "stability": "beta",
+   "registry": "rn-card",
    "category": "layout",
    "description": "Bordered container for one self-contained subject.",
    "exports": [
@@ -14121,6 +14306,7 @@
     "chat-composer"
    ],
    "stability": "beta",
+   "registry": "rn-chat-composer",
    "category": "ai",
    "description": "Message field with attach, voice, send and stop.",
    "exports": [
@@ -14178,6 +14364,7 @@
     "muted-foreground",
     "primary",
     "primary-foreground",
+    "ring",
     "separator"
    ],
    "install": "npx expo install @kaiwen/ui-native",
@@ -14218,6 +14405,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-chat-layout",
    "category": "utility",
    "description": "Messages fill the screen; the composer keeps its place above the keyboard.",
    "exports": [
@@ -14296,6 +14484,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-chat-list",
    "category": "ai",
    "description": "Newest message stays visible while the reader is at the end; scrolling up is never interrupted.",
    "exports": [
@@ -14362,6 +14551,7 @@
     "checkbox"
    ],
    "stability": "beta",
+   "registry": "rn-checkbox",
    "category": "forms",
    "description": "Turns an option on or off, with a mixed state.",
    "exports": [
@@ -14433,6 +14623,7 @@
     "cn"
    ],
    "stability": "beta",
+   "registry": "rn-cn",
    "category": "utility",
    "description": "",
    "exports": [
@@ -14474,6 +14665,7 @@
     "collapsible"
    ],
    "stability": "beta",
+   "registry": "rn-collapsible",
    "category": "disclosure",
    "description": "One region that opens and closes.",
    "exports": [
@@ -14530,6 +14722,7 @@
     "context-menu"
    ],
    "stability": "beta",
+   "registry": "rn-context-menu",
    "category": "overlay",
    "description": "Menu opened with the secondary button or a long press.",
    "exports": [
@@ -14598,6 +14791,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-demo-recorder",
    "category": "utility",
    "description": "Demo adapters. Replace them with createExpoRecorder and your own speech service.",
    "exports": [
@@ -14637,6 +14831,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-demo-speech",
    "category": "utility",
    "description": "",
    "exports": [
@@ -14688,6 +14883,7 @@
     "dialog"
    ],
    "stability": "beta",
+   "registry": "rn-dialog",
    "category": "overlay",
    "description": "Window above the page that takes focus.",
    "exports": [
@@ -14760,6 +14956,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-drawer-navigation-layout",
    "category": "utility",
    "description": "Menu that slides in on phones and stays visible on tablets.",
    "exports": [
@@ -14859,6 +15056,7 @@
     "dropdown-menu"
    ],
    "stability": "beta",
+   "registry": "rn-dropdown-menu",
    "category": "overlay",
    "description": "Menu of actions opened by a button.",
    "exports": [
@@ -14935,6 +15133,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-file-picker",
    "category": "audio",
    "description": "The platform picker is injected, so the component carries no native module of its own.",
    "exports": [
@@ -15014,6 +15213,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-floating-action-button",
    "category": "navigation",
    "description": "One primary action above the content.",
    "exports": [
@@ -15084,6 +15284,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-form-field",
    "category": "forms",
    "description": "Label, control, hint and error as one unit.",
    "exports": [
@@ -15162,6 +15363,7 @@
     "hover-card"
    ],
    "stability": "beta",
+   "registry": "rn-hover-card",
    "category": "overlay",
    "description": "Preview shown when a link is hovered or focused.",
    "exports": [
@@ -15221,6 +15423,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-icon",
    "category": "display",
    "description": "A wrapper component for Lucide icons with Uniwind `className` support via `withUniwind`. This component allows you to render any Lucide icon while applying utility classes using `uniwind`. It avoids the need to wrap or configure each icon individually.",
    "exports": [
@@ -15285,6 +15488,7 @@
     "icon-button"
    ],
    "stability": "beta",
+   "registry": "rn-icon-button",
    "category": "navigation",
    "description": "Square icon control. The hit area is at least 44pt whatever the density.",
    "exports": [
@@ -15355,6 +15559,7 @@
     "input"
    ],
    "stability": "beta",
+   "registry": "rn-input",
    "category": "forms",
    "description": "Single-line text field.",
    "exports": [
@@ -15415,6 +15620,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-keyboard-aware-form",
    "category": "forms",
    "description": "Scrollable form that keeps the focused field above the keyboard.",
    "exports": [
@@ -15472,6 +15678,7 @@
     "label"
    ],
    "stability": "beta",
+   "registry": "rn-label",
    "category": "forms",
    "description": "Name of a form control.",
    "exports": [
@@ -15527,6 +15734,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-list-item",
    "category": "display",
    "description": "Pressable row with icon, text and trailing content.",
    "exports": [
@@ -15623,6 +15831,7 @@
     "master-detail-layout"
    ],
    "stability": "beta",
+   "registry": "rn-master-detail-layout",
    "category": "utility",
    "description": "Side by side on tablets, one at a time on phones.",
    "exports": [
@@ -15711,6 +15920,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-media-picker",
    "category": "audio",
    "description": "Icon button opening a sheet with the available sources. Permissions are requested by the source, after the tap.",
    "exports": [
@@ -15793,6 +16003,7 @@
     "menubar"
    ],
    "stability": "beta",
+   "registry": "rn-menubar",
    "category": "navigation",
    "description": "Row of menus as in desktop applications.",
    "exports": [
@@ -15871,6 +16082,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-message-bubble",
    "category": "ai",
    "description": "One chat message with its status.",
    "exports": [
@@ -15922,6 +16134,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-native-only-animated-view",
    "category": "utility",
    "description": "This component is used to wrap animated views that should only be animated on native.",
    "exports": [
@@ -15975,6 +16188,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-navigation-drawer",
    "category": "overlay",
    "description": "Navigation drawer on the reading-start edge.",
    "exports": [
@@ -16055,6 +16269,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-navigation-header",
    "category": "navigation",
    "description": "Header with a back button that follows reading direction.",
    "exports": [
@@ -16138,6 +16353,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-picker",
    "category": "forms",
    "description": "Single choice that opens in a bottom sheet, which stays usable for long lists on small screens.",
    "exports": [
@@ -16234,6 +16450,7 @@
     "popover"
    ],
    "stability": "beta",
+   "registry": "rn-popover",
    "category": "overlay",
    "description": "Small floating panel anchored to a control.",
    "exports": [
@@ -16292,6 +16509,7 @@
     "progress"
    ],
    "stability": "beta",
+   "registry": "rn-progress",
    "category": "feedback",
    "description": "How much of a task is complete.",
    "exports": [
@@ -16354,6 +16572,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-pull-to-refresh",
    "category": "display",
    "description": "FlatList with an accessible, theme-colored pull to refresh.",
    "exports": [
@@ -16411,6 +16630,7 @@
     "radio-group"
    ],
    "stability": "beta",
+   "registry": "rn-radio-group",
    "category": "forms",
    "description": "One choice from a short visible list.",
    "exports": [
@@ -16470,6 +16690,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-safe-area-container",
    "category": "navigation",
    "description": "Page root that keeps content clear of notches and system bars on the chosen edges.",
    "exports": [
@@ -16529,6 +16750,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-search-bar",
    "category": "display",
    "description": "Search field with clear and cancel.",
    "exports": [
@@ -16562,7 +16784,8 @@
    "tokens": [
     "foreground",
     "muted",
-    "muted-foreground"
+    "muted-foreground",
+    "ring"
    ],
    "install": "npx expo install @kaiwen/ui-native",
    "usage": "import { SearchBar } from \"@kaiwen/ui-native\"\nimport * as React from \"react\"\n\nexport function SearchBarExample() {\n  const [v, setV] = React.useState(\"\")\n  return <SearchBar value={v} onValueChange={setV} onCancel={() => setV(\"\")} placeholder=\"Search notes\" />\n}",
@@ -16603,6 +16826,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-search-screen",
    "category": "display",
    "description": "Full-screen search over local items, matching with the active locale's casing rules.",
    "exports": [
@@ -16692,6 +16916,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-section-list",
    "category": "display",
    "description": "Grouped rows with section titles.",
    "exports": [
@@ -16750,6 +16975,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-segmented-control",
    "category": "forms",
    "description": "Switches between a few views.",
    "exports": [
@@ -16830,6 +17056,7 @@
     "select"
    ],
    "stability": "beta",
+   "registry": "rn-select",
    "category": "forms",
    "description": "One choice from a list that opens on demand.",
    "exports": [
@@ -16902,6 +17129,7 @@
     "separator"
    ],
    "stability": "beta",
+   "registry": "rn-separator",
    "category": "layout",
    "description": "Thin line between groups.",
    "exports": [
@@ -16956,6 +17184,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-settings-layout",
    "category": "utility",
    "description": "Titled groups of rows, edge to edge.",
    "exports": [
@@ -17040,6 +17269,7 @@
     "settings-row"
    ],
    "stability": "beta",
+   "registry": "rn-settings-row",
    "category": "display",
    "description": "A settings line: a switch, a current value that opens a picker, or a link to another screen.",
    "exports": [
@@ -17090,6 +17320,7 @@
     "skeleton"
    ],
    "stability": "beta",
+   "registry": "rn-skeleton",
    "category": "feedback",
    "description": "Placeholder in the shape of loading content.",
    "exports": [
@@ -17145,6 +17376,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-stack-navigation-layout",
    "category": "utility",
    "description": "Small in-memory stack for previews and nested flows. Use your router for the application itself.",
    "exports": [
@@ -17205,6 +17437,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-standard-screen",
    "category": "utility",
    "description": "Header above scrolling content.",
    "exports": [
@@ -17291,6 +17524,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-status-indicator",
    "category": "ai",
    "description": "Status as text, icon and color.",
    "exports": [
@@ -17356,6 +17590,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-swipeable-row",
    "category": "display",
    "description": "Reveals actions on swipe. The same actions are exposed to assistive technology.",
    "exports": [
@@ -17426,6 +17661,7 @@
     "switch"
    ],
    "stability": "beta",
+   "registry": "rn-switch",
    "category": "forms",
    "description": "Turns a setting on or off at once.",
    "exports": [
@@ -17485,6 +17721,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-tablet-adaptive-layout",
    "category": "utility",
    "description": "Bottom tabs on phones, a labelled side rail on tablets.",
    "exports": [
@@ -17562,6 +17799,7 @@
     "tabs"
    ],
    "stability": "beta",
+   "registry": "rn-tabs",
    "category": "navigation",
    "description": "Switches between views in the same place.",
    "exports": [
@@ -17670,7 +17908,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-activity-feed"
   },
   {
    "id": "native/template/mobile-agent-monitor",
@@ -17739,7 +17978,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-agent-monitor"
   },
   {
    "id": "native/template/mobile-audio-player",
@@ -17808,7 +18048,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-audio-player"
   },
   {
    "id": "native/template/mobile-calendar",
@@ -17879,7 +18120,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-calendar"
   },
   {
    "id": "native/template/mobile-chat",
@@ -17948,7 +18190,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-chat"
   },
   {
    "id": "native/template/mobile-dashboard",
@@ -18021,7 +18264,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-dashboard"
   },
   {
    "id": "native/template/mobile-file-browser",
@@ -18092,7 +18336,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-file-browser"
   },
   {
    "id": "native/template/mobile-home",
@@ -18165,7 +18410,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-home"
   },
   {
    "id": "native/template/mobile-login",
@@ -18239,7 +18485,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-login"
   },
   {
    "id": "native/template/mobile-notes",
@@ -18310,7 +18557,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-notes"
   },
   {
    "id": "native/template/mobile-notifications",
@@ -18383,7 +18631,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-notifications"
   },
   {
    "id": "native/template/mobile-offline",
@@ -18456,7 +18705,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-offline"
   },
   {
    "id": "native/template/mobile-onboarding",
@@ -18530,7 +18780,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-onboarding"
   },
   {
    "id": "native/template/mobile-profile",
@@ -18604,7 +18855,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-profile"
   },
   {
    "id": "native/template/mobile-recorder",
@@ -18673,7 +18925,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-recorder"
   },
   {
    "id": "native/template/mobile-register",
@@ -18747,7 +19000,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-register"
   },
   {
    "id": "native/template/mobile-search",
@@ -18820,7 +19074,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-search"
   },
   {
    "id": "native/template/mobile-settings",
@@ -18894,7 +19149,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-settings"
   },
   {
    "id": "native/template/mobile-task-manager",
@@ -18965,7 +19221,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-task-manager"
   },
   {
    "id": "native/template/mobile-transcription",
@@ -19034,7 +19291,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-transcription"
   },
   {
    "id": "native/template/mobile-voice-chat",
@@ -19103,7 +19361,8 @@
    "stability": "beta",
    "adaptationStatus": "original",
    "documentationStatus": "documented",
-   "testStatus": "tested"
+   "testStatus": "tested",
+   "registry": "rn-page-mobile-voice-chat"
   },
   {
    "id": "native/text",
@@ -19131,6 +19390,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-text",
    "category": "display",
    "description": "Text that inherits its style from the surrounding component.",
    "exports": [
@@ -19217,6 +19477,7 @@
     "textarea"
    ],
    "stability": "beta",
+   "registry": "rn-textarea",
    "category": "forms",
    "description": "Multi-line text field that grows with its content.",
    "exports": [
@@ -19271,6 +19532,7 @@
     "theme-provider"
    ],
    "stability": "beta",
+   "registry": "rn-theme-provider",
    "category": "theme",
    "description": "Applies a Kaiwen theme to every `className` in the app through Uniwind. Render it once, near the root.",
    "exports": [
@@ -19349,6 +19611,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-toast-provider",
    "category": "overlay",
    "description": "Shows one toast at a time above the bottom inset and announces it.",
    "exports": [
@@ -19412,6 +19675,7 @@
     "toggle"
    ],
    "stability": "beta",
+   "registry": "rn-toggle",
    "category": "actions",
    "description": "Button that stays pressed.",
    "exports": [
@@ -19496,6 +19760,7 @@
     "toggle-group"
    ],
    "stability": "beta",
+   "registry": "rn-toggle-group",
    "category": "actions",
    "description": "Set of toggles with single or multiple selection.",
    "exports": [
@@ -19559,6 +19824,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-toolbar",
    "category": "navigation",
    "description": "Row of actions above the keyboard or a selection.",
    "exports": [
@@ -19614,6 +19880,7 @@
     "tooltip"
    ],
    "stability": "beta",
+   "registry": "rn-tooltip",
    "category": "overlay",
    "description": "Name or hint for a control on hover and focus.",
    "exports": [
@@ -19674,6 +19941,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-top-tabs",
    "category": "navigation",
    "description": "Tabs under the header.",
    "exports": [
@@ -19743,6 +20011,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-use-duration",
    "category": "theme",
    "description": "Animation time in ms, already 0 when motion is reduced.",
    "exports": [
@@ -19789,6 +20058,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-use-is-rtl",
    "category": "theme",
    "description": "",
    "exports": [
@@ -19830,6 +20100,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-use-is-tablet",
    "category": "utility",
    "description": "",
    "exports": [
@@ -19876,6 +20147,7 @@
     "use-theme"
    ],
    "stability": "beta",
+   "registry": "rn-use-theme",
    "category": "theme",
    "description": "",
    "exports": [
@@ -19918,6 +20190,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-use-toast",
    "category": "overlay",
    "description": "",
    "exports": [
@@ -19962,6 +20235,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "rn-use-tokens",
    "category": "theme",
    "description": "Resolved tokens for code that cannot use classes. Works without a provider.",
    "exports": [
@@ -20008,6 +20282,7 @@
     "voice-input"
    ],
    "stability": "beta",
+   "registry": "rn-voice-input",
    "category": "audio",
    "description": "Push-to-start dictation over any speech engine. The microphone is touched only after a tap.",
    "exports": [
@@ -20080,6 +20355,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "navigation-menu",
    "category": "navigation",
    "description": "Site navigation with expandable panels.",
    "exports": [
@@ -20147,6 +20423,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "normalize-shortcut",
    "category": "keyboard",
    "description": "Canonical form such as \"Ctrl+Shift+P\". \"Mod\" becomes Meta on macOS and Ctrl elsewhere.",
    "exports": [
@@ -20249,6 +20526,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "notification-center",
    "category": "system",
    "description": "All and unread notifications with dismissal.",
    "exports": [
@@ -20332,6 +20610,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "notification-settings",
    "category": "settings",
    "description": "Topics by channel as a grid of checkboxes.",
    "exports": [
@@ -20405,6 +20684,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "option-selector",
    "category": "ai",
    "description": "Searchable, grouped picker behind ModelSelector, ProviderSelector and AgentSelector.",
    "exports": [
@@ -20507,6 +20787,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "orb",
    "category": "audio",
    "description": "Animated sphere that reflects voice activity.",
    "exports": [
@@ -20627,6 +20908,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "otp-form",
    "category": "forms",
    "description": "One-time code with validation.",
    "exports": [
@@ -20700,6 +20982,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "outline-tree",
    "category": "navigation",
    "description": "Headings of a document as a tree.",
    "exports": [
@@ -20816,6 +21099,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "page-header",
    "category": "layout",
    "description": "Page title, description and actions.",
    "exports": [
@@ -20888,6 +21172,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "pagination",
    "category": "navigation",
    "description": "Links to the pages of a long list.",
    "exports": [
@@ -20949,6 +21234,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "panel-actions",
    "category": "panels",
    "description": "Aligns actions to the end of a panel header.",
    "exports": [
@@ -20998,6 +21284,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "panel-header",
    "category": "panels",
    "description": "Title and actions of a panel.",
    "exports": [
@@ -21060,6 +21347,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "panel-tabs",
    "category": "panels",
    "description": "Tab strip for panels. Wrap the panels in the returned Tabs via children (TabsContent).",
    "exports": [
@@ -21142,6 +21430,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "panel-toolbar",
    "category": "workspace",
    "description": "Compact row of tools inside a panel.",
    "exports": [
@@ -21193,6 +21482,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "password-form",
    "category": "forms",
    "description": "New password with confirmation.",
    "exports": [
@@ -21259,6 +21549,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "password-input",
    "category": "forms",
    "description": "Password field that can reveal its value.",
    "exports": [
@@ -21373,6 +21664,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "permission-prompt",
    "category": "system",
    "description": "Explains the reason before the operating system shows its own dialog.",
    "exports": [
@@ -21460,6 +21752,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "permission-settings",
    "category": "settings",
    "description": "Allow, ask or block for each capability.",
    "exports": [
@@ -21522,6 +21815,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "playback-controls",
    "category": "audio",
    "description": "Presentational transport controls for custom engines. For <audio> playback use AudioTransport.",
    "exports": [
@@ -21594,6 +21888,7 @@
     "native/popover"
    ],
    "stability": "beta",
+   "registry": "popover",
    "category": "overlay",
    "description": "Small floating panel anchored to a control.",
    "exports": [
@@ -21657,6 +21952,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "primary-sidebar",
    "category": "workspace",
    "description": "Sidebar at the start side.",
    "exports": [
@@ -21720,6 +22016,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "profile-form",
    "category": "forms",
    "description": "Name, email and bio.",
    "exports": [
@@ -21844,6 +22141,7 @@
     "native/progress"
    ],
    "stability": "beta",
+   "registry": "progress",
    "category": "feedback",
    "description": "How much of a task is complete.",
    "exports": [
@@ -21900,6 +22198,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "prompt-composer",
    "category": "ai",
    "description": "Growing prompt field with attachments, tools, send and stop.",
    "exports": [
@@ -22022,6 +22321,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "prompt-editor",
    "category": "ai",
    "description": "Finds {{variables}}, lets the user fill them and shows the resulting prompt.",
    "exports": [
@@ -22098,6 +22398,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "properties-panel",
    "category": "panels",
    "description": "Grouped properties of the selection.",
    "exports": [
@@ -22166,6 +22467,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "property-grid",
    "category": "panels",
    "description": "Label/value grid. Values may be plain text or editors such as Input and Switch.",
    "exports": [
@@ -22222,6 +22524,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "provider-selector",
    "category": "ai",
    "description": "Chooses an AI provider.",
    "exports": [
@@ -22318,6 +22621,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "questionnaire",
    "category": "ai",
    "description": "Step-by-step questions an assistant asks the user.",
    "exports": [
@@ -22394,6 +22698,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "quick-switcher",
    "category": "workspace",
    "description": "Palette preset for jumping to documents.",
    "exports": [
@@ -22475,6 +22780,7 @@
     "native/radio-group"
    ],
    "stability": "beta",
+   "registry": "radio-group",
    "category": "forms",
    "description": "One choice from a short visible list.",
    "exports": [
@@ -22535,6 +22841,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "reasoning-summary",
    "category": "ai",
    "description": "Displays a reasoning summary supplied by the model. It never derives one.",
    "exports": [
@@ -22600,6 +22907,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "recording-indicator",
    "category": "audio",
    "description": "Shows that recording is active, with elapsed time.",
    "exports": [
@@ -22665,6 +22973,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "recording-panel",
    "category": "audio",
    "description": "Recorder with a short explanation of microphone use.",
    "exports": [
@@ -22729,6 +23038,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "registration-form",
    "category": "forms",
    "description": "Creates an account with accepted terms.",
    "exports": [
@@ -22791,6 +23101,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "resizable",
    "category": "layout",
    "description": "Panels with draggable dividers.",
    "exports": [
@@ -22895,6 +23206,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "response",
    "category": "ai",
    "description": "Streaming Markdown answer.",
    "exports": [
@@ -22948,6 +23260,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "responsive-panels",
    "category": "layout",
    "description": "Columns that stack on phones, pair on tablets and sit side by side on desktops.",
    "exports": [
@@ -23003,6 +23316,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "restore-button",
    "category": "window",
    "description": "Restores a maximized window.",
    "exports": [
@@ -23053,6 +23367,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "ribbon",
    "category": "workspace",
    "description": "Obsidian-style name for the same strip when it holds commands instead of views.",
    "exports": [
@@ -23223,6 +23538,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "schema-form",
    "category": "forms",
    "description": "Form described by data. Fields validate on submit, then live; the first invalid field receives focus; a failed submit keeps everything the user typed.",
    "exports": [
@@ -23314,6 +23630,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "scroll-area",
    "category": "layout",
    "description": "Scroll container with unobtrusive scrollbars.",
    "exports": [
@@ -23368,6 +23685,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "scrub-bar",
    "category": "audio",
    "description": "Seek bar with progress, thumb and time labels.",
    "exports": [
@@ -23455,6 +23773,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "search-form",
    "category": "forms",
    "description": "Search field with a clear button.",
    "exports": [
@@ -23532,6 +23851,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "search-highlight",
    "category": "navigation",
    "description": "Highlights every occurrence of `query`, comparing with the active locale's casing.",
    "exports": [
@@ -23596,6 +23916,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "search-results",
    "category": "data",
    "description": "Matches with highlighted words.",
    "exports": [
@@ -23661,6 +23982,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "search-settings",
    "category": "settings",
    "description": "Finds settings by label, description, keywords and page title in the active language.",
    "exports": [
@@ -23707,6 +24029,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "secondary-sidebar",
    "category": "workspace",
    "description": "Sidebar at the end side.",
    "exports": [
@@ -23771,6 +24094,7 @@
     "native/select"
    ],
    "stability": "beta",
+   "registry": "select",
    "category": "forms",
    "description": "One choice from a list that opens on demand.",
    "exports": [
@@ -24257,6 +24581,7 @@
     "native/separator"
    ],
    "stability": "beta",
+   "registry": "separator",
    "category": "layout",
    "description": "Thin line between groups.",
    "exports": [
@@ -24311,6 +24636,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "setting-control",
    "category": "settings",
    "description": "Renders any setting from its description, so pages, search results and starters share one implementation.",
    "exports": [
@@ -24390,6 +24716,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "settings-form",
    "category": "forms",
    "description": "Any group of settings that must be saved together. Single settings should save immediately instead.",
    "exports": [
@@ -24461,6 +24788,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "settings-group",
    "category": "settings",
    "description": "Titled group of settings.",
    "exports": [
@@ -24523,6 +24851,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "settings-list",
    "category": "settings",
    "description": "Renders settings from a specification.",
    "exports": [
@@ -24590,6 +24919,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "settings-navigation",
    "category": "settings",
    "description": "Settings pages by group.",
    "exports": [
@@ -24660,6 +24990,7 @@
     "native/settings-row"
    ],
    "stability": "beta",
+   "registry": "settings-row",
    "category": "settings",
    "description": "Label and help on the start side, one control on the other. Wraps on narrow screens.",
    "exports": [
@@ -24737,6 +25068,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "settings-search",
    "category": "settings",
    "description": "Search field for all settings.",
    "exports": [
@@ -24798,6 +25130,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "settings-section",
    "category": "settings",
    "description": "One settings page with title and description.",
    "exports": [
@@ -24866,6 +25199,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "settings-window-layout",
    "category": "layout",
    "description": "Navigation on the start side, one readable column of settings on the other.",
    "exports": [
@@ -24941,6 +25275,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "sheet",
    "category": "overlay",
    "description": "Dialog attached to an edge of the window.",
    "exports": [
@@ -25005,6 +25340,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "shimmering-text",
    "category": "audio",
    "description": "Equivalent of the ElevenLabs UI shimmering-text, using the CSS shimmer utility instead of a JS animation.",
    "exports": [
@@ -25059,6 +25395,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "shortcut",
    "category": "keyboard",
    "description": "Keyboard shortcut in the notation of the platform.",
    "exports": [
@@ -25114,6 +25451,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "shortcut-from-event",
    "category": "keyboard",
    "description": "",
    "exports": [
@@ -25154,6 +25492,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "shortcut-recorder",
    "category": "keyboard",
    "description": "Records a shortcut from the keyboard.",
    "exports": [
@@ -25236,6 +25575,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "shortcut-settings",
    "category": "settings",
    "description": "Rebinds commands and refuses combinations already in use.",
    "exports": [
@@ -25302,6 +25642,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "sidebar",
    "category": "navigation",
    "description": "Collapsible application sidebar with groups and menus.",
    "exports": [
@@ -25428,6 +25769,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "sidebar-application-layout",
    "category": "layout",
    "description": "Collapsible application sidebar (sheet on phones) next to the page.",
    "exports": [
@@ -25505,6 +25847,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "sidebar-item",
    "category": "workspace",
    "description": "Row in a sidebar with icon and trailing content.",
    "exports": [
@@ -25576,6 +25919,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "sidebar-section",
    "category": "workspace",
    "description": "Collapsible group in a sidebar.",
    "exports": [
@@ -25658,6 +26002,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "single-sidebar-layout",
    "category": "layout",
    "description": "Workspace with one sidebar.",
    "exports": [
@@ -25773,6 +26118,7 @@
     "native/skeleton"
    ],
    "stability": "beta",
+   "registry": "skeleton",
    "category": "feedback",
    "description": "Placeholder in the shape of loading content.",
    "exports": [
@@ -25825,6 +26171,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "slider",
    "category": "forms",
    "description": "Picks a number or range along a track.",
    "exports": [
@@ -25836,6 +26183,7 @@
     "cn"
    ],
    "tokens": [
+    "background",
     "muted",
     "primary",
     "ring"
@@ -25881,6 +26229,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "sonner",
    "category": "feedback",
    "description": "Short notifications in a corner of the window.",
    "exports": [
@@ -25937,6 +26286,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "source-list",
    "category": "ai",
    "description": "Sources used for an answer.",
    "exports": [
@@ -26000,6 +26350,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "speaker-selector",
    "category": "audio",
    "description": "Chooses an audio output.",
    "exports": [
@@ -26069,6 +26420,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "speech-status",
    "category": "audio",
    "description": "Connecting, listening, processing or speaking.",
    "exports": [
@@ -26127,6 +26479,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "spinner",
    "category": "feedback",
    "description": "Indicates work without a known duration.",
    "exports": [
@@ -26179,6 +26532,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "split-button",
    "category": "actions",
    "description": "Primary action with a menu of alternatives.",
    "exports": [
@@ -26259,6 +26613,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "split-pane",
    "category": "panels",
    "description": "Percentage-based split built on react-resizable-panels.",
    "exports": [
@@ -26309,6 +26664,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "split-screen-layout",
    "category": "layout",
    "description": "Form on one half, supporting content on the other; the second half hides on small screens.",
    "exports": [
@@ -26370,6 +26726,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "statistics-row",
    "category": "data",
    "description": "Figures in one bordered row, not a wall of cards.",
    "exports": [
@@ -26438,6 +26795,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "status-bar",
    "category": "workspace",
    "description": "Thin bar at the bottom of a window.",
    "exports": [
@@ -26491,6 +26849,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "status-bar-item",
    "category": "workspace",
    "description": "Text or button in the status bar.",
    "exports": [
@@ -26555,6 +26914,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "status-icon",
    "category": "ai",
    "description": "Status glyph. Each state has its own shape, so meaning never depends on color alone.",
    "exports": [
@@ -26621,6 +26981,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "streaming-message",
    "category": "ai",
    "description": "Assistant message fed by an async iterable. Text is flushed once per frame, not once per token.",
    "exports": [
@@ -26697,6 +27058,7 @@
     "native/switch"
    ],
    "stability": "beta",
+   "registry": "switch",
    "category": "forms",
    "description": "Turns a setting on or off at once.",
    "exports": [
@@ -26767,6 +27129,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "tabbed-workspace",
    "category": "layout",
    "description": "Workspace centered on document tabs.",
    "exports": [
@@ -26877,6 +27240,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "table",
    "category": "data",
    "description": "Rows and columns with semantic markup.",
    "exports": [
@@ -26942,6 +27306,7 @@
     "native/tabs"
    ],
    "stability": "beta",
+   "registry": "tabs",
    "category": "navigation",
    "description": "Switches between views in the same place.",
    "exports": [
@@ -27009,6 +27374,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "task-progress",
    "category": "ai",
    "description": "Named task with progress and status.",
    "exports": [
@@ -27127,7 +27493,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-403-page"
   },
   {
    "id": "template/404-page",
@@ -27196,7 +27563,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-404-page"
   },
   {
    "id": "template/500-page",
@@ -27265,7 +27633,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-500-page"
   },
   {
    "id": "template/about-window",
@@ -27334,7 +27703,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-about-window"
   },
   {
    "id": "template/access-denied",
@@ -27399,7 +27769,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-access-denied"
   },
   {
    "id": "template/access-management",
@@ -27447,7 +27818,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-access-management"
   },
   {
    "id": "template/account-recovery",
@@ -27512,7 +27884,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-account-recovery"
   },
   {
    "id": "template/account-switcher",
@@ -27577,7 +27950,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-account-switcher"
   },
   {
    "id": "template/activity-history",
@@ -27652,7 +28026,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-activity-history"
   },
   {
    "id": "template/admin-dashboard",
@@ -27727,7 +28102,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-admin-dashboard"
   },
   {
    "id": "template/agent-approval-center",
@@ -27826,7 +28202,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-agent-approval-center"
   },
   {
    "id": "template/agent-builder",
@@ -27925,7 +28302,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-agent-builder"
   },
   {
    "id": "template/agent-dashboard",
@@ -28024,7 +28402,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-agent-dashboard"
   },
   {
    "id": "template/agent-execution-history",
@@ -28072,7 +28451,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-agent-execution-history"
   },
   {
    "id": "template/agent-manager",
@@ -28120,7 +28500,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-agent-manager"
   },
   {
    "id": "template/agent-monitor",
@@ -28219,7 +28600,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-agent-monitor"
   },
   {
    "id": "template/ai-chat",
@@ -28318,7 +28700,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-ai-chat"
   },
   {
    "id": "template/ai-provider-settings",
@@ -28395,7 +28778,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-ai-provider-settings"
   },
   {
    "id": "template/api-client",
@@ -28486,7 +28870,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-api-client"
   },
   {
    "id": "template/api-documentation",
@@ -28577,7 +28962,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-api-documentation"
   },
   {
    "id": "template/api-explorer",
@@ -28668,7 +29054,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-api-explorer"
   },
   {
    "id": "template/api-reference",
@@ -28740,7 +29127,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-api-reference"
   },
   {
    "id": "template/artifact-workspace",
@@ -28839,7 +29227,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-artifact-workspace"
   },
   {
    "id": "template/audio-dataset-manager",
@@ -28887,7 +29276,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-audio-dataset-manager"
   },
   {
    "id": "template/audio-device-configuration",
@@ -28976,7 +29366,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-audio-device-configuration"
   },
   {
    "id": "template/audio-editor",
@@ -29065,7 +29456,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-audio-editor"
   },
   {
    "id": "template/audio-file-browser",
@@ -29154,7 +29546,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-audio-file-browser"
   },
   {
    "id": "template/audio-player",
@@ -29243,7 +29636,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-audio-player"
   },
   {
    "id": "template/audio-processing-queue",
@@ -29291,7 +29685,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-audio-processing-queue"
   },
   {
    "id": "template/audio-studio",
@@ -29380,7 +29775,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-audio-studio"
   },
   {
    "id": "template/audit-logs",
@@ -29455,7 +29851,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-audit-logs"
   },
   {
    "id": "template/backup-manager",
@@ -29503,7 +29900,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-backup-manager"
   },
   {
    "id": "template/billing",
@@ -29578,7 +29976,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-billing"
   },
   {
    "id": "template/bookmark-manager",
@@ -29626,7 +30025,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-bookmark-manager"
   },
   {
    "id": "template/build-monitor",
@@ -29674,7 +30074,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-build-monitor"
   },
   {
    "id": "template/calendar",
@@ -29753,7 +30154,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "planner"
+   "family": "planner",
+   "registry": "page-calendar"
   },
   {
    "id": "template/changelog",
@@ -29825,7 +30227,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-changelog"
   },
   {
    "id": "template/checklist",
@@ -29904,7 +30307,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "planner"
+   "family": "planner",
+   "registry": "page-checklist"
   },
   {
    "id": "template/code-editor",
@@ -29995,7 +30399,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-code-editor"
   },
   {
    "id": "template/component-catalog",
@@ -30043,7 +30448,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-component-catalog"
   },
   {
    "id": "template/component-documentation",
@@ -30115,7 +30521,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-component-documentation"
   },
   {
    "id": "template/configuration-editor",
@@ -30206,7 +30613,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-configuration-editor"
   },
   {
    "id": "template/connection-error",
@@ -30275,7 +30683,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-connection-error"
   },
   {
    "id": "template/contact",
@@ -30347,7 +30756,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-contact"
   },
   {
    "id": "template/context-inspector",
@@ -30446,7 +30856,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-context-inspector"
   },
   {
    "id": "template/conversation-history",
@@ -30494,7 +30905,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-conversation-history"
   },
   {
    "id": "template/crash-report",
@@ -30563,7 +30975,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-crash-report"
   },
   {
    "id": "template/database-explorer",
@@ -30654,7 +31067,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-database-explorer"
   },
   {
    "id": "template/deployment-overview",
@@ -30702,7 +31116,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-deployment-overview"
   },
   {
    "id": "template/developer-profile",
@@ -30772,7 +31187,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "marketplace"
+   "family": "marketplace",
+   "registry": "page-developer-profile"
   },
   {
    "id": "template/developer-workspace",
@@ -30863,7 +31279,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-developer-workspace"
   },
   {
    "id": "template/device-setup",
@@ -30934,7 +31351,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-device-setup"
   },
   {
    "id": "template/diagnostics-center",
@@ -31025,7 +31443,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-diagnostics-center"
   },
   {
    "id": "template/diff-review",
@@ -31116,7 +31535,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-diff-review"
   },
   {
    "id": "template/document-editor",
@@ -31157,7 +31577,6 @@
     "knowledge-workspace",
     "outline-tree",
     "panel-header",
-    "property-grid",
     "response",
     "search-form",
     "search-results",
@@ -31200,7 +31619,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "workspace"
+   "family": "workspace",
+   "registry": "page-document-editor"
   },
   {
    "id": "template/documentation-article",
@@ -31272,7 +31692,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-documentation-article"
   },
   {
    "id": "template/documentation-home",
@@ -31344,7 +31765,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-documentation-home"
   },
   {
    "id": "template/download-manager",
@@ -31413,7 +31835,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-download-manager"
   },
   {
    "id": "template/email-verification",
@@ -31478,7 +31901,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-email-verification"
   },
   {
    "id": "template/empty-workspace",
@@ -31547,7 +31971,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-empty-workspace"
   },
   {
    "id": "template/environment-manager",
@@ -31595,7 +32020,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-environment-manager"
   },
   {
    "id": "template/extension-catalog",
@@ -31643,7 +32069,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-extension-catalog"
   },
   {
    "id": "template/extension-updates",
@@ -31691,7 +32118,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-extension-updates"
   },
   {
    "id": "template/faq",
@@ -31763,7 +32191,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-faq"
   },
   {
    "id": "template/file-manager",
@@ -31811,7 +32240,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-file-manager"
   },
   {
    "id": "template/first-run-wizard",
@@ -31882,7 +32312,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-first-run-wizard"
   },
   {
    "id": "template/forgot-password",
@@ -31947,7 +32378,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-forgot-password"
   },
   {
    "id": "template/getting-started",
@@ -32018,7 +32450,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-getting-started"
   },
   {
    "id": "template/git-workspace",
@@ -32109,7 +32542,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-git-workspace"
   },
   {
    "id": "template/goal-tracker",
@@ -32188,7 +32622,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "planner"
+   "family": "planner",
+   "registry": "page-goal-tracker"
   },
   {
    "id": "template/habit-tracker",
@@ -32267,7 +32702,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "planner"
+   "family": "planner",
+   "registry": "page-habit-tracker"
   },
   {
    "id": "template/help-center",
@@ -32339,7 +32775,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-help-center"
   },
   {
    "id": "template/import-data",
@@ -32410,7 +32847,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-import-data"
   },
   {
    "id": "template/installed-extensions",
@@ -32458,7 +32896,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-installed-extensions"
   },
   {
    "id": "template/invitation-acceptance",
@@ -32523,7 +32962,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-invitation-acceptance"
   },
   {
    "id": "template/journal",
@@ -32564,7 +33004,6 @@
     "knowledge-workspace",
     "outline-tree",
     "panel-header",
-    "property-grid",
     "response",
     "search-form",
     "search-results",
@@ -32607,7 +33046,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "workspace"
+   "family": "workspace",
+   "registry": "page-journal"
   },
   {
    "id": "template/kanban-board",
@@ -32686,7 +33126,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "planner"
+   "family": "planner",
+   "registry": "page-kanban-board"
   },
   {
    "id": "template/knowledge-workspace",
@@ -32727,7 +33168,6 @@
     "knowledge-workspace",
     "outline-tree",
     "panel-header",
-    "property-grid",
     "response",
     "search-form",
     "search-results",
@@ -32770,7 +33210,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "workspace"
+   "family": "workspace",
+   "registry": "page-knowledge-workspace"
   },
   {
    "id": "template/landing-page",
@@ -32842,7 +33283,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-landing-page"
   },
   {
    "id": "template/language-selection",
@@ -32913,7 +33355,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-language-selection"
   },
   {
    "id": "template/live-caption-workspace",
@@ -33002,7 +33445,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-live-caption-workspace"
   },
   {
    "id": "template/lock-screen",
@@ -33067,7 +33511,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-lock-screen"
   },
   {
    "id": "template/log-viewer",
@@ -33158,7 +33603,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-log-viewer"
   },
   {
    "id": "template/magic-link",
@@ -33223,7 +33669,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-magic-link"
   },
   {
    "id": "template/maintenance-screen",
@@ -33292,7 +33739,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-maintenance-screen"
   },
   {
    "id": "template/markdown-editor",
@@ -33333,7 +33781,6 @@
     "knowledge-workspace",
     "outline-tree",
     "panel-header",
-    "property-grid",
     "response",
     "search-form",
     "search-results",
@@ -33376,7 +33823,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "workspace"
+   "family": "workspace",
+   "registry": "page-markdown-editor"
   },
   {
    "id": "template/marketplace-home",
@@ -33446,7 +33894,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "marketplace"
+   "family": "marketplace",
+   "registry": "page-marketplace-home"
   },
   {
    "id": "template/marketplace-search",
@@ -33494,7 +33943,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-marketplace-search"
   },
   {
    "id": "template/model-manager",
@@ -33542,7 +33992,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-model-manager"
   },
   {
    "id": "template/model-playground",
@@ -33641,7 +34092,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-model-playground"
   },
   {
    "id": "template/multi-agent-workspace",
@@ -33740,7 +34192,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-multi-agent-workspace"
   },
   {
    "id": "template/notes-workspace",
@@ -33781,7 +34234,6 @@
     "knowledge-workspace",
     "outline-tree",
     "panel-header",
-    "property-grid",
     "response",
     "search-form",
     "search-results",
@@ -33824,7 +34276,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "workspace"
+   "family": "workspace",
+   "registry": "page-notes-workspace"
   },
   {
    "id": "template/notification-center",
@@ -33893,7 +34346,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-notification-center"
   },
   {
    "id": "template/offline-screen",
@@ -33962,7 +34416,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-offline-screen"
   },
   {
    "id": "template/organization-invitation",
@@ -34027,7 +34482,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-organization-invitation"
   },
   {
    "id": "template/organization-settings",
@@ -34102,7 +34558,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-organization-settings"
   },
   {
    "id": "template/organization-setup",
@@ -34173,7 +34630,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-organization-setup"
   },
   {
    "id": "template/otp-verification",
@@ -34238,7 +34696,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-otp-verification"
   },
   {
    "id": "template/passkey-setup",
@@ -34303,7 +34762,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-passkey-setup"
   },
   {
    "id": "template/passkey-sign-in",
@@ -34368,7 +34828,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-passkey-sign-in"
   },
   {
    "id": "template/passwordless-sign-in",
@@ -34433,7 +34894,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-passwordless-sign-in"
   },
   {
    "id": "template/permission-manager",
@@ -34502,7 +34964,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-permission-manager"
   },
   {
    "id": "template/permission-setup",
@@ -34573,7 +35036,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-permission-setup"
   },
   {
    "id": "template/personal-dashboard",
@@ -34652,7 +35116,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "planner"
+   "family": "planner",
+   "registry": "page-personal-dashboard"
   },
   {
    "id": "template/phone-verification",
@@ -34717,7 +35182,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-phone-verification"
   },
   {
    "id": "template/pricing",
@@ -34789,7 +35255,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-pricing"
   },
   {
    "id": "template/product-detail",
@@ -34859,7 +35326,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "marketplace"
+   "family": "marketplace",
+   "registry": "page-product-detail"
   },
   {
    "id": "template/profile-setup",
@@ -34930,7 +35398,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-profile-setup"
   },
   {
    "id": "template/prompt-library",
@@ -34978,7 +35447,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-prompt-library"
   },
   {
    "id": "template/prompt-studio",
@@ -35077,7 +35547,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-prompt-studio"
   },
   {
    "id": "template/publish-extension",
@@ -35147,7 +35618,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "marketplace"
+   "family": "marketplace",
+   "registry": "page-publish-extension"
   },
   {
    "id": "template/quick-capture",
@@ -35188,7 +35660,6 @@
     "knowledge-workspace",
     "outline-tree",
     "panel-header",
-    "property-grid",
     "response",
     "search-form",
     "search-results",
@@ -35231,7 +35702,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "workspace"
+   "family": "workspace",
+   "registry": "page-quick-capture"
   },
   {
    "id": "template/recovery-center",
@@ -35300,7 +35772,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-recovery-center"
   },
   {
    "id": "template/recovery-codes",
@@ -35365,7 +35838,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-recovery-codes"
   },
   {
    "id": "template/release-notes",
@@ -35437,7 +35911,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "site"
+   "family": "site",
+   "registry": "page-release-notes"
   },
   {
    "id": "template/reset-password",
@@ -35502,7 +35977,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-reset-password"
   },
   {
    "id": "template/roles-and-permissions",
@@ -35577,7 +36053,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-roles-and-permissions"
   },
   {
    "id": "template/session-expired",
@@ -35642,7 +36119,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-session-expired"
   },
   {
    "id": "template/settings-about",
@@ -35719,7 +36197,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-about"
   },
   {
    "id": "template/settings-accessibility",
@@ -35796,7 +36275,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-accessibility"
   },
   {
    "id": "template/settings-account",
@@ -35873,7 +36353,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-account"
   },
   {
    "id": "template/settings-advanced",
@@ -35950,7 +36431,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-advanced"
   },
   {
    "id": "template/settings-agents",
@@ -36027,7 +36509,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-agents"
   },
   {
    "id": "template/settings-ai-models",
@@ -36104,7 +36587,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-ai-models"
   },
   {
    "id": "template/settings-ai-providers",
@@ -36181,7 +36665,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-ai-providers"
   },
   {
    "id": "template/settings-appearance",
@@ -36258,7 +36743,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-appearance"
   },
   {
    "id": "template/settings-audio-devices",
@@ -36335,7 +36821,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-audio-devices"
   },
   {
    "id": "template/settings-backup",
@@ -36412,7 +36899,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-backup"
   },
   {
    "id": "template/settings-cache",
@@ -36489,7 +36977,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-cache"
   },
   {
    "id": "template/settings-developer",
@@ -36566,7 +37055,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-developer"
   },
   {
    "id": "template/settings-experimental",
@@ -36643,7 +37133,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-experimental"
   },
   {
    "id": "template/settings-extensions",
@@ -36720,7 +37211,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-extensions"
   },
   {
    "id": "template/settings-general",
@@ -36797,7 +37289,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-general"
   },
   {
    "id": "template/settings-language",
@@ -36874,7 +37367,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-language"
   },
   {
    "id": "template/settings-license",
@@ -36951,7 +37445,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-license"
   },
   {
    "id": "template/settings-network",
@@ -37028,7 +37523,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-network"
   },
   {
    "id": "template/settings-notifications",
@@ -37105,7 +37601,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-notifications"
   },
   {
    "id": "template/settings-privacy",
@@ -37182,7 +37679,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-privacy"
   },
   {
    "id": "template/settings-profile",
@@ -37259,7 +37757,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-profile"
   },
   {
    "id": "template/settings-proxy",
@@ -37336,7 +37835,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-proxy"
   },
   {
    "id": "template/settings-restore",
@@ -37413,7 +37913,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-restore"
   },
   {
    "id": "template/settings-security",
@@ -37490,7 +37991,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-security"
   },
   {
    "id": "template/settings-sessions",
@@ -37567,7 +38069,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-sessions"
   },
   {
    "id": "template/settings-shortcuts",
@@ -37644,7 +38147,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-shortcuts"
   },
   {
    "id": "template/settings-storage",
@@ -37721,7 +38225,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-storage"
   },
   {
    "id": "template/settings-updates",
@@ -37798,7 +38303,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "settings"
+   "family": "settings",
+   "registry": "page-settings-updates"
   },
   {
    "id": "template/setup-complete",
@@ -37869,7 +38375,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-setup-complete"
   },
   {
    "id": "template/sign-in",
@@ -37934,7 +38441,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-sign-in"
   },
   {
    "id": "template/sign-up",
@@ -37999,7 +38507,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-sign-up"
   },
   {
    "id": "template/social-sign-in",
@@ -38064,7 +38573,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-social-sign-in"
   },
   {
    "id": "template/speech-to-text-studio",
@@ -38153,7 +38663,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-speech-to-text-studio"
   },
   {
    "id": "template/subscription-management",
@@ -38228,7 +38739,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-subscription-management"
   },
   {
    "id": "template/system-monitor",
@@ -38319,7 +38831,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-system-monitor"
   },
   {
    "id": "template/task-manager",
@@ -38398,7 +38911,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "planner"
+   "family": "planner",
+   "registry": "page-task-manager"
   },
   {
    "id": "template/team-management",
@@ -38446,7 +38960,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-team-management"
   },
   {
    "id": "template/terminal-workspace",
@@ -38537,7 +39052,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "developer"
+   "family": "developer",
+   "registry": "page-terminal-workspace"
   },
   {
    "id": "template/test-results",
@@ -38585,7 +39101,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-test-results"
   },
   {
    "id": "template/text-to-speech-studio",
@@ -38674,7 +39191,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-text-to-speech-studio"
   },
   {
    "id": "template/theme-detail",
@@ -38744,7 +39262,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "marketplace"
+   "family": "marketplace",
+   "registry": "page-theme-detail"
   },
   {
    "id": "template/theme-marketplace",
@@ -38792,7 +39311,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-theme-marketplace"
   },
   {
    "id": "template/theme-selection",
@@ -38863,7 +39383,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-theme-selection"
   },
   {
    "id": "template/tool-execution-history",
@@ -38911,7 +39432,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-tool-execution-history"
   },
   {
    "id": "template/tool-manager",
@@ -38959,7 +39481,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-tool-manager"
   },
   {
    "id": "template/transcription-studio",
@@ -39048,7 +39571,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-transcription-studio"
   },
   {
    "id": "template/two-factor-challenge",
@@ -39113,7 +39637,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-two-factor-challenge"
   },
   {
    "id": "template/two-factor-setup",
@@ -39178,7 +39703,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "auth"
+   "family": "auth",
+   "registry": "page-two-factor-setup"
   },
   {
    "id": "template/universal-search",
@@ -39219,7 +39745,6 @@
     "knowledge-workspace",
     "outline-tree",
     "panel-header",
-    "property-grid",
     "response",
     "search-form",
     "search-results",
@@ -39262,7 +39787,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "workspace"
+   "family": "workspace",
+   "registry": "page-universal-search"
   },
   {
    "id": "template/update-center",
@@ -39331,7 +39857,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "system"
+   "family": "system",
+   "registry": "page-update-center"
   },
   {
    "id": "template/usage-analytics",
@@ -39430,7 +39957,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-usage-analytics"
   },
   {
    "id": "template/usage-limits",
@@ -39505,7 +40033,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-usage-limits"
   },
   {
    "id": "template/user-detail",
@@ -39580,7 +40109,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "admin"
+   "family": "admin",
+   "registry": "page-user-detail"
   },
   {
    "id": "template/user-management",
@@ -39628,7 +40158,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "collections"
+   "family": "collections",
+   "registry": "page-user-management"
   },
   {
    "id": "template/voice-agent",
@@ -39717,7 +40248,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-voice-agent"
   },
   {
    "id": "template/voice-chat",
@@ -39816,7 +40348,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "ai"
+   "family": "ai",
+   "registry": "page-voice-chat"
   },
   {
    "id": "template/voice-library",
@@ -39905,7 +40438,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-voice-library"
   },
   {
    "id": "template/voice-recorder",
@@ -39994,7 +40528,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "audio"
+   "family": "audio",
+   "registry": "page-voice-recorder"
   },
   {
    "id": "template/welcome",
@@ -40065,7 +40600,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-welcome"
   },
   {
    "id": "template/workspace-setup",
@@ -40136,7 +40672,8 @@
    "adaptationStatus": "original",
    "documentationStatus": "documented",
    "testStatus": "tested",
-   "family": "onboarding"
+   "family": "onboarding",
+   "registry": "page-workspace-setup"
   },
   {
    "id": "terminal-workspace",
@@ -40165,6 +40702,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "terminal-workspace",
    "category": "layout",
    "description": "Workspace with an open bottom panel.",
    "exports": [
@@ -40281,6 +40819,7 @@
     "native/textarea"
    ],
    "stability": "beta",
+   "registry": "textarea",
    "category": "forms",
    "description": "Multi-line text field that grows with its content.",
    "exports": [
@@ -40334,6 +40873,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "theme-init-script",
    "category": "theme",
    "description": "Inline in <head> before styles load to avoid a flash of the wrong theme.",
    "exports": [
@@ -40376,6 +40916,7 @@
     "native/theme-provider"
    ],
    "stability": "beta",
+   "registry": "theme-provider",
    "category": "theme",
    "description": "Applies theme, density, contrast and motion, and stores the choice.",
    "exports": [
@@ -40473,6 +41014,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "theme-scope",
    "category": "theme",
    "description": "Re-themes a subtree. Portaled overlays still follow the root unless given a container inside the scope.",
    "exports": [
@@ -40541,6 +41083,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "theme-settings",
    "category": "settings",
    "description": "Wired to ThemeProvider: changes apply immediately.",
    "exports": [
@@ -40599,6 +41142,7 @@
     "native/toggle"
    ],
    "stability": "beta",
+   "registry": "toggle",
    "category": "actions",
    "description": "Button that stays pressed.",
    "exports": [
@@ -40683,6 +41227,7 @@
     "native/toggle-group"
    ],
    "stability": "beta",
+   "registry": "toggle-group",
    "category": "actions",
    "description": "Set of toggles with single or multiple selection.",
    "exports": [
@@ -40740,6 +41285,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "token-usage",
    "category": "ai",
    "description": "Input, output and cached tokens.",
    "exports": [
@@ -40853,6 +41399,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "tool-call",
    "category": "ai",
    "description": "Tool name, status, input and output.",
    "exports": [
@@ -40943,6 +41490,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "tool-execution-panel",
    "category": "ai",
    "description": "Pending approvals above recent tool calls.",
    "exports": [
@@ -41012,6 +41560,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "tool-result",
    "category": "ai",
    "description": "Output of a tool as text, data or an element.",
    "exports": [
@@ -41072,6 +41621,7 @@
     "native/tooltip"
    ],
    "stability": "beta",
+   "registry": "tooltip",
    "category": "overlay",
    "description": "Name or hint for a control on hover and focus.",
    "exports": [
@@ -41133,6 +41683,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "top-navigation",
    "category": "navigation",
    "description": "Horizontal page links; the active one is announced.",
    "exports": [
@@ -41200,6 +41751,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "top-navigation-layout",
    "category": "layout",
    "description": "Page with site navigation at the top.",
    "exports": [
@@ -41268,6 +41820,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "trace",
    "category": "ai",
    "description": "Expandable steps of reasoning and tool use.",
    "exports": [
@@ -41332,6 +41885,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "transcript-viewer",
    "category": "audio",
    "description": "Highlights words of a transcript as audio plays.",
    "exports": [
@@ -41432,6 +41986,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "transcription-panel",
    "category": "audio",
    "description": "Live transcription: partial text stays visually distinct until the engine confirms it.",
    "exports": [
@@ -41512,6 +42067,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "transcription-view",
    "category": "audio",
    "description": "Speaker-labelled transcript. Handles finished and streaming transcription.",
    "exports": [
@@ -41591,6 +42147,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "tray-popup-layout",
    "category": "layout",
    "description": "Popup anchored to a tray icon: no title bar, header and footer rows only.",
    "exports": [
@@ -41656,6 +42213,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "tree-context-menu",
    "category": "navigation",
    "description": "Menu for a tree item.",
    "exports": [
@@ -41706,6 +42264,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "tree-indent",
    "category": "navigation",
    "description": "Guides that show the depth of a tree item.",
    "exports": [
@@ -41762,6 +42321,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "tree-view",
    "category": "navigation",
    "description": "ARIA tree with roving focus, type-ahead, rename (F2), drag and drop, and optional virtualization.",
    "exports": [
@@ -41898,6 +42458,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "typography",
    "category": "display",
    "description": "Text in one of the approved type styles.",
    "exports": [
@@ -41977,6 +42538,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "update-panel",
    "category": "system",
    "description": "Drives any updater through one async function that reports progress.",
    "exports": [
@@ -42042,6 +42604,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-audio-recorder",
    "category": "audio",
    "description": "MediaRecorder wrapper that owns the microphone only between start() and stop().",
    "exports": [
@@ -42082,6 +42645,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-chat",
    "category": "ai",
    "description": "Chat state over any AgentTransport: streaming, stopping, retrying and error recovery.",
    "exports": [
@@ -42123,6 +42687,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-history",
    "category": "core",
    "description": "Bounded undo/redo state.",
    "exports": [
@@ -42202,6 +42767,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-is-mobile",
    "category": "utility",
    "description": "",
    "exports": [
@@ -42243,6 +42809,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-locale",
    "category": "core",
    "description": "",
    "exports": [
@@ -42281,6 +42848,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-media-devices",
    "category": "audio",
    "description": "Lists audio devices. Never triggers a permission prompt by itself.",
    "exports": [
@@ -42321,6 +42889,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-optional-theme",
    "category": "theme",
    "description": "Like useTheme, but returns null instead of throwing when there is no provider.",
    "exports": [
@@ -42361,6 +42930,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-persistent-state",
    "category": "workspace",
    "description": "JSON state persisted through any PreferenceStorage. `validate` guards against stale or edited data.",
    "exports": [
@@ -42400,6 +42970,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-playback",
    "category": "audio",
    "description": "Playback clock without an audio element, for previews and for engines that keep their own time. Position updates arrive through requestAnimationFrame only while playing.",
    "exports": [
@@ -42752,6 +43323,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-shortcuts",
    "category": "keyboard",
    "description": "Window-level shortcuts. Combinations with Ctrl/Meta/Alt also work inside inputs.",
    "exports": [
@@ -42796,6 +43368,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-speech-to-text",
    "category": "audio",
    "description": "Drives any SpeechToTextAdapter. Final text is delivered through onFinal; partial text is returned.",
    "exports": [
@@ -42837,6 +43410,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-t",
    "category": "core",
    "description": "",
    "exports": [
@@ -42878,6 +43452,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-text",
    "category": "core",
    "description": "Resolves bilingual copy for the active locale. Languages other than Turkish fall back to English.",
    "exports": [
@@ -42923,6 +43498,7 @@
     "native/use-theme"
    ],
    "stability": "beta",
+   "registry": "use-theme",
    "category": "theme",
    "description": "",
    "exports": [
@@ -42960,6 +43536,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-window",
    "category": "window",
    "description": "",
    "exports": [
@@ -43000,6 +43577,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-workspace-layout",
    "category": "workspace",
    "description": "",
    "exports": [
@@ -43042,6 +43620,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "use-workspace-tabs",
    "category": "workspace",
    "description": "Tab state with sensible close behavior: closing the active tab activates its neighbor.",
    "exports": [
@@ -43083,6 +43662,7 @@
    "related": [],
    "overlaps": [],
    "stability": "beta",
+   "registry": "validate-field",
    "category": "forms",
    "description": "Validates one field with the rules every Kaiwen form shares. Exported for reuse in custom forms.",
    "exports": [
@@ -43175,6 +43755,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "virtual-tree",
    "category": "navigation",
    "description": "Tree that renders only visible rows.",
    "exports": [
@@ -43286,6 +43867,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "voice-activity-indicator",
    "category": "audio",
    "description": "Reacts to the current voice level.",
    "exports": [
@@ -43351,6 +43933,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "voice-button",
    "category": "audio",
    "description": "Record button with idle, recording, processing and result states.",
    "exports": [
@@ -43491,6 +44074,7 @@
     "native/voice-input"
    ],
    "stability": "beta",
+   "registry": "voice-input",
    "category": "audio",
    "description": "Press-to-dictate button. The adapter decides which engine runs and when the microphone opens.",
    "exports": [
@@ -43570,6 +44154,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "voice-picker",
    "category": "audio",
    "description": "Searchable list of voices with previews.",
    "exports": [
@@ -43661,6 +44246,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "voice-selection-panel",
    "category": "audio",
    "description": "Pick a voice, type a line, hear it through any TextToSpeechAdapter.",
    "exports": [
@@ -43738,6 +44324,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "volume-control",
    "category": "audio",
    "description": "Volume slider with mute.",
    "exports": [
@@ -43809,6 +44396,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "waveform",
    "category": "audio",
    "description": "Canvas waveform for static, scrolling and recorded levels.",
    "exports": [
@@ -43934,6 +44522,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "waveform-panel",
    "category": "audio",
    "description": "Static levels with the played part highlighted.",
    "exports": [
@@ -44010,6 +44599,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "window-controls",
    "category": "window",
    "description": "Renders nothing on macOS, where the OS draws the traffic lights over the titlebar.",
    "exports": [
@@ -44065,6 +44655,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "window-drag-region",
    "category": "window",
    "description": "Area that moves the window.",
    "exports": [
@@ -44115,6 +44706,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "window-frame",
    "category": "window",
    "description": "Outer surface of a desktop window.",
    "exports": [
@@ -44168,6 +44760,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "window-menu",
    "category": "window",
    "description": "Application menu for the titlebar: a Menubar without its own frame.",
    "exports": [
@@ -44214,6 +44807,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "window-provider",
    "category": "window",
    "description": "Connects window controls to Tauri, Electron or a preview.",
    "exports": [
@@ -44273,6 +44867,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "window-state-indicator",
    "category": "window",
    "description": "Shows whether the window is active, maximized or full screen.",
    "exports": [
@@ -44326,6 +44921,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "window-titlebar",
    "category": "window",
    "description": "Title bar with controls placed by platform.",
    "exports": [
@@ -44445,6 +45041,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "workspace-menu",
    "category": "navigation",
    "description": "Switches between workspaces.",
    "exports": [
@@ -44526,6 +45123,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "workspace-shell",
    "category": "layout",
    "description": "Desktop shell every workspace layout is built from. Each slot is optional; a missing slot leaves no gap and no toggle. On narrow windows the side panels become sheets.",
    "exports": [
@@ -44658,6 +45256,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "workspace-switcher",
    "category": "workspace",
    "description": "Current workspace with a list of others.",
    "exports": [
@@ -44743,6 +45342,7 @@
    ],
    "overlaps": [],
    "stability": "beta",
+   "registry": "workspace-tabs",
    "category": "workspace",
    "description": "Closable, reorderable document tabs. Arrows move focus, Ctrl+Shift+Arrows reorder, Delete closes.",
    "exports": [

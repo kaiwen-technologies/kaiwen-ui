@@ -70,11 +70,12 @@ const flat = (nodes: AgentNode[]): AgentNode[] => nodes.flatMap((n) => [n, ...fl
 export function AgentMonitorScreen() {
   const x = useText()
   const { number } = useLocale()
+  const list = agents(x)
   const [filter, setFilter] = React.useState("all")
   const [allowed, setAllowed] = React.useState(false)
-  const shown = filter === "all" ? agents : flat(agents).filter((a) => a.status === filter).map((a) => ({ ...a, children: undefined }))
+  const shown = filter === "all" ? list : flat(list).filter((a) => a.status === filter).map((a) => ({ ...a, children: undefined }))
   return (
-    <StandardScreen title={x(["Agents", "Ajanlar"])} subtitle={x([`${number(flat(agents).length)} agents`, `${number(flat(agents).length)} ajan`])} scroll={false}>
+    <StandardScreen title={x(["Agents", "Ajanlar"])} subtitle={x([`${number(flat(list).length)} agents`, `${number(flat(list).length)} ajan`])} scroll={false}>
       <View className="p-4 pb-2"><SegmentedControl label={x(["Filter", "Süz"])} value={filter} onValueChange={setFilter} options={[{ value: "all", label: x(["All", "Tümü"]) }, { value: "running", label: x(["Running", "Çalışan"]) }, { value: "error", label: x(["Failed", "Hatalı"]) }]} /></View>
       <ScrollView>
         {shown.map((a) => <AgentStatus key={a.id} agent={a} />)}

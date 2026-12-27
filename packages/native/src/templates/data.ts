@@ -1,4 +1,4 @@
-import type { AgentNode, ChatMessage, L, SpeechState, SpeechToTextAdapter } from "@kaiwen/ui-core"
+import type { AgentNode, ChatMessage, L, SpeechState, SpeechToTextAdapter, TextFn } from "@kaiwen/ui-core"
 import type { RecorderAdapter } from "../mobile/media.tsx"
 
 /** Fixed clock so previews and screenshots do not change from day to day. */
@@ -6,13 +6,13 @@ export const NOW = Date.UTC(2026, 2, 12, 13, 45)
 export const minutesAgo = (m: number) => NOW - m * 60_000
 export const people = ["Ada Aksoy", "Deniz Kaya", "Mert Yıldız", "Elif Demir", "Jonas Weber"]
 export const levels = Array.from({ length: 48 }, (_, i) => Math.abs(Math.sin(i * 0.37) * 0.6 + Math.sin(i * 1.13) * 0.35))
-export const agents: AgentNode[] = [
-  { id: "lead", name: "Lead", status: "running", detail: "Planning the release", children: [
-    { id: "code", name: "Code", status: "running", detail: "Editing 3 files" },
-    { id: "tests", name: "Tests", status: "waiting", detail: "Waiting for approval" },
+export const agents = (x: TextFn): AgentNode[] => [
+  { id: "lead", name: "Lead", status: "running", detail: x(["Planning the release", "Yayını planlıyor"]), children: [
+    { id: "code", name: "Code", status: "running", detail: x(["Editing 3 files", "3 dosyayı düzenliyor"]) },
+    { id: "tests", name: "Tests", status: "waiting", detail: x(["Waiting for approval", "Onay bekliyor"]) },
   ] },
-  { id: "docs", name: "Docs", status: "success", detail: "Changelog written" },
-  { id: "deploy", name: "Deploy", status: "error", detail: "Token expired" },
+  { id: "docs", name: "Docs", status: "success", detail: x(["Changelog written", "Değişiklik günlüğü yazıldı"]) },
+  { id: "deploy", name: "Deploy", status: "error", detail: x(["Token expired", "Anahtarın süresi doldu"]) },
 ]
 export const conversation: ChatMessage[] = [
   { id: "1", role: "user", content: "Why did the build fail?" },

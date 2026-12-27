@@ -230,12 +230,10 @@ export function PerformancePanel({ store, profiler }: { store?: SemanticStore | 
   const slowest = history.flatMap((e) => ("durationMs" in e && e.durationMs !== undefined ? [{ id: e.actionId, ms: e.durationMs }] : [])).sort((a, b) => b.ms - a.ms).slice(0, 5)
   const rows = [
     { id: "nodes", label: t("inspector.nodes"), value: number(store?.size ?? 0) },
-    // eslint-disable-next-line react-hooks/purity -- the panel polls once per second by design
     { id: "rate", label: t("inspector.eventRate"), value: number(history.filter((e) => e.at > Date.now() - 60_000).length) },
     { id: "dom", label: t("inspector.domNodes"), value: number(document.getElementsByTagName("*").length) },
     { id: "commits", label: t("inspector.commits"), value: commits ? number(commits.commits) : t("inspector.unsupported") },
     { id: "last", label: t("inspector.lastCommit"), value: commits?.commits ? ms(commits.last) : "–" },
-    // eslint-disable-next-line react-hooks/refs -- same polling
     { id: "long", label: t("inspector.longTasks"), value: longTasks.current === null ? t("inspector.unsupported") : number(longTasks.current) },
   ]
   return (

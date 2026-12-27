@@ -156,7 +156,7 @@ export function SettingsWindowLayout({ title, navigation, children, controls, cl
       </div>
       {narrow && (
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetContent side="left" className="w-72 overflow-y-auto p-2" aria-describedby={undefined}><SheetHeader className="sr-only"><SheetTitle>{x(["Settings sections", "Ayar bölümleri"])}</SheetTitle></SheetHeader><div onClick={(e) => (e.target as Element).closest("button") && setOpen(false)}>{navigation}</div></SheetContent>
+          <SheetContent side="left" className="w-72 overflow-y-auto p-2" aria-describedby={undefined}><SheetHeader className="sr-only"><SheetTitle>{x(["Settings sections", "Ayar bölümleri"])}</SheetTitle></SheetHeader><div role="presentation" onClick={(e) => (e.target as Element).closest("button") && setOpen(false)}>{navigation}</div></SheetContent>
         </Sheet>
       )}
     </div>

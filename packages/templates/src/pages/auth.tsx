@@ -68,7 +68,6 @@ export type AuthPageId = keyof typeof authSpecs
 
 const secret = "JBSW Y3DP EHPK 3PXP"
 function SecretKey() {
-  const x = useText()
   return <div className="bg-surface-recessed flex items-center gap-2 rounded-lg border px-3 py-2"><KeyRoundIcon className="text-muted-foreground size-4" /><code className="flex-1 font-mono text-sm">{secret}</code><CopyButton value={secret.replaceAll(" ", "")} /></div>
 }
 const codes = ["ABCD-1234", "KMRT-8820", "PLQX-4471", "VNBE-9036", "TYUI-1178", "GHJK-5520"]

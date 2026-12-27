@@ -22,7 +22,7 @@
     "!src/**/*.test.*"
   ],
   "bin": {
-    "kaiwen-ui-mcp": "./dist/index.js"
+    "kaiwen-ui-mcp": "./dist/bin.js"
   },
   "exports": {
     ".": {

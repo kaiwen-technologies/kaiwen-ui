@@ -12,12 +12,19 @@
     "build": "turbo run build --filter=./packages/*",
     "typecheck": "turbo run typecheck",
     "test": "vitest run",
-    "lint": "eslint . --max-warnings=0",
+    "lint": "turbo run build --filter=@kaiwen/ui-design-lint && eslint . --max-warnings=0",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "generate": "tsx scripts/build-tokens.ts && tsx --conditions=source scripts/build-manifest.ts",
+    "generate:check": "tsx --conditions=source scripts/build-manifest.ts --check",
+    "upstream:check": "node scripts/upstream/sync.mjs",
+    "registry": "tsx --conditions=source scripts/build-registry.ts registry",
+    "pack:all": "turbo run build --filter=./packages/* && node scripts/pack.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
+    "@kaiwen/ui-design-lint": "workspace:^",
+    "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "catalog:",

@@ -62,3 +62,13 @@ export interface Manifest {
   version: string
   items: ManifestItem[]
 }
+export type StarterPlatform = "web" | "tauri" | "electron" | "expo"
+export interface StarterSpec {
+  id: string
+  title: readonly [en: string, tr: string]
+  description: readonly [en: string, tr: string]
+  platforms: StarterPlatform[]
+  pages: string[]
+  mobilePages?: string[]
+}
+export interface GuideDoc { id: string; title: string; description: string; body: string }

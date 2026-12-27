@@ -105,6 +105,7 @@ export async function loadHighlighter(language: string) {
             <span
               key={index}
               style={token.htmlStyle as React.CSSProperties}
+              // eslint-disable-next-line kaiwen/no-dark-colors -- Shiki provides one color per theme
               className="text-(--shiki-light) dark:text-(--shiki-dark)"
             >
               {token.content}

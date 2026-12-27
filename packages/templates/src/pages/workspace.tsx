@@ -4,7 +4,7 @@ import { Button, cn, IconButton, Input, Kbd, Text, Textarea, ToggleGroup, Toggle
 import { Response } from "@kaiwen/ui/response"
 import { useLocale } from "@kaiwen/ui-core"
 import {
-  CommandPalette, FileTree, headingsToTree, InspectorPanel, OutlineTree, PanelHeader, PropertyGrid, SidebarItem, SidebarSection, StatusBarItem, useWorkspaceTabs, type PaletteCommand, type TreeNode,
+  CommandPalette, FileTree, headingsToTree, InspectorPanel, OutlineTree, PanelHeader, SidebarItem, SidebarSection, StatusBarItem, useWorkspaceTabs, type PaletteCommand, type TreeNode,
 } from "@kaiwen/ui-desktop"
 import { BookOpenIcon, BotIcon, CalendarIcon, CheckIcon, FileTextIcon, FilesIcon, HashIcon, LinkIcon, MicIcon, PencilIcon, PlusIcon, SearchIcon, SettingsIcon } from "lucide-react"
 import * as React from "react"

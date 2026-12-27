@@ -54,7 +54,7 @@ function Slider({
           // The thumb is the focusable slider, so it carries the name.
           aria-label={label && _values.length > 1 ? `${label} ${index + 1}` : label}
           aria-labelledby={labelledBy}
-          className="border-ring ring-ring/60 relative size-3 rounded-md border bg-white transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-2 focus-visible:ring-2 focus-visible:outline-hidden active:ring-2 block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
+          className="border-ring ring-ring/60 relative size-3 rounded-md border bg-background transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-2 focus-visible:ring-2 focus-visible:outline-hidden active:ring-2 block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
         />
       ))}
     </SliderPrimitive.Root>

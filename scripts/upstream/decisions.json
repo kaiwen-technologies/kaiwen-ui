@@ -9,7 +9,7 @@
   "elevenlabs/response": { "status": "adapted", "local": ["response"] },
   "elevenlabs/use-debounce": { "status": "excluded", "local": [], "note": "Generic helper that no component needs." },
   "elevenlabs/use-previous": { "status": "excluded", "local": [], "note": "Generic helper that no component needs." },
-  "elevenlabs/use-mobile": { "status": "merged", "local": ["use-mobile"], "note": "Identical to the shadcn hook." },
+  "elevenlabs/use-mobile": { "status": "merged", "local": ["use-is-mobile"], "note": "Identical to the shadcn hook." },
   "elevenlabs/use-scribe": { "status": "covered", "local": ["use-speech-to-text"], "note": "Bound to one provider. SpeechToTextAdapter and useSpeechToText replace it." },
   "elevenlabs/use-transcript-viewer": { "status": "adapted", "local": ["transcript-viewer"] },
   "elevenlabs/music-player-01": { "status": "covered", "local": ["template/audio-player"] },

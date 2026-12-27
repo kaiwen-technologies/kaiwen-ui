@@ -112,9 +112,9 @@ export function SearchBar({ value, onValueChange, onCancel, placeholder, classNa
   const t = useT()
   return (
     <View accessibilityRole="search" className={cn("flex-row items-center gap-2", className)}>
-      <View className="h-(--k-control-sm) flex-1 flex-row items-center gap-2 rounded-md bg-muted px-2.5">
+      <View className="h-(--k-control-sm) flex-1 flex-row items-center gap-2 rounded-md border border-transparent bg-muted px-2.5 web:focus-within:border-ring">
         <Icon as={SearchIcon} className="size-4 text-muted-foreground" />
-        <TextInput value={value} onChangeText={onValueChange} placeholder={placeholder ?? t("common.search")} aria-label={placeholder ?? t("common.search")} returnKeyType="search" autoCapitalize="none" autoCorrect={false} className="h-full min-w-0 flex-1 p-0 text-base text-foreground placeholder:text-muted-foreground" {...props} />
+        <TextInput value={value} onChangeText={onValueChange} placeholder={placeholder ?? t("common.search")} aria-label={placeholder ?? t("common.search")} returnKeyType="search" autoCapitalize="none" autoCorrect={false} className="h-full min-w-0 flex-1 p-0 text-base text-foreground web:outline-none placeholder:text-muted-foreground" {...props} />
         {value ? <IconButton icon={XIcon} label={t("common.clear")} onPress={() => onValueChange("")} className="size-6" iconClassName="size-4" /> : null}
       </View>
       {onCancel && <Pressable role="button" hitSlop={8} onPress={onCancel}><Text className="text-base">{t("common.cancel")}</Text></Pressable>}

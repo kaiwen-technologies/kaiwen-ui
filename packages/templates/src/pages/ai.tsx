@@ -57,7 +57,7 @@ export function VoiceChatPage() {
   return (
     <div className="mx-auto flex size-full max-w-lg flex-col items-center gap-6 p-6">
       <Text variant="heading" as="h1">{x(["Voice chat", "Sesli sohbet"])}</Text>
-      <div aria-hidden className="bg-surface-recessed mt-6 flex size-32 items-center justify-center rounded-full border"><span className="bg-foreground size-16 rounded-full transition-transform duration-300 motion-reduce:transition-none" style={{ transform: `scale(${state === "speaking" ? 1.25 : state === "listening" ? 1.05 : 0.75})` }} /></div>
+      <div aria-hidden className="bg-surface-recessed mt-6 flex size-32 items-center justify-center rounded-full border"><span className="bg-foreground size-16 rounded-full transition-transform duration-(--k-duration-complex) motion-reduce:transition-none" style={{ transform: `scale(${state === "speaking" ? 1.25 : state === "listening" ? 1.05 : 0.75})` }} /></div>
       <SpeechStatus state={state} />
       <ol aria-live="polite" className="min-h-24 w-full flex-1 space-y-2 overflow-auto text-center">{lines.map((l, i) => <li key={i} className={l.who === "you" ? "text-muted-foreground" : ""}><span className="sr-only">{l.who === "you" ? x(["You:", "Siz:"]) : x(["Agent:", "Ajan:"])} </span>{l.text}</li>)}{partial && <li className="text-subtle-foreground" aria-hidden>{partial}</li>}</ol>
       <Button size="lg" variant={active ? "destructive" : "default"} onClick={() => (active ? stop() : void talk())}>{active ? <PhoneOffIcon /> : <MicIcon />}{x(active ? ["End", "Bitir"] : ["Talk", "Konuş"])}</Button>

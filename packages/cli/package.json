@@ -19,17 +19,24 @@
   "files": [
     "dist",
     "src",
-    "!src/**/*.test.*"
+    "!src/**/*.test.*",
+    "templates"
   ],
   "bin": {
     "kaiwen": "./dist/index.js"
   },
   "exports": {
     ".": {
-      "source": "./src/index.ts",
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
+      "source": "./src/main.ts",
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    },
+    "./bench": {
+      "source": "./src/bench/index.ts",
+      "types": "./dist/bench/index.d.ts",
+      "default": "./dist/bench/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
@@ -42,10 +49,13 @@
     "@kaiwen/ui-manifest": "workspace:^",
     "@kaiwen/ui-tokens": "workspace:^",
     "@kaiwen/ui-semantic": "workspace:^",
-    "@kaiwen/ui-design-lint": "workspace:^"
+    "@kaiwen/ui-design-lint": "workspace:^",
+    "eslint": "^10.17.0"
   },
   "devDependencies": {
     "typescript": "catalog:",
-    "@types/node": "^22.16.0"
+    "@types/node": "^22.16.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
   }
 }

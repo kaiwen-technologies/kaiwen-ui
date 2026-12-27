@@ -19,7 +19,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 export type { ColumnDef } from "@tanstack/react-table"
 
 export interface DataTableProps<T> {
-  columns: ColumnDef<T, any>[] // eslint-disable-line @typescript-eslint/no-explicit-any -- TanStack columns are heterogeneous
+  columns: ColumnDef<T, any>[]
   data: T[]
   getRowId?: (row: T) => string
   /** Accessible name of the table. */
@@ -43,7 +43,7 @@ export function DataTable<T>({ columns, data, getRowId, label, selectable, onSel
   const [globalFilter, setGlobalFilter] = React.useState("")
   const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({})
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
-  const allColumns = React.useMemo<ColumnDef<T, any>[]>( // eslint-disable-line @typescript-eslint/no-explicit-any
+  const allColumns = React.useMemo<ColumnDef<T, any>[]>(
     () =>
       selectable
         ? [

@@ -77,7 +77,7 @@ export function ChatComposer({ value, onValueChange, onSend, onStop, running, le
   return (
     <View className={cn("flex-row items-end gap-1 border-t border-separator bg-background px-2 py-1.5", className)} {...props}>
       {leading}
-      <TextInput multiline value={value} onChangeText={onValueChange} placeholder={placeholder ?? t("chat.placeholder")} aria-label={t("chat.message")} className="max-h-36 min-h-(--k-control) flex-1 rounded-lg border border-input bg-background px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground" />
+      <TextInput multiline value={value} onChangeText={onValueChange} placeholder={placeholder ?? t("chat.placeholder")} aria-label={t("chat.message")} className="max-h-36 min-h-(--k-control) flex-1 rounded-lg border border-input bg-background px-3 py-2.5 text-base text-foreground web:resize-none web:outline-none web:focus-visible:border-ring placeholder:text-muted-foreground" />
       {running && onStop
         ? <IconButton icon={SquareIcon} label={t("chat.stop")} onPress={onStop} className="bg-primary active:bg-primary/90" iconClassName="text-primary-foreground" />
         : <IconButton icon={ArrowUpIcon} label={t("chat.send")} disabled={!text || running} onPress={() => onSend(text)} className="bg-primary active:bg-primary/90" iconClassName="text-primary-foreground" />}

@@ -454,7 +454,7 @@
       "dependencies": [],
       "status": "merged",
       "local": [
-        "use-mobile"
+        "use-is-mobile"
       ],
       "note": "Identical to the shadcn hook."
     },

@@ -41,7 +41,7 @@ export function SearchHighlight({ text, query }: { text: string; query?: string 
 }
 
 export function TreeIndent({ level }: { level: number }) {
-  return <>{Array.from({ length: level }, (_, i) => <span key={i} aria-hidden className="border-separator ms-[0.4375rem] h-full w-[0.4375rem] shrink-0 border-s" />)}</>
+  return <>{Array.from({ length: level }, (_, i) => <span key={i} aria-hidden className="border-separator ms-1.5 h-full w-2 shrink-0 border-s" />)}</>
 }
 
 export function InlineRename({ value, onCommit, onCancel, className }: { value: string; onCommit: (name: string) => void; onCancel: () => void; className?: string }) {

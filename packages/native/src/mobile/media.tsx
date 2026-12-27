@@ -194,7 +194,7 @@ export function VoiceInput({ adapter, onTranscript, onError, className, ...props
       <Pressable role="button" aria-label={t(busy ? "audio.stop" : "voice.dictate")} aria-pressed={busy} onPress={() => void (busy ? stop() : start())} className={cn("size-(--k-control) items-center justify-center rounded-full border border-border active:bg-accent", busy && "border-audio-recording")}>
         <Icon as={busy ? XIcon : MicIcon} className={cn("size-5", busy && "text-audio-recording")} />
       </Pressable>
-      <Text role="status" numberOfLines={2} className="min-w-0 flex-1 text-sm text-muted-foreground">{partial || t(`speech.${state}`)}</Text>
+      {state !== "idle" && <Text role="status" numberOfLines={2} className="min-w-0 flex-1 text-sm text-muted-foreground">{partial || t(`speech.${state}`)}</Text>}
     </View>
   )
 }
