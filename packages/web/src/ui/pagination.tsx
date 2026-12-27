@@ -85,7 +85,7 @@ function PaginationPrevious({
         className="rtl:rotate-180"
       />
       <span className="hidden sm:block">
-        {text}
+        {text ?? t("common.previous")}
       </span>
     </PaginationLink>
   )
@@ -104,7 +104,7 @@ function PaginationNext({
       className={cn("pe-2!", className)}
       {...props}
     >
-      <span className="hidden sm:block">{text ?? t("common.previous")}</span>
+      <span className="hidden sm:block">{text ?? t("common.next")}</span>
       <ChevronRightIcon
         data-icon="inline-end"
         className="rtl:rotate-180"
