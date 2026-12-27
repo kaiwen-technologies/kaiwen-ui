@@ -41857,7 +41857,8 @@
     "destructive",
     "foreground",
     "muted-foreground",
-    "ring"
+    "ring",
+    "subtle-foreground"
    ],
    "install": "pnpm add @kaiwen/ui",
    "usage": "import { FileTextIcon } from \"lucide-react\"\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceIcon, TraceLine, TraceTitle } from \"@kaiwen/ui\"\n\nexport const TraceExample = () => (\n  <Trace>\n    <TraceLine><TraceIcon><FileTextIcon /></TraceIcon><TraceTitle>Read 4 files</TraceTitle></TraceLine>\n    <TraceCollapsible>\n      <TraceCollapsibleTrigger><TraceLine><TraceTitle>Thought for 6 seconds</TraceTitle></TraceLine></TraceCollapsibleTrigger>\n      <TraceCollapsibleContent>The failing test expects a sorted list.</TraceCollapsibleContent>\n    </TraceCollapsible>\n  </Trace>\n)",

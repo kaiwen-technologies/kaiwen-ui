@@ -55,10 +55,31 @@ const now = {
   sources: Object.fromEntries(Object.entries(sources).map(([id, s]) => { const text = licenseOf(id); return [id, { repo: s.repo, revision: git(id, "rev-parse", "HEAD"), date: git(id, "log", "-1", "--format=%cs"), license: /MIT License|Permission is hereby granted, free of charge/.test(text) ? "MIT" : "UNKNOWN", licenseHash: blob(text) }] })),
   items: items.sort((a, b) => a.source.localeCompare(b.source) || a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name)),
 }
+function coverage({ sources: from, items }) {
+  const statuses = ["adapted", "reimplemented", "merged", "covered", "excluded", "missing"]
+  const rows = Object.keys(from).flatMap((s) => ["component", "block", "hook"].map((kind) => { const own = items.filter((i) => i.source === s && i.kind === kind); return own.length ? `| ${s} | ${kind} | ${own.length} | ${statuses.map((x) => own.filter((i) => i.status === x).length || "").join(" | ")} |` : "" })).filter(Boolean)
+  return `# Upstream coverage
+
+Written by \`scripts/upstream/inventory.mjs\`. Do not edit.
+
+${Object.entries(from).map(([id, s]) => `- **${id}**: [${s.repo}](https://github.com/${s.repo}/tree/${s.revision}) at \`${s.revision.slice(0, 10)}\` (${s.date}), ${s.license}`).join("\n")}
+
+| Source | Kind | Found | ${statuses.join(" | ")} |
+| --- | --- | --- | ${statuses.map(() => "---").join(" | ")} |
+${rows.join("\n")}
+
+"Adapted" keeps the upstream structure with Kaiwen tokens. "Reimplemented" has the same purpose with new code. "Merged" and "covered" point to the local item that does the job. ElevenLabs items that are plain shadcn components are counted once, under shadcn.
+
+| Item | Status | Here | Note |
+| --- | --- | --- | --- |
+${items.map((i) => `| ${i.source}/${i.kind}/${i.name} | ${i.status} | ${i.local.join(", ")} | ${i.note ?? ""} |`).join("\n")}
+`
+}
 if (!flags.includes("--check")) {
   const missing = items.filter((i) => i.status === "missing")
   if (missing.length) console.warn(`No local handling recorded for: ${missing.map((i) => `${i.source}/${i.name}`).join(", ")}`)
   writeFileSync(target, JSON.stringify(now, null, 2) + "\n")
+  writeFileSync("docs/upstream/coverage.md", coverage(now))
   console.log(`${items.length} upstream items recorded, ${missing.length} without a decision.`)
   process.exit(missing.length ? 1 : 0)
 }

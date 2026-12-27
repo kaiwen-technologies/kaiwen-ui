@@ -1,0 +1,36 @@
+name: Visual comparison
+
+# Draws every page and example on the target branch and on the change, on the same machine, and compares them.
+on:
+  pull_request:
+    paths: ["packages/**", "apps/docs/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Draw the target branch
+        run: pnpm site && pnpm test:visual --update-snapshots
+      - uses: actions/checkout@v7
+        with:
+          clean: false
+      - run: pnpm install --frozen-lockfile
+      - name: Compare the change
+        run: pnpm site && pnpm test:visual
+        env:
+          VISUAL_COMPARE: 1
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-differences
+          path: playwright-report
+          retention-days: 7

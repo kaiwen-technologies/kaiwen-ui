@@ -1,0 +1,22 @@
+name: Release files
+
+# Builds the packages a release would contain. It does not publish: see docs/release.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm changeset status
+      - run: pnpm pack:all
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: .packs
