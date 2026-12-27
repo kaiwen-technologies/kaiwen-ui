@@ -40,7 +40,8 @@
     "@kaiwen/ui-desktop": "workspace:^",
     "@kaiwen/ui-core": "workspace:^",
     "@kaiwen/ui-tokens": "workspace:^",
-    "lucide-react": "catalog:"
+    "lucide-react": "catalog:",
+    "recharts": "^3.11.3"
   },
   "peerDependencies": {
     "react": ">=19",

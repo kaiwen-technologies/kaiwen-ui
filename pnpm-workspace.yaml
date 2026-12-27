@@ -24,4 +24,6 @@ fetchRetries: 5
 overrides:
   "@reduxjs/toolkit": 2.16.0
 allowBuilds:
+  '@parcel/watcher': set this to true or false
   esbuild: true
+  "@parcel/watcher": false

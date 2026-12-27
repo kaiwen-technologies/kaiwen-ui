@@ -159,6 +159,13 @@ export const en = {
   "density.comfortable": "Comfortable",
   "density.touch": "Touch",
   "locale.label": "Language",
+  "common.back": "Back",
+  "common.done": "Done",
+  "list.refresh": "Refresh",
+  "media.photo": "Photo library",
+  "media.camera": "Take photo",
+  "media.file": "Browse files",
+  "media.pick": "Add attachment",
 } as const
 
 export type MessageKey = keyof typeof en
@@ -325,4 +332,11 @@ export const tr: Record<MessageKey, string> = {
   "density.comfortable": "Rahat",
   "density.touch": "Dokunmatik",
   "locale.label": "Dil",
+  "common.back": "Geri",
+  "common.done": "Bitti",
+  "list.refresh": "Yenile",
+  "media.photo": "Fotoğraf arşivi",
+  "media.camera": "Fotoğraf çek",
+  "media.file": "Dosyalara göz at",
+  "media.pick": "Ek ekle",
 }

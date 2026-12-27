@@ -97,3 +97,21 @@ export function themeToNativeSource(config: ThemeConfig): string {
   const both = { light: themeToNative(config, { mode: "light" }), dark: themeToNative(config, { mode: "dark" }) }
   return `export const theme = ${JSON.stringify(both, null, 2)} as const\n`
 }
+
+/** Variables for one native theme: hex colors and px sizes, which is what React Native can parse. */
+export function nativeVars(theme: ResolvedTheme): Record<string, string | number> {
+  const out: Record<string, string | number> = {}
+  for (const [k, v] of Object.entries(theme.colors)) out[`--${k}`] = toHex(v)
+  for (const [k, v] of Object.entries(theme.sizes)) out[`--k-${k}`] = `${v}px`
+  for (const [k, v] of Object.entries(theme.fontSizes)) out[`--k-text-${k}`] = `${v}px`
+  for (const [k, v] of Object.entries(theme.radii)) out[`--k-radius-${k}`] = `${v}px`
+  for (const [k, v] of Object.entries(theme.icons)) out[`--k-icon-${k}`] = `${v}px`
+  for (const [k, v] of Object.entries(theme.fontWeights)) out[`--k-weight-${k}`] = String(v)
+  return { ...out, "--k-space": `${theme.spacingUnit}px`, "--k-leading-ui": String(theme.lineHeights.ui), "--k-leading-content": String(theme.lineHeights.content), "--k-shadow-floating": theme.shadows.floating, "--k-shadow-dialog": theme.shadows.dialog }
+}
+/** Uniwind stylesheet with a light and a dark theme at touch density. */
+export function themeToNativeCss(config: ThemeConfig): string {
+  const variant = (mode: "light" | "dark") =>
+    `    @variant ${mode} {\n${Object.entries(nativeVars(resolveTheme(config, { density: "touch", mode }))).map(([k, v]) => `      ${k}: ${v};`).join("\n")}\n    }`
+  return `@layer theme {\n  :root {\n${variant("light")}\n${variant("dark")}\n  }\n}\n`
+}

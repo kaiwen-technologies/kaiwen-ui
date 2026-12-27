@@ -41,7 +41,9 @@
     "@kaiwen/ui-tokens": "workspace:^",
     "@kaiwen/ui-manifest": "workspace:^",
     "@kaiwen/ui-core": "workspace:^",
-    "lucide-react": "catalog:"
+    "lucide-react": "catalog:",
+    "@kaiwen/ui-desktop": "workspace:^",
+    "axe-core": "^4.11.0"
   },
   "peerDependencies": {
     "react": ">=19",
