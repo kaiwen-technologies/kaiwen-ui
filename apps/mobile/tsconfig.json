@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": ["react-native", "uniwind/types", "node"], "lib": ["ES2023", "DOM"], "customConditions": ["source"] },
+  "include": ["index.ts", "src", ".rnstorybook"]
+}

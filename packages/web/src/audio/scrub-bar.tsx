@@ -11,6 +11,7 @@ import {
   type HTMLAttributes,
 } from "react"
 
+import { useT } from "@kaiwen/ui-core"
 import { cn } from "../lib/utils.ts"
 import { Progress } from "../ui/progress.tsx"
 
@@ -87,6 +88,7 @@ ScrubBarContainer.displayName = "ScrubBarContainer"
 type ScrubBarTrackProps = HTMLAttributes<HTMLDivElement>
 
 function ScrubBarTrack({ className, children, ...props }: ScrubBarTrackProps) {
+  const t = useT()
   const trackRef = useRef<HTMLDivElement | null>(null)
   const { duration, onScrub, onScrubStart, onScrubEnd, value } =
     useScrubBarContext()
@@ -144,6 +146,7 @@ function ScrubBarTrack({ className, children, ...props }: ScrubBarTrackProps) {
       )}
       onPointerDown={handlePointerDown}
       role="slider"
+      aria-label={t("audio.seek")}
       aria-valuemin={0}
       aria-valuemax={duration || 0}
       aria-valuenow={clampedValue}

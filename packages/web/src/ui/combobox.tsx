@@ -3,6 +3,7 @@
 
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
+import { useT } from "@kaiwen/ui-core"
 import { cn } from "../lib/utils.ts"
 
 import { Button } from "./button.tsx"
@@ -65,6 +66,7 @@ function ComboboxInput({
   showTrigger?: boolean
   showClear?: boolean
 }) {
+  const t = useT()
   return (
     <InputGroup className={cn("w-auto", className)}>
       <ComboboxPrimitive.Input
@@ -81,7 +83,7 @@ function ComboboxInput({
             className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
             disabled={disabled}
           >
-            <ComboboxTrigger />
+            <ComboboxTrigger aria-label={t("common.open")} />
           </InputGroupButton>
         )}
         {showClear && <ComboboxClear disabled={disabled} />}

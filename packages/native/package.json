@@ -4,19 +4,58 @@
   "description": "Kaiwen UI components for React Native and Expo.",
   "license": "MIT",
   "type": "module",
-  "repository": { "type": "git", "url": "git+https://github.com/kaiwen-technologies/kaiwen-ui.git", "directory": "packages/native" },
-  "keywords": ["kaiwen-ui", "design-system", "react-native", "expo", "components"],
-  "sideEffects": ["**/*.css"],
-  "files": ["dist", "src", "!src/**/*.test.*"],
-  "exports": {
-    ".": { "source": "./src/index.ts", "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./expo": { "source": "./src/expo.ts", "types": "./dist/expo.d.ts", "default": "./dist/expo.js" },
-    "./ui/*": { "source": "./src/ui/*.tsx", "types": "./dist/ui/*.d.ts", "default": "./dist/ui/*.js" },
-    "./styles.css": "./src/styles/index.css",
-    "./package.json": "./package.json"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaiwen-technologies/kaiwen-ui.git",
+    "directory": "packages/native"
   },
-  "publishConfig": { "access": "public" },
-  "scripts": { "build": "tsc -p tsconfig.build.json", "typecheck": "tsc", "test": "jest" },
+  "keywords": [
+    "kaiwen-ui",
+    "design-system",
+    "react-native",
+    "expo",
+    "components"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.*"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./expo": {
+      "source": "./src/expo.ts",
+      "types": "./dist/expo.d.ts",
+      "default": "./dist/expo.js"
+    },
+    "./ui/*": {
+      "source": "./src/ui/*.tsx",
+      "types": "./dist/ui/*.d.ts",
+      "default": "./dist/ui/*.js"
+    },
+    "./styles.css": "./src/styles/index.css",
+    "./package.json": "./package.json",
+    "./templates": {
+      "source": "./src/templates/index.ts",
+      "types": "./dist/templates/index.d.ts",
+      "default": "./dist/templates/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "jest"
+  },
   "dependencies": {
     "@kaiwen/ui-core": "workspace:^",
     "@kaiwen/ui-tokens": "workspace:^",
@@ -62,7 +101,14 @@
     "tailwindcss": ">=4",
     "uniwind": ">=1.6"
   },
-  "peerDependenciesMeta": { "expo-audio": { "optional": true }, "expo-document-picker": { "optional": true } },
+  "peerDependenciesMeta": {
+    "expo-audio": {
+      "optional": true
+    },
+    "expo-document-picker": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@babel/core": "^7.28.0",
     "@testing-library/react-native": "^14.1.1",

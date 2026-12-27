@@ -1,7 +1,7 @@
 "use client"
 
 import { useT } from "@kaiwen/ui-core"
-import { cn, IconButton, ResizableHandle, ResizablePanel, ResizablePanelGroup, Tabs, TabsList, TabsTrigger } from "@kaiwen/ui"
+import { cn, IconButton, ResizableHandle, ResizablePanel, ResizablePanelGroup, Tabs, TabsContent, TabsList, TabsTrigger } from "@kaiwen/ui"
 import { XIcon } from "lucide-react"
 import * as React from "react"
 
@@ -144,7 +144,7 @@ export function PanelTabs({ tabs, value, onValueChange, actions, children, class
         <TabsList variant="line">{tabs.map((x) => <TabsTrigger key={x.id} value={x.id}>{x.label}</TabsTrigger>)}</TabsList>
         {actions && <PanelActions>{actions}</PanelActions>}
       </div>
-      {children}
+      <TabsContent value={value} className="mt-0 min-h-0 flex-1 overflow-y-auto">{children}</TabsContent>
     </Tabs>
   )
 }

@@ -1,0 +1,2558 @@
+{
+  "sources": {
+    "shadcn": {
+      "repo": "shadcn-ui/ui",
+      "revision": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
+      "date": "2026-12-25",
+      "license": "MIT",
+      "licenseHash": "fad4d887a681dd49233e5ed01ee2c7a1513089a0"
+    },
+    "elevenlabs": {
+      "repo": "elevenlabs/ui",
+      "revision": "ab51fc716103525ec3746b4ec70cd868aae3a34c",
+      "date": "2026-12-11",
+      "license": "MIT",
+      "licenseHash": "f10ed71cf0f94745040d970637c31c82d2c8887a"
+    },
+    "rnr": {
+      "repo": "founded-labs/react-native-reusables",
+      "revision": "7df9e76c65c6f866a0865aa2697635c162d3484f",
+      "date": "2026-11-17",
+      "license": "MIT",
+      "licenseHash": "8e3a9ed19f4b9ecd3f71ac66a473c55c97ad7ebf"
+    }
+  },
+  "items": [
+    {
+      "name": "music-player-01",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/music-player-01",
+      "hash": "df53b73d06b15dbf2d114ce753e08443438b8a55",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/audio-player"
+      ]
+    },
+    {
+      "name": "music-player-02",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/music-player-02",
+      "hash": "025c372dee4a59fe49e29f2aa9988f1b3c120614",
+      "dependencies": [],
+      "status": "covered",
+      "local": [
+        "template/audio-player"
+      ]
+    },
+    {
+      "name": "pong-01",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/pong-01",
+      "hash": "8d2378bf06176bbe9852708f99b1f4f427f08886",
+      "dependencies": [
+        "@upstash/redis"
+      ],
+      "status": "excluded",
+      "local": [],
+      "note": "A game that demonstrates the matrix component."
+    },
+    {
+      "name": "realtime-transcriber-01",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/realtime-transcriber-01",
+      "hash": "b6975c5f5d37c321ae541cbbd7a9deb7ebfe9e88",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "next"
+      ],
+      "status": "covered",
+      "local": [
+        "template/speech-to-text-studio"
+      ]
+    },
+    {
+      "name": "speaker-01",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/speaker-01",
+      "hash": "5c0401d8dc938a04613f6f46bb223387ac01b60c",
+      "dependencies": [
+        "lucide-react",
+        "next"
+      ],
+      "status": "covered",
+      "local": [
+        "audio-playback-panel"
+      ]
+    },
+    {
+      "name": "transcriber-01",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/transcriber-01",
+      "hash": "1a6197b0fe224c209aed93d66b81271203b6f7f7",
+      "dependencies": [
+        "@elevenlabs/elevenlabs-js",
+        "lucide-react",
+        "streamdown"
+      ],
+      "status": "covered",
+      "local": [
+        "template/transcription-studio"
+      ]
+    },
+    {
+      "name": "voice-chat-01",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/voice-chat-01",
+      "hash": "b3ea49ca37bafbd7d1792ed4437bb27b3998b8f4",
+      "dependencies": [
+        "@elevenlabs/react",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/voice-chat"
+      ]
+    },
+    {
+      "name": "voice-chat-02",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/voice-chat-02",
+      "hash": "05ab1fbb893ec2c89ebd0b0eebd2d243e0466bd3",
+      "dependencies": [
+        "@elevenlabs/react",
+        "framer-motion",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/voice-chat"
+      ]
+    },
+    {
+      "name": "voice-chat-03",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/voice-chat-03",
+      "hash": "b5a1d6361300044da83810b2df8fa3a993b1f477",
+      "dependencies": [
+        "@elevenlabs/react",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/voice-agent"
+      ]
+    },
+    {
+      "name": "voice-form-01",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/voice-form-01",
+      "hash": "51ccaff384d0ffc8408e279bdcb42df29537d706",
+      "dependencies": [
+        "@elevenlabs/elevenlabs-js",
+        "@hookform/resolvers",
+        "ai",
+        "react-hook-form",
+        "zod"
+      ],
+      "status": "excluded",
+      "local": [],
+      "note": "Depends on a provider-specific server action."
+    },
+    {
+      "name": "voice-nav-01",
+      "source": "elevenlabs",
+      "kind": "block",
+      "path": "apps/www/registry/elevenlabs-ui/blocks/voice-nav-01",
+      "hash": "4fe6ff9a38ce770afccc61b4e78284f035b775dd",
+      "dependencies": [
+        "@elevenlabs/elevenlabs-js",
+        "ai",
+        "zod"
+      ],
+      "status": "excluded",
+      "local": [],
+      "note": "Depends on a provider-specific server action."
+    },
+    {
+      "name": "audio-player",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/audio-player.tsx",
+      "hash": "de6b3ab73a8805c1e0273bcf34d82b17963d0d90",
+      "dependencies": [
+        "@radix-ui/react-slider",
+        "lucide-react"
+      ],
+      "status": "adapted",
+      "local": [
+        "audio-player"
+      ]
+    },
+    {
+      "name": "bar-visualizer",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/bar-visualizer.tsx",
+      "hash": "2439f54e439afb11588a13e3ad87e7c903dc1e0b",
+      "dependencies": [],
+      "status": "adapted",
+      "local": [
+        "bar-visualizer"
+      ]
+    },
+    {
+      "name": "conversation",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/conversation.tsx",
+      "hash": "afe96e5d9545c4bd52978507d87d7eb0a3c10866",
+      "dependencies": [
+        "lucide-react",
+        "use-stick-to-bottom"
+      ],
+      "status": "reimplemented",
+      "local": [
+        "conversation"
+      ]
+    },
+    {
+      "name": "conversation-bar",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/conversation-bar.tsx",
+      "hash": "bb1442909150b63a690422a38444b6fa51908147",
+      "dependencies": [
+        "@elevenlabs/react",
+        "lucide-react"
+      ],
+      "status": "reimplemented",
+      "local": [
+        "prompt-composer",
+        "voice-input"
+      ],
+      "note": "Split into provider-free parts. Upstream requires an ElevenLabs agent."
+    },
+    {
+      "name": "live-waveform",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/live-waveform.tsx",
+      "hash": "dd12c173741362404c347b64e22f3bfd05e9fbcc",
+      "dependencies": [],
+      "status": "adapted",
+      "local": [
+        "live-waveform"
+      ]
+    },
+    {
+      "name": "matrix",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/matrix.tsx",
+      "hash": "596f2604dcb62a46864944a8788880ab809193eb",
+      "dependencies": [],
+      "status": "adapted",
+      "local": [
+        "matrix"
+      ]
+    },
+    {
+      "name": "message",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/message.tsx",
+      "hash": "59d489579cc5293d40232d234f1880858cebeb90",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "status": "merged",
+      "local": [
+        "message",
+        "bubble",
+        "chat-message"
+      ],
+      "note": "Same concept as the shadcn message and bubble components, which are used instead."
+    },
+    {
+      "name": "mic-selector",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/mic-selector.tsx",
+      "hash": "39b96f0cd1e6dcaaaa541d94dce394bc55c11612",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "reimplemented",
+      "local": [
+        "mic-selector",
+        "audio-device-selector"
+      ]
+    },
+    {
+      "name": "orb",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/orb.tsx",
+      "hash": "3928760466399d0d9278259fb7dbf2f687b7d4c0",
+      "dependencies": [
+        "@react-three/drei",
+        "@react-three/fiber",
+        "three"
+      ],
+      "status": "adapted",
+      "local": [
+        "orb"
+      ]
+    },
+    {
+      "name": "response",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/response.tsx",
+      "hash": "2f2dfb4ab77f829eaaed2739be3c9d04618b7733",
+      "dependencies": [
+        "streamdown"
+      ],
+      "status": "adapted",
+      "local": [
+        "response"
+      ]
+    },
+    {
+      "name": "scrub-bar",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/scrub-bar.tsx",
+      "hash": "ecf17e8df7316f35ff29af30cabb5d0dc226df88",
+      "dependencies": [],
+      "status": "adapted",
+      "local": [
+        "scrub-bar"
+      ]
+    },
+    {
+      "name": "shimmering-text",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/shimmering-text.tsx",
+      "hash": "e2e0a8aef6865989362539c93b02f4b5a3a4119e",
+      "dependencies": [
+        "motion"
+      ],
+      "status": "reimplemented",
+      "local": [
+        "shimmering-text"
+      ],
+      "note": "CSS animation instead of the motion library."
+    },
+    {
+      "name": "speech-input",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/speech-input.tsx",
+      "hash": "9b801c74bb5aeec4869d963c34e83ae08d88107d",
+      "dependencies": [
+        "class-variance-authority",
+        "framer-motion",
+        "lucide-react"
+      ],
+      "status": "reimplemented",
+      "local": [
+        "voice-input",
+        "dictation-input"
+      ],
+      "note": "Works with any SpeechToTextAdapter."
+    },
+    {
+      "name": "transcript-viewer",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/transcript-viewer.tsx",
+      "hash": "fb3b982dd558b99ea3f41178d95c662f74d18698",
+      "dependencies": [
+        "@elevenlabs/elevenlabs-js",
+        "lucide-react"
+      ],
+      "status": "adapted",
+      "local": [
+        "transcript-viewer"
+      ]
+    },
+    {
+      "name": "voice-button",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/voice-button.tsx",
+      "hash": "c6f95e2b14d265ea233565095fecbc8d82dc36b2",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "adapted",
+      "local": [
+        "voice-button"
+      ]
+    },
+    {
+      "name": "voice-picker",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/voice-picker.tsx",
+      "hash": "8cdac1f93d70cb2c44bbe758f37f3e2f24f9f08d",
+      "dependencies": [
+        "@elevenlabs/elevenlabs-js",
+        "lucide-react"
+      ],
+      "status": "reimplemented",
+      "local": [
+        "voice-picker"
+      ],
+      "note": "Takes provider-neutral voice data."
+    },
+    {
+      "name": "waveform",
+      "source": "elevenlabs",
+      "kind": "component",
+      "path": "apps/www/registry/elevenlabs-ui/ui/waveform.tsx",
+      "hash": "fe08f3b108764ad593852fc52dd4b957d0b20dbb",
+      "dependencies": [],
+      "status": "adapted",
+      "local": [
+        "waveform"
+      ]
+    },
+    {
+      "name": "use-debounce",
+      "source": "elevenlabs",
+      "kind": "hook",
+      "path": "apps/www/registry/elevenlabs-ui/hooks/use-debounce.ts",
+      "hash": "62400160449a492342caa9f4f0e0c4b0ccc390a0",
+      "dependencies": [],
+      "status": "excluded",
+      "local": [],
+      "note": "Generic helper that no component needs."
+    },
+    {
+      "name": "use-mobile",
+      "source": "elevenlabs",
+      "kind": "hook",
+      "path": "apps/www/registry/elevenlabs-ui/hooks/use-mobile.ts",
+      "hash": "2b0fe1dfef3b17850bbac040665f514a8ffd0f15",
+      "dependencies": [],
+      "status": "merged",
+      "local": [
+        "use-mobile"
+      ],
+      "note": "Identical to the shadcn hook."
+    },
+    {
+      "name": "use-previous",
+      "source": "elevenlabs",
+      "kind": "hook",
+      "path": "apps/www/registry/elevenlabs-ui/hooks/use-previous.ts",
+      "hash": "0b61b49a229755d80f752cfcce8bdcf3e1fc5466",
+      "dependencies": [],
+      "status": "excluded",
+      "local": [],
+      "note": "Generic helper that no component needs."
+    },
+    {
+      "name": "use-scribe",
+      "source": "elevenlabs",
+      "kind": "hook",
+      "path": "apps/www/registry/elevenlabs-ui/hooks/use-scribe.ts",
+      "hash": "9cbd195cf79f566f4e69cc643beba6908a1b5f3e",
+      "dependencies": [
+        "@elevenlabs/client"
+      ],
+      "status": "covered",
+      "local": [
+        "use-speech-to-text"
+      ],
+      "note": "Bound to one provider. SpeechToTextAdapter and useSpeechToText replace it."
+    },
+    {
+      "name": "use-transcript-viewer",
+      "source": "elevenlabs",
+      "kind": "hook",
+      "path": "apps/www/registry/elevenlabs-ui/hooks/use-transcript-viewer.ts",
+      "hash": "cfedb6b3afc394b98aa377c40beeee5455055874",
+      "dependencies": [
+        "@elevenlabs/elevenlabs-js"
+      ],
+      "status": "adapted",
+      "local": [
+        "transcript-viewer"
+      ]
+    },
+    {
+      "name": "clerk",
+      "source": "rnr",
+      "kind": "block",
+      "path": "packages/registry/src/blocks/clerk",
+      "hash": "24fb58f2c625b639e784d765f6baea2283920045",
+      "dependencies": [
+        "@clerk/expo",
+        "@rn-primitives/popover",
+        "expo-auth-session",
+        "expo-web-browser",
+        "lucide-react-native",
+        "nativewind",
+        "react-native"
+      ],
+      "status": "excluded",
+      "local": [],
+      "note": "Variants bound to the Clerk service."
+    },
+    {
+      "name": "forgot-password-form",
+      "source": "rnr",
+      "kind": "block",
+      "path": "packages/registry/src/blocks/forgot-password-form.tsx",
+      "hash": "ff4eca13842c228cc8bfd046a6753383c9c956d6",
+      "dependencies": [
+        "react-native"
+      ],
+      "status": "covered",
+      "local": [
+        "native/template/mobile-login",
+        "native/template/mobile-register"
+      ],
+      "note": "Form states of the mobile sign-in and sign-up templates."
+    },
+    {
+      "name": "reset-password-form",
+      "source": "rnr",
+      "kind": "block",
+      "path": "packages/registry/src/blocks/reset-password-form.tsx",
+      "hash": "16db6ba672a9389382e5e2c0ae3b544f72e30f98",
+      "dependencies": [
+        "react-native"
+      ],
+      "status": "covered",
+      "local": [
+        "native/template/mobile-login",
+        "native/template/mobile-register"
+      ],
+      "note": "Form states of the mobile sign-in and sign-up templates."
+    },
+    {
+      "name": "sign-in-form",
+      "source": "rnr",
+      "kind": "block",
+      "path": "packages/registry/src/blocks/sign-in-form.tsx",
+      "hash": "2b93f30ea6056096b6cab79329031b0cff6c1826",
+      "dependencies": [
+        "react-native"
+      ],
+      "status": "covered",
+      "local": [
+        "native/template/mobile-login",
+        "native/template/mobile-register"
+      ],
+      "note": "Form states of the mobile sign-in and sign-up templates."
+    },
+    {
+      "name": "sign-up-form",
+      "source": "rnr",
+      "kind": "block",
+      "path": "packages/registry/src/blocks/sign-up-form.tsx",
+      "hash": "41df7de47cb1dad4b806388aefe0cb1b2fb015d9",
+      "dependencies": [
+        "react-native"
+      ],
+      "status": "covered",
+      "local": [
+        "native/template/mobile-login",
+        "native/template/mobile-register"
+      ],
+      "note": "Form states of the mobile sign-in and sign-up templates."
+    },
+    {
+      "name": "social-connections",
+      "source": "rnr",
+      "kind": "block",
+      "path": "packages/registry/src/blocks/social-connections.tsx",
+      "hash": "ae70942839c8b6840c5268529b39ba838aa8de63",
+      "dependencies": [
+        "nativewind",
+        "react-native"
+      ],
+      "status": "covered",
+      "local": [
+        "native/template/mobile-login",
+        "native/template/mobile-register"
+      ],
+      "note": "Form states of the mobile sign-in and sign-up templates."
+    },
+    {
+      "name": "user-menu",
+      "source": "rnr",
+      "kind": "block",
+      "path": "packages/registry/src/blocks/user-menu.tsx",
+      "hash": "e34b40ebb67cd89945dfa371ece77c11ae019d16",
+      "dependencies": [
+        "@rn-primitives/popover",
+        "lucide-react-native",
+        "react-native"
+      ],
+      "status": "covered",
+      "local": [
+        "native/template/mobile-profile"
+      ]
+    },
+    {
+      "name": "verify-email-form",
+      "source": "rnr",
+      "kind": "block",
+      "path": "packages/registry/src/blocks/verify-email-form.tsx",
+      "hash": "ec80b22bbf7ebdad610ac1f805a8f17d57a21ff8",
+      "dependencies": [
+        "react-native"
+      ],
+      "status": "covered",
+      "local": [
+        "native/template/mobile-login",
+        "native/template/mobile-register"
+      ],
+      "note": "Form states of the mobile sign-in and sign-up templates."
+    },
+    {
+      "name": "accordion",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/accordion.tsx",
+      "hash": "368e0153618808d4de7d36b02df5e62c4696514a",
+      "dependencies": [
+        "@rn-primitives/accordion",
+        "lucide-react-native",
+        "react-native",
+        "react-native-reanimated"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/accordion"
+      ]
+    },
+    {
+      "name": "alert",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/alert.tsx",
+      "hash": "bfe394e5e419c5186123567c58a249091ed02590",
+      "dependencies": [
+        "lucide-react-native",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/alert"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/alert-dialog.tsx",
+      "hash": "2c9fccf55586c25a1dca947ccb0dea140bfdaacb",
+      "dependencies": [
+        "@rn-primitives/alert-dialog",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/alert-dialog"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/aspect-ratio.tsx",
+      "hash": "d5f98c2e2ab176cd3f0b151545dd35553df260a9",
+      "dependencies": [
+        "@rn-primitives/aspect-ratio"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/aspect-ratio"
+      ]
+    },
+    {
+      "name": "avatar",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/avatar.tsx",
+      "hash": "1f4cc575dd2e569b21e28cd2bfcf1828685a3e40",
+      "dependencies": [
+        "@rn-primitives/avatar"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/avatar"
+      ]
+    },
+    {
+      "name": "badge",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/badge.tsx",
+      "hash": "52681e9922e0446a914a6c0e88e064d3977ac650",
+      "dependencies": [
+        "@rn-primitives/slot",
+        "class-variance-authority",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/badge"
+      ]
+    },
+    {
+      "name": "button",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/button.tsx",
+      "hash": "31af105882c7196301d90e6579bab35cc91dce5b",
+      "dependencies": [
+        "class-variance-authority",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/button"
+      ]
+    },
+    {
+      "name": "card",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/card.tsx",
+      "hash": "ce793e72e8d40cc9bcc48f31e760a77a68333c1c",
+      "dependencies": [
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/card"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/checkbox.tsx",
+      "hash": "f667bbcc12cf08d415824bf0c04502733d50a531",
+      "dependencies": [
+        "@rn-primitives/checkbox",
+        "lucide-react-native",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/checkbox"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/collapsible.tsx",
+      "hash": "a2d66dd5cb98e84c1c43dfe045ee3ba5c4447815",
+      "dependencies": [
+        "@rn-primitives/collapsible"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/collapsible"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/context-menu.tsx",
+      "hash": "43ce069f219958db451ff9a98e76f4576faaf1d4",
+      "dependencies": [
+        "@rn-primitives/context-menu",
+        "lucide-react-native",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/context-menu"
+      ]
+    },
+    {
+      "name": "dialog",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/dialog.tsx",
+      "hash": "276a92d7832a4d03d817d2068392577274c6ce19",
+      "dependencies": [
+        "@rn-primitives/dialog",
+        "lucide-react-native",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/dialog"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/dropdown-menu.tsx",
+      "hash": "dfdd1ddb6182440fbb8322eeb74d7b7ec3317e21",
+      "dependencies": [
+        "@rn-primitives/dropdown-menu",
+        "lucide-react-native",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/dropdown-menu"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/hover-card.tsx",
+      "hash": "c685b8604d8f0701660b000672f1e3ba95f128f6",
+      "dependencies": [
+        "@rn-primitives/hover-card",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/hover-card"
+      ]
+    },
+    {
+      "name": "icon",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/icon.tsx",
+      "hash": "110db542339ba30b96823535f8308b17539b789e",
+      "dependencies": [
+        "lucide-react-native",
+        "uniwind"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/icon"
+      ]
+    },
+    {
+      "name": "input",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/input.tsx",
+      "hash": "81fa09d5da70785e8145e85cd421a793ffaa5b0c",
+      "dependencies": [
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/input"
+      ]
+    },
+    {
+      "name": "label",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/label.tsx",
+      "hash": "3d23d7e4e347d2a5669b30425e94f45133233b3b",
+      "dependencies": [
+        "@rn-primitives/label",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/label"
+      ]
+    },
+    {
+      "name": "menubar",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/menubar.tsx",
+      "hash": "72060d08b5b50b0b1a4539e1c77e075a6966db54",
+      "dependencies": [
+        "@rn-primitives/menubar",
+        "@rn-primitives/portal",
+        "lucide-react-native",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/menubar"
+      ]
+    },
+    {
+      "name": "native-only-animated-view",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/native-only-animated-view.tsx",
+      "hash": "a18d0f511c11dcf374296a91eec10ba0a37b57d6",
+      "dependencies": [
+        "react-native",
+        "react-native-reanimated"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/native-only-animated-view"
+      ]
+    },
+    {
+      "name": "popover",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/popover.tsx",
+      "hash": "78fcfb71e52e382e48aa97a4a9b894a8f4319630",
+      "dependencies": [
+        "@rn-primitives/popover",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/popover"
+      ]
+    },
+    {
+      "name": "progress",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/progress.tsx",
+      "hash": "570a0f8fa7dee0c32d51542c8ca2c81613250ba1",
+      "dependencies": [
+        "@rn-primitives/progress",
+        "react-native",
+        "react-native-reanimated"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/progress"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/radio-group.tsx",
+      "hash": "57e864f0f6902aeeb4cc4ccef7c3ea962ec271c4",
+      "dependencies": [
+        "@rn-primitives/radio-group",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/radio-group"
+      ]
+    },
+    {
+      "name": "select",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/select.tsx",
+      "hash": "923ff9c5a8bce3b9ad144cf0ac54701a0d15e4c3",
+      "dependencies": [
+        "@rn-primitives/select",
+        "lucide-react-native",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/select"
+      ]
+    },
+    {
+      "name": "separator",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/separator.tsx",
+      "hash": "976be1b41f48fd2e55c1380b07f304ec2a6b304e",
+      "dependencies": [
+        "@rn-primitives/separator"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/separator"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/skeleton.tsx",
+      "hash": "0368ad206243051c8dea401bddde154911a2255c",
+      "dependencies": [
+        "react-native",
+        "react-native-reanimated"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/skeleton"
+      ]
+    },
+    {
+      "name": "switch",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/switch.tsx",
+      "hash": "d59600252ffd25c8b1553a7c86da3445735c09d1",
+      "dependencies": [
+        "@rn-primitives/switch",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/switch"
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/tabs.tsx",
+      "hash": "f6e330713cef756e42f3a7fb67b3b8b80669bd9d",
+      "dependencies": [
+        "@rn-primitives/tabs",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/tabs"
+      ]
+    },
+    {
+      "name": "text",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/text.tsx",
+      "hash": "b085959a2ce6a7907e498d23ece5174eaf5165ab",
+      "dependencies": [
+        "@rn-primitives/slot",
+        "class-variance-authority",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/text"
+      ]
+    },
+    {
+      "name": "textarea",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/textarea.tsx",
+      "hash": "0ac810c1f840a8730694116a7268e6479bc22c6a",
+      "dependencies": [
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/textarea"
+      ]
+    },
+    {
+      "name": "toggle",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/toggle.tsx",
+      "hash": "2481c388fb0077094984e54570e0ec1574d1e2da",
+      "dependencies": [
+        "@rn-primitives/toggle",
+        "class-variance-authority",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/toggle"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/toggle-group.tsx",
+      "hash": "e8ce29710d4bb4eb8ba2724e7a566b79f9df8254",
+      "dependencies": [
+        "@rn-primitives/toggle-group",
+        "class-variance-authority",
+        "react-native"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/toggle-group"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "source": "rnr",
+      "kind": "component",
+      "path": "packages/registry/src/uniwind/components/ui/tooltip.tsx",
+      "hash": "b3e364363352f380003cce7d041241ca65bcd318",
+      "dependencies": [
+        "@rn-primitives/tooltip",
+        "react-native",
+        "react-native-reanimated",
+        "react-native-screens"
+      ],
+      "status": "adapted",
+      "local": [
+        "native/tooltip"
+      ]
+    },
+    {
+      "name": "dashboard-01",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/dashboard-01",
+      "hash": "d324f7c713af30658aa105980948d79638cd7ece",
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tabler/icons-react",
+        "@tanstack/react-table",
+        "recharts",
+        "sonner",
+        "zod"
+      ],
+      "status": "covered",
+      "local": [
+        "template/admin-dashboard"
+      ]
+    },
+    {
+      "name": "login-01",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/login-01",
+      "hash": "166c3e0ed70d46c80756d5a3b79a0b82a881ff6c",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "covered",
+      "local": [
+        "template/sign-in"
+      ]
+    },
+    {
+      "name": "login-02",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/login-02",
+      "hash": "d7364b696366ecfd18d3dc1edd4c57d1447e916f",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/sign-in"
+      ]
+    },
+    {
+      "name": "login-03",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/login-03",
+      "hash": "b2251a851de93c38b663d3ff31496fec3c2ad2ef",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/sign-in"
+      ]
+    },
+    {
+      "name": "login-04",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/login-04",
+      "hash": "d64fa6b7bf04ad715320aec40138f67d5ba46669",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "covered",
+      "local": [
+        "template/sign-in"
+      ]
+    },
+    {
+      "name": "login-05",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/login-05",
+      "hash": "47e96324894e8fac8097e92c00b26bc9d08996cd",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/magic-link"
+      ]
+    },
+    {
+      "name": "sidebar-01",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-01",
+      "hash": "a64f6fc1a359549d9fefafa8f09938cebeaca8a9",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-02",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-02",
+      "hash": "dc61b18aeaabf4b768e0617be30de25ff6c41699",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-03",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-03",
+      "hash": "63fea4c295e0191c70c15aeed8ddbb2f09c605b3",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-04",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-04",
+      "hash": "a1db6b7e83cd81135438c0fe5229391ddbc1e157",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-05",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-05",
+      "hash": "4290f2b90c0dc31ec39c1f3c71775f8376c4fd5b",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-06",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-06",
+      "hash": "7118bb922296cd68a4c6f5bd94ec13cd4642d1fc",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-07",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-07",
+      "hash": "348fbdb32a0f8532f30ee2cbfbe124e9f35ff9d0",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-08",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-08",
+      "hash": "7174439847fbfe90167c358afae1c6a1140fff57",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-09",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-09",
+      "hash": "b6488a67a31c4c09dd123c8e5ff29c534e80bf0a",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-10",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-10",
+      "hash": "0236d4350a3ac9e17917ed27c6c933937c301956",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-11",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-11",
+      "hash": "9dc0b91b6562639f9996d08063d5671dfe31ed34",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-12",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-12",
+      "hash": "71bb6e5303b09d6c32be5641600d5f5e50358a1c",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-13",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-13",
+      "hash": "f29530344fb9bd0248232f291703d5108ea9d9bf",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-14",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-14",
+      "hash": "330182aef3c35e99cdb1f29c9ba252b9070a23a3",
+      "dependencies": [],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-15",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-15",
+      "hash": "d0baffb4b5be0e29cd22c8ac030d08001441b1e5",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "sidebar-16",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/sidebar-16",
+      "hash": "a7c98b7d8c8f18d7103c195c8f04cf05b4a20f66",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "application-sidebar",
+        "collapsible-sidebar",
+        "multi-level-navigation"
+      ],
+      "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+    },
+    {
+      "name": "signup-01",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/signup-01",
+      "hash": "66ea1467b0f623e566523893a3744f09d4dc9180",
+      "dependencies": [],
+      "status": "covered",
+      "local": [
+        "template/sign-up"
+      ]
+    },
+    {
+      "name": "signup-02",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/signup-02",
+      "hash": "226686de9cff746cb342e40859c328b1451d9076",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/sign-up"
+      ]
+    },
+    {
+      "name": "signup-03",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/signup-03",
+      "hash": "f555005aa09bf7f078d2fbe3129ec6d482b673b5",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/sign-up"
+      ]
+    },
+    {
+      "name": "signup-04",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/signup-04",
+      "hash": "9cb18e27eba9cc8a3ca396cf5083094780f004ca",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "covered",
+      "local": [
+        "template/sign-up"
+      ]
+    },
+    {
+      "name": "signup-05",
+      "source": "shadcn",
+      "kind": "block",
+      "path": "apps/v4/registry/new-york-v4/blocks/signup-05",
+      "hash": "de959014fd0ecfdeaa615ef0c70e38208074dcfd",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "status": "covered",
+      "local": [
+        "template/sign-up"
+      ]
+    },
+    {
+      "name": "accordion",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/accordion.tsx",
+      "hash": "8cf54bf712b78dca13f4f72d4ec393ece4392824",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "accordion"
+      ]
+    },
+    {
+      "name": "alert",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/alert.tsx",
+      "hash": "e9aa02f381ef6e588cfb57696f76703c0f7c4ceb",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "alert"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/alert-dialog.tsx",
+      "hash": "9726776cda43f26e624e88a3dc54ec22eaefdcb3",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "alert-dialog"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/aspect-ratio.tsx",
+      "hash": "57e38fa96f9c0cb767d7b8de0d6dbc171d1b921a",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "aspect-ratio"
+      ]
+    },
+    {
+      "name": "attachment",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/attachment.tsx",
+      "hash": "b6211674f6154d7217114d8c6682706559b882ae",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "attachment"
+      ]
+    },
+    {
+      "name": "avatar",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/avatar.tsx",
+      "hash": "5521146b8a3e525170852d5aa328aed6a7d69ac5",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "avatar"
+      ]
+    },
+    {
+      "name": "badge",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/badge.tsx",
+      "hash": "b1d6ddb61bbb415afa3736a055949b732d689da3",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "badge"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/breadcrumb.tsx",
+      "hash": "7bcdf3a21029aadfc411e63a34a748288355b1ee",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "name": "bubble",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/bubble.tsx",
+      "hash": "0c9d4885ccb0b8c5a27642f6bff2b363a82a303d",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "bubble"
+      ]
+    },
+    {
+      "name": "button",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/button.tsx",
+      "hash": "e6266ffa1f7d2a694f2abad0d51c215c8248c245",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "button"
+      ]
+    },
+    {
+      "name": "button-group",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/button-group.tsx",
+      "hash": "831d57fb03390cffe842e46ac966915d3627177e",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "button-group"
+      ]
+    },
+    {
+      "name": "calendar",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/calendar.tsx",
+      "hash": "8bfe9f9c2c7d38270f4efb57052bae371ad319b1",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "react-day-picker"
+      ],
+      "status": "adapted",
+      "local": [
+        "calendar"
+      ]
+    },
+    {
+      "name": "card",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/card.tsx",
+      "hash": "2062884f29a8044fa48edf86605182eca29f8716",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "card"
+      ]
+    },
+    {
+      "name": "carousel",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/carousel.tsx",
+      "hash": "4c3ae042698a3b812d9578b7a8b93854b2ea9f1d",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "embla-carousel-react"
+      ],
+      "status": "adapted",
+      "local": [
+        "carousel"
+      ]
+    },
+    {
+      "name": "chart",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/chart.tsx",
+      "hash": "fa460c956066fbc5720ebe4203ba7353628201d5",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "status": "adapted",
+      "local": [
+        "chart"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/checkbox.tsx",
+      "hash": "0fd34ca4b01087ab971212a631dd56ffa1f9256d",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "checkbox"
+      ]
+    },
+    {
+      "name": "code-block",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/code-block.tsx",
+      "hash": "7edba201930175e60e4691cc0e8f0c92363b60a6",
+      "dependencies": [
+        "@/app",
+        "class-variance-authority",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "code-block"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/collapsible.tsx",
+      "hash": "2f7a4e7fc64a8874373c1584646a63f28cd63c47",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "collapsible"
+      ]
+    },
+    {
+      "name": "combobox",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/combobox.tsx",
+      "hash": "0662e1c59fcf92a43554a5496d62a8517dedf9c2",
+      "dependencies": [
+        "@/app",
+        "@base-ui/react",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "combobox"
+      ]
+    },
+    {
+      "name": "command",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/command.tsx",
+      "hash": "e076bcf497e46b6ae39628712b02f0915360ffa0",
+      "dependencies": [
+        "@/app",
+        "cmdk",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "command"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/context-menu.tsx",
+      "hash": "fddd712d91235f6af91e5cf6e2477e854b4316b9",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "context-menu"
+      ]
+    },
+    {
+      "name": "dialog",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/dialog.tsx",
+      "hash": "d76134f9f0da9d428cb409b0a14594c245fd40d1",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "dialog"
+      ]
+    },
+    {
+      "name": "direction",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/direction.tsx",
+      "hash": "22e165774bd595fbf41d0c45efef1cf996897983",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "direction"
+      ]
+    },
+    {
+      "name": "drawer",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/drawer.tsx",
+      "hash": "dc3938fe0f12ea68099a72969f333fc5184bc312",
+      "dependencies": [
+        "cn",
+        "vaul"
+      ],
+      "status": "adapted",
+      "local": [
+        "drawer"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/dropdown-menu.tsx",
+      "hash": "4e7077741fb5bd5118251d1b0c8e3770054a3792",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "dropdown-menu"
+      ]
+    },
+    {
+      "name": "empty",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/empty.tsx",
+      "hash": "6a49a9813c02e2ce2548402e1a63b05de550bace",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "empty"
+      ]
+    },
+    {
+      "name": "field",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/field.tsx",
+      "hash": "c927c173514fa52c6a073757bea01fef08dbb5b6",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "field"
+      ]
+    },
+    {
+      "name": "form",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/new-york-v4/ui/form.tsx",
+      "hash": "c1c77ca6098eef2a4dc6ac8be6ec2ad3100c7237",
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "react-hook-form"
+      ],
+      "status": "adapted",
+      "local": [
+        "form"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/hover-card.tsx",
+      "hash": "3a2de807addf5772d9e26683c32a876327ac4f7f",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "hover-card"
+      ]
+    },
+    {
+      "name": "input",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/input.tsx",
+      "hash": "88c9083eeb3d0c5a79626af27da43b109a673d29",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "input"
+      ]
+    },
+    {
+      "name": "input-group",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/input-group.tsx",
+      "hash": "9126487bf0c03a6aa1edce0e2b54b938722478ae",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "input-group"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/input-otp.tsx",
+      "hash": "9680970c7bfcf40588b8c69123b2d02a1e2699b6",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "input-otp"
+      ],
+      "status": "adapted",
+      "local": [
+        "input-otp"
+      ]
+    },
+    {
+      "name": "item",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/item.tsx",
+      "hash": "8b96560e6f6505a2346ee78801be3dba7bf67b40",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "item"
+      ]
+    },
+    {
+      "name": "kbd",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/kbd.tsx",
+      "hash": "1fc8d9c188183e3df985d9a1f454ca692186790f",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "kbd"
+      ]
+    },
+    {
+      "name": "label",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/label.tsx",
+      "hash": "c9bd65cb06550fbcd5953d94bb0a6bb37cf03f2e",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "label"
+      ]
+    },
+    {
+      "name": "marker",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/marker.tsx",
+      "hash": "85ad0596ab2f9ef624c9aaee1b7195f4216f8d86",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "marker"
+      ]
+    },
+    {
+      "name": "menubar",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/menubar.tsx",
+      "hash": "3074897d043a4442dffe3d96464499773496575b",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "menubar"
+      ]
+    },
+    {
+      "name": "message",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/message.tsx",
+      "hash": "ae7aef393f0714997c632fdac0755ce9d830f965",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "message"
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/message-scroller.tsx",
+      "hash": "6402bba539ef665fe267e023de6430f766dff138",
+      "dependencies": [
+        "@/app",
+        "@shadcn/react",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "message-scroller"
+      ]
+    },
+    {
+      "name": "native-select",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/native-select.tsx",
+      "hash": "273a3bc8ea586d4d525c7d3da108c65810894e93",
+      "dependencies": [
+        "@/app",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "native-select"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/navigation-menu.tsx",
+      "hash": "7d925d57b46fdf77bcce6d5a4448442c3ba45215",
+      "dependencies": [
+        "@/app",
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "navigation-menu"
+      ]
+    },
+    {
+      "name": "pagination",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/pagination.tsx",
+      "hash": "114877ed03a146a605393a49711baf660dd66acf",
+      "dependencies": [
+        "@/app",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "pagination"
+      ]
+    },
+    {
+      "name": "popover",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/popover.tsx",
+      "hash": "d8e539566cfafc43bb8b6441679b88e64e9387a2",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "popover"
+      ]
+    },
+    {
+      "name": "progress",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/progress.tsx",
+      "hash": "e53ba770fb79db26862ddaab7c51db2c0257af7d",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "progress"
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/questionnaire.tsx",
+      "hash": "0781676567a5d8bbcac688f45032118bc57f448e",
+      "dependencies": [
+        "@/app",
+        "@shadcn/react",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "questionnaire"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/radio-group.tsx",
+      "hash": "f99bd66182dda0ea6a4ba134a04e2ae6ae3c192d",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "radio-group"
+      ]
+    },
+    {
+      "name": "resizable",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/resizable.tsx",
+      "hash": "76d7a0e2dc9e2ea70b7d01bc286f7cde64fbe6c8",
+      "dependencies": [
+        "cn",
+        "react-resizable-panels"
+      ],
+      "status": "adapted",
+      "local": [
+        "resizable"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/scroll-area.tsx",
+      "hash": "cd597c803b18b1335eb5a8cbc30e3a883c9f842f",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "scroll-area"
+      ]
+    },
+    {
+      "name": "select",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/select.tsx",
+      "hash": "df255a61c5308d47b41d7109fda2c264a53406aa",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "select"
+      ]
+    },
+    {
+      "name": "separator",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/separator.tsx",
+      "hash": "c340a95405a9bfe6eb34c29c7018583db1b29d25",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "separator"
+      ]
+    },
+    {
+      "name": "sheet",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/sheet.tsx",
+      "hash": "d95a5ca396395b1252424301e5ccb9716a2b6a6a",
+      "dependencies": [
+        "@/app",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "sheet"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/sidebar.tsx",
+      "hash": "caf389104e2d6e36b8a4cc72844718a3eb933b9e",
+      "dependencies": [
+        "@/app",
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "sidebar"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/skeleton.tsx",
+      "hash": "0439455a951949f8a75be48fa2c8b8e9f3d8b0f2",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "skeleton"
+      ]
+    },
+    {
+      "name": "slider",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/slider.tsx",
+      "hash": "d94d3d8fca2e309caca599fca181720e8b6f2524",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "slider"
+      ]
+    },
+    {
+      "name": "sonner",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/sonner.tsx",
+      "hash": "0c2e93ea32d47a346e4dd0d92b916d965c09d7e5",
+      "dependencies": [
+        "@/app",
+        "next-themes",
+        "sonner"
+      ],
+      "status": "adapted",
+      "local": [
+        "sonner"
+      ]
+    },
+    {
+      "name": "spinner",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/spinner.tsx",
+      "hash": "2a91bf988618e87a3698133b0bd971a00ec3f61b",
+      "dependencies": [
+        "@/app",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "spinner"
+      ]
+    },
+    {
+      "name": "switch",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/switch.tsx",
+      "hash": "8d43e624843da44ae2c3068fa244453282735ed8",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "switch"
+      ]
+    },
+    {
+      "name": "table",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/table.tsx",
+      "hash": "160cf7aa14b8467a777eb2405053d2d968f641b9",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "table"
+      ]
+    },
+    {
+      "name": "tabs",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/tabs.tsx",
+      "hash": "4276eb90d96b577f9f16547d6c9ea67d4b74b3ff",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "tabs"
+      ]
+    },
+    {
+      "name": "textarea",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/textarea.tsx",
+      "hash": "8b8d3f1c6cc7c66c2fab2e050164f355a655b6c9",
+      "dependencies": [
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "textarea"
+      ]
+    },
+    {
+      "name": "toggle",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/toggle.tsx",
+      "hash": "37c743fa89e480f2cd7b7801cf1ae12db619e834",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "toggle"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/toggle-group.tsx",
+      "hash": "7d892c5b6faf6e98f6e3231ae0ab1e7d40238abb",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "toggle-group"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/tooltip.tsx",
+      "hash": "2b6c4e049259e7318d52e85e93e8079304fb67b5",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "status": "adapted",
+      "local": [
+        "tooltip"
+      ]
+    },
+    {
+      "name": "trace",
+      "source": "shadcn",
+      "kind": "component",
+      "path": "apps/v4/registry/bases/radix/ui/trace.tsx",
+      "hash": "7bdb64cde56de910ef0cd24fcd4af21bcff5d71b",
+      "dependencies": [
+        "@/app",
+        "cn"
+      ],
+      "status": "adapted",
+      "local": [
+        "trace"
+      ]
+    }
+  ]
+}

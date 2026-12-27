@@ -25,7 +25,7 @@ export default defineConfig({
   test: {
     projects: [
       ...["tokens", "manifest", "design-lint", "cli", "mcp"].map(node),
-      ...["core", "semantic", "web", "desktop", "inspector", "templates"].map(dom),
+      ...["core", "semantic", "web", "desktop", "inspector", "templates", "examples"].map(dom),
     ],
   },
 })

@@ -8,6 +8,7 @@
     "customConditions": []
   },
   "exclude": [
-    "src/**/*.test.*"
+    "src/**/*.test.*",
+    "src/test", "src/test"
   ]
 }
