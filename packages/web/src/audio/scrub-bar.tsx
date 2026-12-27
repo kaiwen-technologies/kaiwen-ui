@@ -166,6 +166,7 @@ function ScrubBarProgress({ className, ...props }: ScrubBarProgressProps) {
   return (
     <Progress
       data-slot="scrub-bar-progress"
+      aria-hidden
       value={progress}
       className={cn("absolute h-full [&>div]:transition-none", className)}
       {...props}

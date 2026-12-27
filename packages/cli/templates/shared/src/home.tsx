@@ -30,7 +30,7 @@ export default function Home() {
     setDraft("")
   }
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-6">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-6">
       <header className="flex items-baseline justify-between">
         <h1 className="text-xl font-semibold">{t("home.title")}</h1>
         <p className="text-muted-foreground tabular-nums">{t("home.count", { count: titles.length })}</p>
@@ -61,6 +61,6 @@ export default function Home() {
           </EmptyHeader>
         </Empty>
       )}
-    </main>
+    </div>
   )
 }

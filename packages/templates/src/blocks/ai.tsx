@@ -60,8 +60,10 @@ export function ChatPanel({ chat, composerTools, empty, className }: { chat: Ret
     </div>
   )
 }
+// Markdown rendering is large, so it arrives after the first paint. Until then the text is shown as it is.
+const Markdown = React.lazy(() => import("@kaiwen/ui/response").then((m) => ({ default: m.Response })))
 function DefaultMessage({ message, onRegenerate }: { message: ChatMessage; onRegenerate?: () => void }) {
-  return <MessageView message={message} actions={message.role === "assistant" && message.status !== "running" ? <ConversationControls text={message.content} onRegenerate={onRegenerate} /> : undefined} />
+  return <MessageView message={message} actions={message.role === "assistant" && message.status !== "running" ? <ConversationControls text={message.content} onRegenerate={onRegenerate} /> : undefined}>{message.role === "assistant" ? <React.Suspense fallback={<span className="whitespace-pre-wrap">{message.content}</span>}><Markdown>{message.content}</Markdown></React.Suspense> : undefined}</MessageView>
 }
 
 export interface ConversationSummary { id: string; title: string; at: number; pinned?: boolean }

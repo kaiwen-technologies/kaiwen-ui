@@ -115,7 +115,7 @@ export function create(options: CreateOptions): { directory: string; platform: S
   put("src/pages.ts", native ? mobilePagesSource(pageIds) : pagesSource(pageIds))
   if (!native) {
     put("src/main.tsx", semantic ? get("src/main.tsx").replace("/*semantic-import*/", 'import { Semantics } from "./semantic"').replace("              <App />", "              <Semantics>\n                <App />\n              </Semantics>") : get("src/main.tsx").replace("/*semantic-import*/\n", ""))
-    put("src/app.tsx", semantic ? get("src/app.tsx").replace("/*semantic-page-import*/", 'import { SemanticPage } from "@kaiwen/ui-semantic"').replace("            <page.component />", "            <SemanticPage id={`page.${page.id}`} title={page.label(t)}>\n              <page.component />\n            </SemanticPage>") : get("src/app.tsx").replace("/*semantic-page-import*/\n", ""))
+    put("src/app.tsx", semantic ? get("src/app.tsx").replace("/*semantic-page-import*/", 'import { SemanticPage } from "@kaiwen/ui-semantic"').replace("            <Embedded>", "            <SemanticPage id={`page.${page.id}`} title={page.label(t)}>\n            <Embedded>").replace("            </Embedded>", "            </Embedded>\n            </SemanticPage>") : get("src/app.tsx").replace("/*semantic-page-import*/\n", ""))
     if (semantic) put("src/styles.css", get("src/styles.css").replace("\n\nhtml", '\n@source "../node_modules/@kaiwen/ui-inspector/dist";\n\nhtml'))
   }
   const pkg = packageJson(name, platform, { semantic, packages: options.packages, target })
@@ -171,7 +171,7 @@ function readme({ title, platform, starter, run, semantic }: { title: string; pl
     expo: [["start", "Development server for Expo Go or a development build"], ["android", "Open on an Android device or emulator"], ["ios", "Open in the iOS simulator (macOS)"], ["web", "Open in a browser"], ["build", "Export the bundles"]],
   }
   const notes: Partial<Record<StarterPlatform, string>> = {
-    tauri: "\nTauri needs Rust and the [system packages](https://tauri.app/start/prerequisites/). `tauri icon <image>` creates the app icons; set `bundle.active` to `true` in `src-tauri/tauri.conf.json` afterwards to build installers.\n",
+    tauri: "\nTauri needs Rust and the [system packages](https://tauri.app/start/prerequisites/). `src-tauri/icons` has a placeholder; `tauri icon <image>` creates yours. Set `bundle.active` to `true` in `src-tauri/tauri.conf.json` to build installers.\n",
     expo: "\nBuilding for iOS needs macOS with Xcode. Android needs the Android SDK.\n",
   }
   return `# ${title}

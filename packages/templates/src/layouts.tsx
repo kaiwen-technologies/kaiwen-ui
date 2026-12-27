@@ -46,6 +46,8 @@ export interface WorkspaceShellProps extends Omit<Div, "children"> {
 export function WorkspaceShell({ title, titlebar, windowControls = true, activity, primary, secondary, bottom, tabs, statusBar, storage, storageKey, open, children, className, ...props }: WorkspaceShellProps) {
   const x = useText()
   const narrow = useIsMobile()
+  // The surrounding window already has its controls.
+  const embedded = React.useContext(EmbeddedContext)
   const { layout, update } = useWorkspaceLayout({ storage, storageKey, initial: { primaryOpen: open?.primary ?? true, secondaryOpen: open?.secondary ?? false, bottomOpen: open?.bottom ?? false } })
   const [sheet, setSheet] = React.useState<"primary" | "secondary" | null>(null)
   const toggle = (side: "primary" | "secondary") => (narrow ? setSheet((s) => (s === side ? null : side)) : update(side === "primary" ? { primaryOpen: !layout.primaryOpen } : { secondaryOpen: !layout.secondaryOpen }))
@@ -60,7 +62,7 @@ export function WorkspaceShell({ title, titlebar, windowControls = true, activit
   return (
     <WindowFrame className={cn("size-full", className)} {...props}>
       {showBar && (
-        <WindowTitlebar title={titlebar ? undefined : title} controls={windowControls} icon={primary && <IconButton label={labels.primary} aria-pressed={narrow ? sheet === "primary" : layout.primaryOpen} onClick={() => toggle("primary")}><PanelLeftIcon className="rtl:-scale-x-100" /></IconButton>}>
+        <WindowTitlebar title={titlebar ? undefined : title} controls={windowControls && !embedded} icon={primary && <IconButton label={labels.primary} aria-pressed={narrow ? sheet === "primary" : layout.primaryOpen} onClick={() => toggle("primary")}><PanelLeftIcon className="rtl:-scale-x-100" /></IconButton>}>
           {titlebar}
           <div className="ms-auto flex items-center">{toggles}</div>
         </WindowTitlebar>

@@ -1,6 +1,7 @@
 import { Spinner } from "@kaiwen/ui"
 import { useT } from "@kaiwen/ui-core"
 import { ActivityBar, WindowFrame, WindowTitlebar } from "@kaiwen/ui-desktop"
+import { Embedded } from "@kaiwen/ui-templates"
 import * as React from "react"
 import { showTitlebar } from "./platform"
 import { pages } from "./pages"
@@ -31,11 +32,13 @@ export function App() {
       {showTitlebar && <WindowTitlebar title="__TITLE__" />}
       <div className="flex min-h-0 flex-1">
         <ActivityBar items={[...items("main"), ...items("footer")]} value={page.id} onValueChange={navigate} />
-        <div className="min-h-0 min-w-0 flex-1 overflow-auto" key={page.id}>
+        <main className="min-h-0 min-w-0 flex-1 overflow-auto" key={page.id}>
           <React.Suspense fallback={<div className="flex h-full items-center justify-center"><Spinner aria-label={t("app.loading")} /></div>}>
-            <page.component />
+            <Embedded>
+              <page.component />
+            </Embedded>
           </React.Suspense>
-        </div>
+        </main>
       </div>
     </WindowFrame>
   )
