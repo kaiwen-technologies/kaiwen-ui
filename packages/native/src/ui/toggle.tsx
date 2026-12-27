@@ -1,41 +1,41 @@
-import { Icon } from './icon.tsx';
-import { TextClassContext } from './text.tsx';
-import { cn } from '../lib/utils.ts';
-import * as TogglePrimitive from '@rn-primitives/toggle';
-import { cva, type VariantProps } from 'class-variance-authority';
-import * as React from 'react';
-import { Platform } from 'react-native';
+import { Icon } from "./icon.tsx"
+import { TextClassContext } from "./text.tsx"
+import { cn } from "../lib/utils.ts"
+import * as TogglePrimitive from "@rn-primitives/toggle"
+import { cva, type VariantProps } from "class-variance-authority"
+import * as React from "react"
+import { Platform } from "react-native"
 
 const toggleVariants = cva(
   cn(
-    'active:bg-muted group flex flex-row items-center justify-center gap-2 rounded-md',
+    "active:bg-muted group flex flex-row items-center justify-center gap-2 rounded-md",
     Platform.select({
-      web: 'hover:bg-muted hover:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex cursor-default whitespace-nowrap outline-none transition-[color,box-shadow] focus-visible:ring-1 disabled:pointer-events-none [&_svg]:pointer-events-none',
-    })
+      web: "hover:bg-muted hover:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex cursor-default whitespace-nowrap outline-none transition-[color,box-shadow] focus-visible:ring-1 disabled:pointer-events-none [&_svg]:pointer-events-none",
+    }),
   ),
   {
     variants: {
       variant: {
-        default: 'bg-transparent',
+        default: "bg-transparent",
         outline: cn(
-          'border-input active:bg-accent border bg-transparent',
+          "border-input active:bg-accent border bg-transparent",
           Platform.select({
-            web: 'hover:bg-accent hover:text-accent-foreground',
-          })
+            web: "hover:bg-accent hover:text-accent-foreground",
+          }),
         ),
       },
       size: {
-        default: 'h-(--k-control) min-w-(--k-control) px-2.5',
-        sm: 'h-(--k-control-sm) min-w-(--k-control-sm) px-2',
-        lg: 'h-(--k-control-lg) min-w-(--k-control-lg) px-3',
+        default: "h-(--k-control) min-w-(--k-control) px-2.5",
+        sm: "h-(--k-control-sm) min-w-(--k-control-sm) px-2",
+        lg: "h-(--k-control-lg) min-w-(--k-control-lg) px-3",
       },
     },
     defaultVariants: {
-      variant: 'default',
-      size: 'default',
+      variant: "default",
+      size: "default",
     },
-  }
-);
+  },
+)
 
 function Toggle({
   className,
@@ -46,28 +46,29 @@ function Toggle({
   return (
     <TextClassContext.Provider
       value={cn(
-        'text-sm text-foreground font-medium',
+        "text-sm text-foreground font-medium",
         props.pressed
-          ? 'text-accent-foreground'
-          : Platform.select({ web: 'group-hover:text-muted-foreground' }),
-        className
-      )}>
+          ? "text-accent-foreground"
+          : Platform.select({ web: "group-hover:text-muted-foreground" }),
+        className,
+      )}
+    >
       <TogglePrimitive.Root
         className={cn(
           toggleVariants({ variant, size }),
-          props.disabled && 'opacity-50',
-          props.pressed && 'bg-accent',
-          className
+          props.disabled && "opacity-50",
+          props.pressed && "bg-accent",
+          className,
         )}
         {...props}
       />
     </TextClassContext.Provider>
-  );
+  )
 }
 
 function ToggleIcon({ className, ...props }: React.ComponentProps<typeof Icon>) {
-  const textClass = React.useContext(TextClassContext);
-  return <Icon className={cn('size-4 shrink-0', textClass, className)} {...props} />;
+  const textClass = React.useContext(TextClassContext)
+  return <Icon className={cn("size-4 shrink-0", textClass, className)} {...props} />
 }
 
-export { Toggle, ToggleIcon, toggleVariants };
+export { Toggle, ToggleIcon, toggleVariants }

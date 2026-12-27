@@ -12,10 +12,10 @@ Five neutral steps carry the layout: background, sidebar and toolbar, raised sur
 
 ## Size
 
-| | Compact | Comfortable | Touch |
-| --- | --- | --- | --- |
-| Use | Desktop tools | Web apps | Phones and tablets |
-| Pointer | Mouse | Mouse or trackpad | Finger |
+|         | Compact       | Comfortable       | Touch              |
+| ------- | ------------- | ----------------- | ------------------ |
+| Use     | Desktop tools | Web apps          | Phones and tablets |
+| Pointer | Mouse         | Mouse or trackpad | Finger             |
 
 Density changes control height, padding, rows, icons and touch areas. It does not change the type scale of reading text, and it never hides a feature.
 

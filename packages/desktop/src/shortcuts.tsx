@@ -6,25 +6,51 @@ import * as React from "react"
 
 const isMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent)
 const order = ["Ctrl", "Meta", "Alt", "Shift"]
-const alias: Record<string, string> = { control: "Ctrl", ctrl: "Ctrl", cmd: "Meta", command: "Meta", meta: "Meta", win: "Meta", option: "Alt", alt: "Alt", shift: "Shift", esc: "Escape", escape: "Escape", space: "Space", " ": "Space", plus: "+" }
-const keyName = (k: string) => alias[k.toLowerCase()] ?? (k.length === 1 ? k.toUpperCase() : k[0]!.toUpperCase() + k.slice(1))
+const alias: Record<string, string> = {
+  control: "Ctrl",
+  ctrl: "Ctrl",
+  cmd: "Meta",
+  command: "Meta",
+  meta: "Meta",
+  win: "Meta",
+  option: "Alt",
+  alt: "Alt",
+  shift: "Shift",
+  esc: "Escape",
+  escape: "Escape",
+  space: "Space",
+  " ": "Space",
+  plus: "+",
+}
+const keyName = (k: string) =>
+  alias[k.toLowerCase()] ?? (k.length === 1 ? k.toUpperCase() : k[0]!.toUpperCase() + k.slice(1))
 
 /** Canonical form such as "Ctrl+Shift+P". "Mod" becomes Meta on macOS and Ctrl elsewhere. */
 export function normalizeShortcut(shortcut: string, mac = isMac()): string {
-  const parts = shortcut.replace(/\+\+$/, "+plus").split("+").map((p) => p.trim()).filter(Boolean)
+  const parts = shortcut
+    .replace(/\+\+$/, "+plus")
+    .split("+")
+    .map((p) => p.trim())
+    .filter(Boolean)
     .map((p) => (p.toLowerCase() === "mod" ? (mac ? "Meta" : "Ctrl") : keyName(p)))
   const mods = order.filter((m) => parts.includes(m))
   return [...mods, ...parts.filter((p) => !order.includes(p))].join("+")
 }
-export function shortcutFromEvent(e: Pick<KeyboardEvent, "key" | "code" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey">): string | null {
+export function shortcutFromEvent(
+  e: Pick<KeyboardEvent, "key" | "code" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey">,
+): string | null {
   if (["Control", "Meta", "Alt", "Shift", "AltGraph", "Dead", "Process"].includes(e.key)) return null
   // With modifiers, letters and digits come from the physical key so Alt/Shift do not change them.
   const physical = /^(?:Key([A-Z])|Digit(\d))$/.exec(e.code ?? "")
   const letter = e.key.length === 1 && /[a-z]/i.test(e.key) ? e.key.toUpperCase() : null
-  const key = letter ?? ((e.altKey || e.shiftKey) && physical ? (physical[1] ?? physical[2])! : keyName(e.key))
-  return [e.ctrlKey && "Ctrl", e.metaKey && "Meta", e.altKey && "Alt", e.shiftKey && "Shift", key].filter(Boolean).join("+")
+  const key =
+    letter ?? ((e.altKey || e.shiftKey) && physical ? (physical[1] ?? physical[2])! : keyName(e.key))
+  return [e.ctrlKey && "Ctrl", e.metaKey && "Meta", e.altKey && "Alt", e.shiftKey && "Shift", key]
+    .filter(Boolean)
+    .join("+")
 }
-const editable = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
+const editable = (t: EventTarget | null) =>
+  t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
 
 export interface ShortcutBinding {
   keys: string
@@ -61,8 +87,16 @@ export function useShortcuts(bindings: ShortcutBinding[]) {
 const macGlyph: Record<string, string> = { Meta: "⌘", Alt: "⌥", Shift: "⇧", Ctrl: "⌃" }
 export function Shortcut({ keys, className }: { keys: string; className?: string }) {
   const mac = isMac()
-  const parts = normalizeShortcut(keys, mac).split("+").map((p) => p || "+")
-  return <KbdGroup className={className}>{parts.map((p) => <Kbd key={p}>{mac ? (macGlyph[p] ?? p) : p}</Kbd>)}</KbdGroup>
+  const parts = normalizeShortcut(keys, mac)
+    .split("+")
+    .map((p) => p || "+")
+  return (
+    <KbdGroup className={className}>
+      {parts.map((p) => (
+        <Kbd key={p}>{mac ? (macGlyph[p] ?? p) : p}</Kbd>
+      ))}
+    </KbdGroup>
+  )
 }
 
 export interface ShortcutRecorderProps {
@@ -73,7 +107,13 @@ export interface ShortcutRecorderProps {
   label?: string
   className?: string
 }
-export function ShortcutRecorder({ value, onValueChange, validate, label, className }: ShortcutRecorderProps) {
+export function ShortcutRecorder({
+  value,
+  onValueChange,
+  validate,
+  label,
+  className,
+}: ShortcutRecorderProps) {
   const t = useT()
   const [recording, setRecording] = React.useState(false)
   const [error, setError] = React.useState<string>()
@@ -102,7 +142,11 @@ export function ShortcutRecorder({ value, onValueChange, validate, label, classN
       >
         {recording ? t("shortcut.press") : value ? <Shortcut keys={value} /> : t("shortcut.record")}
       </Button>
-      {error && <span role="alert" className="text-destructive text-xs">{error}</span>}
+      {error && (
+        <span role="alert" className="text-destructive text-xs">
+          {error}
+        </span>
+      )}
     </div>
   )
 }

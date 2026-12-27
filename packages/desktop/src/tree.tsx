@@ -14,9 +14,21 @@ export interface TreeNode {
   badge?: React.ReactNode
   disabled?: boolean
 }
-interface FlatNode { node: TreeNode; level: number; parent: string | null; position: number; size: number }
+interface FlatNode {
+  node: TreeNode
+  level: number
+  parent: string | null
+  position: number
+  size: number
+}
 
-function flatten(nodes: TreeNode[], expanded: ReadonlySet<string>, level = 0, parent: string | null = null, out: FlatNode[] = []) {
+function flatten(
+  nodes: TreeNode[],
+  expanded: ReadonlySet<string>,
+  level = 0,
+  parent: string | null = null,
+  out: FlatNode[] = [],
+) {
   nodes.forEach((node, i) => {
     out.push({ node, level, parent, position: i + 1, size: nodes.length })
     if (node.children && expanded.has(node.id)) flatten(node.children, expanded, level + 1, node.id, out)
@@ -34,17 +46,43 @@ export function SearchHighlight({ text, query }: { text: string; query?: string 
   const parts: React.ReactNode[] = []
   let from = 0
   for (let at = hay.indexOf(needle); at >= 0; at = hay.indexOf(needle, from)) {
-    parts.push(text.slice(from, at), <mark key={at} className="bg-brand/25 text-foreground rounded-xs">{text.slice(at, at + needle.length)}</mark>)
+    parts.push(
+      text.slice(from, at),
+      <mark key={at} className="bg-brand/25 text-foreground rounded-xs">
+        {text.slice(at, at + needle.length)}
+      </mark>,
+    )
     from = at + needle.length
   }
-  return <>{parts}{text.slice(from)}</>
+  return (
+    <>
+      {parts}
+      {text.slice(from)}
+    </>
+  )
 }
 
 export function TreeIndent({ level }: { level: number }) {
-  return <>{Array.from({ length: level }, (_, i) => <span key={i} aria-hidden className="border-separator ms-1.5 h-full w-2 shrink-0 border-s" />)}</>
+  return (
+    <>
+      {Array.from({ length: level }, (_, i) => (
+        <span key={i} aria-hidden className="border-separator ms-1.5 h-full w-2 shrink-0 border-s" />
+      ))}
+    </>
+  )
 }
 
-export function InlineRename({ value, onCommit, onCancel, className }: { value: string; onCommit: (name: string) => void; onCancel: () => void; className?: string }) {
+export function InlineRename({
+  value,
+  onCommit,
+  onCancel,
+  className,
+}: {
+  value: string
+  onCommit: (name: string) => void
+  onCancel: () => void
+  className?: string
+}) {
   const { t } = useLocale()
   const done = React.useRef(false)
   const finish = (name: string | null) => {
@@ -59,7 +97,9 @@ export function InlineRename({ value, onCommit, onCancel, className }: { value: 
       autoFocus
       aria-label={t("tree.rename", { name: value })}
       defaultValue={value}
-      onFocus={(e) => e.target.setSelectionRange(0, value.lastIndexOf(".") > 0 ? value.lastIndexOf(".") : value.length)}
+      onFocus={(e) =>
+        e.target.setSelectionRange(0, value.lastIndexOf(".") > 0 ? value.lastIndexOf(".") : value.length)
+      }
       onBlur={(e) => finish(e.target.value)}
       onClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => {
@@ -67,7 +107,10 @@ export function InlineRename({ value, onCommit, onCancel, className }: { value: 
         if (e.key === "Enter" && !e.nativeEvent.isComposing) finish(e.currentTarget.value)
         if (e.key === "Escape") finish(null)
       }}
-      className={cn("bg-background border-ring h-5 min-w-0 flex-1 rounded-sm border px-1 text-sm outline-none", className)}
+      className={cn(
+        "bg-background border-ring h-5 min-w-0 flex-1 rounded-sm border px-1 text-sm outline-none",
+        className,
+      )}
     />
   )
 }
@@ -90,7 +133,8 @@ export interface TreeViewProps extends Omit<React.ComponentProps<"div">, "onSele
   virtual?: boolean
   renderIcon?: (node: TreeNode, open: boolean) => React.ReactNode
 }
-const contains = (node: TreeNode, id: string): boolean => node.id === id || !!node.children?.some((c) => contains(c, id))
+const contains = (node: TreeNode, id: string): boolean =>
+  node.id === id || !!node.children?.some((c) => contains(c, id))
 const find = (nodes: TreeNode[], id: string): TreeNode | undefined => {
   for (const n of nodes) {
     const hit = n.id === id ? n : n.children && find(n.children, id)
@@ -99,7 +143,23 @@ const find = (nodes: TreeNode[], id: string): TreeNode | undefined => {
 }
 
 /** ARIA tree with roving focus, type-ahead, rename (F2), drag and drop, and optional virtualization. */
-export function TreeView({ nodes, label, selected, onSelect, expanded, defaultExpanded = [], onExpandedChange, query, onRename, onMove, contextMenu, virtual = false, renderIcon, className, ...props }: TreeViewProps) {
+export function TreeView({
+  nodes,
+  label,
+  selected,
+  onSelect,
+  expanded,
+  defaultExpanded = [],
+  onExpandedChange,
+  query,
+  onRename,
+  onMove,
+  contextMenu,
+  virtual = false,
+  renderIcon,
+  className,
+  ...props
+}: TreeViewProps) {
   const { t, lower } = useLocale()
   const [own, setOwn] = React.useState(defaultExpanded)
   const open = React.useMemo(() => new Set(expanded ?? own), [expanded, own])
@@ -112,12 +172,23 @@ export function TreeView({ nodes, label, selected, onSelect, expanded, defaultEx
   const root = React.useRef<HTMLDivElement>(null)
   const typed = React.useRef({ text: "", at: 0 })
   const rowHeight = useOptionalTheme()?.resolved.sizes["sidebar-row"] ?? 28
-  const virtualizer = useVirtualizer({ count: flat.length, enabled: virtual, getScrollElement: () => root.current, estimateSize: () => rowHeight, overscan: 10, getItemKey: (i) => flat[i]!.node.id })
+  const virtualizer = useVirtualizer({
+    count: flat.length,
+    enabled: virtual,
+    getScrollElement: () => root.current,
+    estimateSize: () => rowHeight,
+    overscan: 10,
+    getItemKey: (i) => flat[i]!.node.id,
+  })
   React.useEffect(() => {
     if (virtual) virtualizer.measure()
   }, [virtual, virtualizer, rowHeight])
   const items = virtual ? virtualizer.getVirtualItems() : null
-  const current = flat.some((f) => f.node.id === focused) ? focused : flat.some((f) => f.node.id === selected) ? selected : flat[0]?.node.id
+  const current = flat.some((f) => f.node.id === focused)
+    ? focused
+    : flat.some((f) => f.node.id === selected)
+      ? selected
+      : flat[0]?.node.id
 
   const setExpanded = (id: string, value: boolean) => {
     const next = value ? [...open, id] : [...open].filter((x) => x !== id)
@@ -128,7 +199,9 @@ export function TreeView({ nodes, label, selected, onSelect, expanded, defaultEx
     setFocused(id)
     const index = flat.findIndex((f) => f.node.id === id)
     if (virtual) virtualizer.scrollToIndex(index)
-    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(`[data-node="${CSS.escape(id)}"]`)?.focus())
+    requestAnimationFrame(() =>
+      root.current?.querySelector<HTMLElement>(`[data-node="${CSS.escape(id)}"]`)?.focus(),
+    )
   }
   const activate = (node: TreeNode) => {
     if (node.disabled) return
@@ -139,7 +212,8 @@ export function TreeView({ nodes, label, selected, onSelect, expanded, defaultEx
     const i = flat.indexOf(f)
     const { node } = f
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl"
-    const key = rtl && e.key === "ArrowLeft" ? "ArrowRight" : rtl && e.key === "ArrowRight" ? "ArrowLeft" : e.key
+    const key =
+      rtl && e.key === "ArrowLeft" ? "ArrowRight" : rtl && e.key === "ArrowRight" ? "ArrowLeft" : e.key
     const go = (n?: FlatNode) => n && focusRow(n.node.id)
     if (key === "ArrowDown") go(flat[i + 1])
     else if (key === "ArrowUp") go(flat[i - 1])
@@ -155,9 +229,16 @@ export function TreeView({ nodes, label, selected, onSelect, expanded, defaultEx
     else if (key === "F2" && onRename) setRenaming(node.id)
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
       const now = performance.now()
-      typed.current = { text: (now - typed.current.at < 600 ? typed.current.text : "") + lower(e.key), at: now }
+      typed.current = {
+        text: (now - typed.current.at < 600 ? typed.current.text : "") + lower(e.key),
+        at: now,
+      }
       const from = typed.current.text.length > 1 ? i : i + 1
-      go([...flat.slice(from), ...flat.slice(0, from)].find((x) => lower(x.node.name).startsWith(typed.current.text)))
+      go(
+        [...flat.slice(from), ...flat.slice(0, from)].find((x) =>
+          lower(x.node.name).startsWith(typed.current.text),
+        ),
+      )
     } else return
     e.preventDefault()
     e.stopPropagation()
@@ -189,12 +270,35 @@ export function TreeView({ nodes, label, selected, onSelect, expanded, defaultEx
         tabIndex={current === node.id ? 0 : -1}
         style={style}
         draggable={!!onMove && renaming !== node.id}
-        onDragStart={(e) => { e.stopPropagation(); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", node.id); setDragging(node.id) }}
-        onDragEnd={() => { setDragging(null); setDropTarget(null) }}
-        onDragOver={(e) => { if (dragging && node.children) { e.preventDefault(); e.stopPropagation(); setDropTarget(node.id) } }}
-        onDrop={(e) => { if (node.children) { e.preventDefault(); e.stopPropagation(); drop(node.id) } }}
+        onDragStart={(e) => {
+          e.stopPropagation()
+          e.dataTransfer.effectAllowed = "move"
+          e.dataTransfer.setData("text/plain", node.id)
+          setDragging(node.id)
+        }}
+        onDragEnd={() => {
+          setDragging(null)
+          setDropTarget(null)
+        }}
+        onDragOver={(e) => {
+          if (dragging && node.children) {
+            e.preventDefault()
+            e.stopPropagation()
+            setDropTarget(node.id)
+          }
+        }}
+        onDrop={(e) => {
+          if (node.children) {
+            e.preventDefault()
+            e.stopPropagation()
+            drop(node.id)
+          }
+        }}
         onFocus={() => setFocused(node.id)}
-        onContextMenu={() => { setFocused(node.id); setMenuNode(node) }}
+        onContextMenu={() => {
+          setFocused(node.id)
+          setMenuNode(node)
+        }}
         onClick={() => activate(node)}
         onKeyDown={(e) => onKeyDown(e, f)}
         className={cn(
@@ -205,17 +309,50 @@ export function TreeView({ nodes, label, selected, onSelect, expanded, defaultEx
       >
         <TreeIndent level={level} />
         <span className="text-subtle-foreground grid w-4 shrink-0 place-items-center">
-          {node.children && <ChevronRightIcon className={cn("size-3 transition-transform rtl:-scale-x-100", isOpen && "rotate-90 rtl:rotate-90")} />}
+          {node.children && (
+            <ChevronRightIcon
+              className={cn(
+                "size-3 transition-transform rtl:-scale-x-100",
+                isOpen && "rotate-90 rtl:rotate-90",
+              )}
+            />
+          )}
         </span>
         <span className="text-muted-foreground me-1.5 grid shrink-0 place-items-center [&>svg]:size-3.5">
-          {node.icon ?? (renderIcon ? renderIcon(node, isOpen) : node.children ? (isOpen ? <FolderOpenIcon /> : <FolderIcon />) : <FileTextIcon />)}
+          {node.icon ??
+            (renderIcon ? (
+              renderIcon(node, isOpen)
+            ) : node.children ? (
+              isOpen ? (
+                <FolderOpenIcon />
+              ) : (
+                <FolderIcon />
+              )
+            ) : (
+              <FileTextIcon />
+            ))}
         </span>
         {renaming === node.id ? (
-          <InlineRename value={node.name} onCancel={() => { setRenaming(null); focusRow(node.id) }} onCommit={(name) => { setRenaming(null); onRename?.(node.id, name); focusRow(node.id) }} />
+          <InlineRename
+            value={node.name}
+            onCancel={() => {
+              setRenaming(null)
+              focusRow(node.id)
+            }}
+            onCommit={(name) => {
+              setRenaming(null)
+              onRename?.(node.id, name)
+              focusRow(node.id)
+            }}
+          />
         ) : (
-          <span className="truncate"><SearchHighlight text={node.name} query={query} /></span>
+          <span className="truncate">
+            <SearchHighlight text={node.name} query={query} />
+          </span>
         )}
-        {node.badge && <span className="text-subtle-foreground ms-auto ps-2 text-xs tabular-nums">{node.badge}</span>}
+        {node.badge && (
+          <span className="text-subtle-foreground ms-auto ps-2 text-xs tabular-nums">{node.badge}</span>
+        )}
       </div>
     )
   }
@@ -226,13 +363,29 @@ export function TreeView({ nodes, label, selected, onSelect, expanded, defaultEx
       data-slot="tree-view"
       aria-label={label ?? t("tree.label")}
       className={cn("min-w-0", virtual && "h-full overflow-y-auto", className)}
-      onDragOver={(e) => { if (dragging) { e.preventDefault(); setDropTarget(null) } }}
-      onDrop={(e) => { e.preventDefault(); drop(null) }}
+      onDragOver={(e) => {
+        if (dragging) {
+          e.preventDefault()
+          setDropTarget(null)
+        }
+      }}
+      onDrop={(e) => {
+        e.preventDefault()
+        drop(null)
+      }}
       {...props}
     >
       {items ? (
         <div role="presentation" className="relative" style={{ height: virtualizer.getTotalSize() }}>
-          {items.map((v) => row(flat[v.index]!, { position: "absolute", insetInline: 0, top: 0, height: v.size, transform: `translateY(${v.start}px)` }))}
+          {items.map((v) =>
+            row(flat[v.index]!, {
+              position: "absolute",
+              insetInline: 0,
+              top: 0,
+              height: v.size,
+              transform: `translateY(${v.start}px)`,
+            }),
+          )}
         </div>
       ) : (
         flat.map((f) => row(f))
@@ -253,7 +406,11 @@ export function TreeContextMenu(props: React.ComponentProps<typeof ContextMenuCo
 export const FileTree = TreeView
 export const VirtualTree = (props: Omit<TreeViewProps, "virtual">) => <TreeView virtual {...props} />
 
-export interface OutlineHeading { id: string; text: string; level: number }
+export interface OutlineHeading {
+  id: string
+  text: string
+  level: number
+}
 /** Nests a flat list of document headings. */
 export function headingsToTree(headings: OutlineHeading[]): TreeNode[] {
   const root: TreeNode[] = []
@@ -268,8 +425,19 @@ export function headingsToTree(headings: OutlineHeading[]): TreeNode[] {
   }
   return root
 }
-export function OutlineTree({ headings, ...props }: { headings: OutlineHeading[] } & Omit<TreeViewProps, "nodes" | "renderIcon">) {
+export function OutlineTree({
+  headings,
+  ...props
+}: { headings: OutlineHeading[] } & Omit<TreeViewProps, "nodes" | "renderIcon">) {
   const { t } = useLocale()
   const nodes = React.useMemo(() => headingsToTree(headings), [headings])
-  return <TreeView nodes={nodes} label={t("tree.outline")} defaultExpanded={headings.map((h) => h.id)} renderIcon={() => null} {...props} />
+  return (
+    <TreeView
+      nodes={nodes}
+      label={t("tree.outline")}
+      defaultExpanded={headings.map((h) => h.id)}
+      renderIcon={() => null}
+      {...props}
+    />
+  )
 }

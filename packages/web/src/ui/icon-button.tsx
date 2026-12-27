@@ -13,10 +13,25 @@ export interface IconButtonProps extends Omit<React.ComponentProps<typeof Button
 }
 
 /** Icon-only button that cannot be rendered without an accessible name. */
-export function IconButton({ label, shortcut, size = "sm", variant = "ghost", tooltip = true, side, ...props }: IconButtonProps) {
+export function IconButton({
+  label,
+  shortcut,
+  size = "sm",
+  variant = "ghost",
+  tooltip = true,
+  side,
+  ...props
+}: IconButtonProps) {
   const sizes = { xs: "icon-xs", sm: "icon-sm", md: "icon", lg: "icon-lg" } as const
   const button = (
-    <Button type="button" variant={variant} size={sizes[size]} aria-label={label} aria-keyshortcuts={shortcut} {...props} />
+    <Button
+      type="button"
+      variant={variant}
+      size={sizes[size]}
+      aria-label={label}
+      aria-keyshortcuts={shortcut}
+      {...props}
+    />
   )
   if (!tooltip) return button
   return (

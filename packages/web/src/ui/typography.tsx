@@ -17,7 +17,16 @@ const textVariants = cva("", {
   },
   defaultVariants: { variant: "ui" },
 })
-const tags = { title: "h1", heading: "h2", subheading: "h3", body: "p", ui: "span", secondary: "span", caption: "span", code: "code" } as const
+const tags = {
+  title: "h1",
+  heading: "h2",
+  subheading: "h3",
+  body: "p",
+  ui: "span",
+  secondary: "span",
+  caption: "span",
+  code: "code",
+} as const
 
 export interface TextProps extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof textVariants> {
   /** Override the element when the visual size and the heading level differ. */

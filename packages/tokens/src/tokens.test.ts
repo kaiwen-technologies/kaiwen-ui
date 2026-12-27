@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest"
 import {
-  contrastRatio, contrastReport, defaultTheme, parseTheme, resolveTheme, serializeTheme, themeToCss,
-  themeToNative, toHex, toOklch, validateTheme, densities,
+  contrastRatio,
+  contrastReport,
+  defaultTheme,
+  parseTheme,
+  resolveTheme,
+  serializeTheme,
+  themeToCss,
+  themeToNative,
+  toHex,
+  toOklch,
+  validateTheme,
+  densities,
 } from "./index.ts"
 
 describe("color", () => {
@@ -18,7 +28,9 @@ describe("default theme", () => {
   for (const mode of ["light", "dark"] as const)
     for (const contrast of ["normal", "high"] as const)
       it(`meets contrast targets (${mode}, ${contrast})`, () => {
-        expect(contrastReport(resolveTheme(defaultTheme, { mode, contrast })).filter((r) => !r.passes)).toEqual([])
+        expect(
+          contrastReport(resolveTheme(defaultTheme, { mode, contrast })).filter((r) => !r.passes),
+        ).toEqual([])
       })
   it("gives touch density accessible targets", () => {
     expect(densities.touch.control).toBeGreaterThanOrEqual(44)
@@ -43,16 +55,35 @@ describe("custom themes", () => {
   })
   it("reports invalid values", () => {
     const paths = validateTheme({
-      schemaVersion: 1, name: "x", accent: "nope", radiusScale: 99, density: "huge",
+      schemaVersion: 1,
+      name: "x",
+      accent: "nope",
+      radiusScale: 99,
+      density: "huge",
       colors: { light: { background: "red;}", nothing: "#fff" } },
       typography: { sans: "x; } body { display:none" },
-    }).filter((i) => i.severity === "error").map((i) => i.path)
-    expect(paths).toEqual(expect.arrayContaining(["accent", "radiusScale", "density", "colors.light.background", "colors.light.nothing", "typography.sans"]))
+    })
+      .filter((i) => i.severity === "error")
+      .map((i) => i.path)
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        "accent",
+        "radiusScale",
+        "density",
+        "colors.light.background",
+        "colors.light.nothing",
+        "typography.sans",
+      ]),
+    )
     expect(parseTheme("{").theme).toBeNull()
     expect(parseTheme('{"schemaVersion":1,"name":"x","colors":5}').theme).toBeNull()
   })
   it("warns, but does not fail, on low contrast", () => {
-    const issues = validateTheme({ schemaVersion: 1, name: "x", colors: { light: { "muted-foreground": "#cccccc" } } })
+    const issues = validateTheme({
+      schemaVersion: 1,
+      name: "x",
+      colors: { light: { "muted-foreground": "#cccccc" } },
+    })
     expect(issues.length).toBeGreaterThan(0)
     expect(issues.every((i) => i.severity === "warning")).toBe(true)
   })
@@ -61,7 +92,14 @@ describe("custom themes", () => {
 describe("outputs", () => {
   it("emits css for every mode and density", () => {
     const css = themeToCss(defaultTheme)
-    for (const s of [":root", ".dark", '[data-density="compact"]', '[data-contrast="high"]', "prefers-reduced-motion"]) expect(css).toContain(s)
+    for (const s of [
+      ":root",
+      ".dark",
+      '[data-density="compact"]',
+      '[data-contrast="high"]',
+      "prefers-reduced-motion",
+    ])
+      expect(css).toContain(s)
   })
   it("emits hex colors for native", () => {
     const n = themeToNative(defaultTheme, { mode: "dark" })

@@ -25,6 +25,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - run: pnpm --filter @kaiwen/mobile-playground export:web
+      - run: pnpm registry
       - run: pnpm site
         env:
           SITE_BASE: /kaiwen-ui/

@@ -73,11 +73,7 @@ function ScrubBarContainer({
 
   return (
     <ScrubBarContext.Provider value={contextValue}>
-      <div
-        data-slot="scrub-bar-root"
-        className={cn("flex w-full items-center", className)}
-        {...props}
-      >
+      <div data-slot="scrub-bar-root" className={cn("flex w-full items-center", className)} {...props}>
         {children}
       </div>
     </ScrubBarContext.Provider>
@@ -90,8 +86,7 @@ type ScrubBarTrackProps = HTMLAttributes<HTMLDivElement>
 function ScrubBarTrack({ className, children, ...props }: ScrubBarTrackProps) {
   const t = useT()
   const trackRef = useRef<HTMLDivElement | null>(null)
-  const { duration, onScrub, onScrubStart, onScrubEnd, value } =
-    useScrubBarContext()
+  const { duration, onScrub, onScrubStart, onScrubEnd, value } = useScrubBarContext()
 
   const getTimeFromClientX = useCallback(
     (clientX: number) => {
@@ -102,7 +97,7 @@ function ScrubBarTrack({ className, children, ...props }: ScrubBarTrackProps) {
       const clamped = Math.min(Math.max(ratio, 0), 1)
       return duration * clamped
     },
-    [duration]
+    [duration],
   )
 
   const handlePointerDown = useCallback(
@@ -131,7 +126,7 @@ function ScrubBarTrack({ className, children, ...props }: ScrubBarTrackProps) {
       window.addEventListener("pointermove", handleMove)
       window.addEventListener("pointerup", handleUp, { once: true })
     },
-    [duration, getTimeFromClientX, onScrub, onScrubEnd, onScrubStart]
+    [duration, getTimeFromClientX, onScrub, onScrubEnd, onScrubStart],
   )
 
   const clampedValue = Math.min(Math.max(value, 0), duration || 0)
@@ -142,7 +137,7 @@ function ScrubBarTrack({ className, children, ...props }: ScrubBarTrackProps) {
       data-slot="scrub-bar-track"
       className={cn(
         "bg-secondary relative h-2 w-full grow cursor-pointer touch-none rounded-full transition-none select-none",
-        className
+        className,
       )}
       onPointerDown={handlePointerDown}
       role="slider"
@@ -184,7 +179,7 @@ function ScrubBarThumb({ className, children, ...props }: ScrubBarThumbProps) {
       data-slot="scrub-bar-thumb"
       className={cn(
         "bg-primary absolute top-1/2 block size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors disabled:pointer-events-none disabled:opacity-50",
-        className
+        className,
       )}
       style={{ left: `${progress}%` }}
       {...props}
@@ -200,28 +195,13 @@ interface ScrubBarTimeLabelProps extends HTMLAttributes<HTMLSpanElement> {
   format?: (time: number) => string
 }
 
-function ScrubBarTimeLabel({
-  className,
-  time,
-  format = formatTimestamp,
-  ...props
-}: ScrubBarTimeLabelProps) {
+function ScrubBarTimeLabel({ className, time, format = formatTimestamp, ...props }: ScrubBarTimeLabelProps) {
   return (
-    <span
-      data-slot="scrub-bar-time-label"
-      {...props}
-      className={cn("tabular-nums", className)}
-    >
+    <span data-slot="scrub-bar-time-label" {...props} className={cn("tabular-nums", className)}>
       {format(time)}
     </span>
   )
 }
 ScrubBarTimeLabel.displayName = "ScrubBarTimeLabel"
 
-export {
-  ScrubBarContainer,
-  ScrubBarTrack,
-  ScrubBarProgress,
-  ScrubBarThumb,
-  ScrubBarTimeLabel,
-}
+export { ScrubBarContainer, ScrubBarTrack, ScrubBarProgress, ScrubBarThumb, ScrubBarTimeLabel }

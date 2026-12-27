@@ -7,7 +7,5 @@
     "rootDir": "src",
     "customConditions": []
   },
-  "exclude": [
-    "src/**/*.test.*"
-  ]
+  "exclude": ["src/**/*.test.*"]
 }

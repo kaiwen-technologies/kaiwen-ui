@@ -9,7 +9,9 @@ import * as THREE from "three"
 function createNoiseTexture(size = 128) {
   const cells = 8
   const random = splitmix32(7)
-  const grid = Array.from({ length: 4 }, (_, octave) => Array.from({ length: (cells << octave) ** 2 }, random))
+  const grid = Array.from({ length: 4 }, (_, octave) =>
+    Array.from({ length: (cells << octave) ** 2 }, random),
+  )
   const smooth = (t: number) => t * t * (3 - 2 * t)
   const data = new Uint8Array(size * size * 4)
   for (let y = 0; y < size; y++) {
@@ -122,8 +124,7 @@ function Scene({
   getOutputVolume?: () => number
 }) {
   const { gl } = useThree()
-  const circleRef =
-    useRef<THREE.Mesh<THREE.CircleGeometry, THREE.ShaderMaterial>>(null)
+  const circleRef = useRef<THREE.Mesh<THREE.CircleGeometry, THREE.ShaderMaterial>>(null)
   const initialColorsRef = useRef<[string, string]>(colors)
   const targetColor1Ref = useRef(new THREE.Color(colors[0]))
   const targetColor2Ref = useRef(new THREE.Color(colors[1]))
@@ -147,25 +148,17 @@ function Scene({
   }, [volumeMode])
 
   useEffect(() => {
-    manualInRef.current = clamp01(
-      manualInput ?? inputVolumeRef?.current ?? getInputVolume?.() ?? 0
-    )
+    manualInRef.current = clamp01(manualInput ?? inputVolumeRef?.current ?? getInputVolume?.() ?? 0)
   }, [manualInput, inputVolumeRef, getInputVolume])
 
   useEffect(() => {
-    manualOutRef.current = clamp01(
-      manualOutput ?? outputVolumeRef?.current ?? getOutputVolume?.() ?? 0
-    )
+    manualOutRef.current = clamp01(manualOutput ?? outputVolumeRef?.current ?? getOutputVolume?.() ?? 0)
   }, [manualOutput, outputVolumeRef, getOutputVolume])
 
-  const random = useMemo(
-    () => splitmix32(seed ?? Math.floor(Math.random() * 2 ** 32)),
-    [seed]
-  )
+  const random = useMemo(() => splitmix32(seed ?? Math.floor(Math.random() * 2 ** 32)), [seed])
   const offsets = useMemo(
-    () =>
-      new Float32Array(Array.from({ length: 7 }, () => random() * Math.PI * 2)),
-    [random]
+    () => new Float32Array(Array.from({ length: 7 }, () => random() * Math.PI * 2)),
+    [random],
   )
 
   useEffect(() => {
@@ -208,12 +201,8 @@ function Scene({
     let targetIn = 0
     let targetOut = 0.3
     if (modeRef.current === "manual") {
-      targetIn = clamp01(
-        manualInput ?? inputVolumeRef?.current ?? getInputVolume?.() ?? 0
-      )
-      targetOut = clamp01(
-        manualOutput ?? outputVolumeRef?.current ?? getOutputVolume?.() ?? 0
-      )
+      targetIn = clamp01(manualInput ?? inputVolumeRef?.current ?? getInputVolume?.() ?? 0)
+      targetOut = clamp01(manualOutput ?? outputVolumeRef?.current ?? getOutputVolume?.() ?? 0)
     } else {
       const t = u.uTime.value * 2
       if (agentRef.current === null) {
@@ -255,16 +244,13 @@ function Scene({
       }, 1)
     }
     canvas.addEventListener("webglcontextlost", onContextLost, false)
-    return () =>
-      canvas.removeEventListener("webglcontextlost", onContextLost, false)
+    return () => canvas.removeEventListener("webglcontextlost", onContextLost, false)
   }, [gl])
 
   const uniforms = useMemo(() => {
     perlinNoiseTexture.wrapS = THREE.RepeatWrapping
     perlinNoiseTexture.wrapT = THREE.RepeatWrapping
-    const isDark =
-      typeof document !== "undefined" &&
-      document.documentElement.classList.contains("dark")
+    const isDark = typeof document !== "undefined" && document.documentElement.classList.contains("dark")
     return {
       uColor1: new THREE.Uniform(new THREE.Color(initialColorsRef.current[0])),
       uColor2: new THREE.Uniform(new THREE.Color(initialColorsRef.current[1])),

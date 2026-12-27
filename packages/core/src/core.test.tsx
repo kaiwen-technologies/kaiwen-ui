@@ -1,7 +1,16 @@
 import { act, render, renderHook, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import {
-  LocaleProvider, compareCatalogs, createI18n, createMemoryStorage, en, formatDuration, matchLocale, tr, useHistory, useLocale,
+  LocaleProvider,
+  compareCatalogs,
+  createI18n,
+  createMemoryStorage,
+  en,
+  formatDuration,
+  matchLocale,
+  tr,
+  useHistory,
+  useLocale,
 } from "./index.ts"
 
 describe("i18n", () => {
@@ -21,7 +30,13 @@ describe("i18n", () => {
     const i = createI18n({ locale: "tr" })
     expect(i.upper("istanbul")).toBe("İSTANBUL")
     expect(i.lower("ISPARTA")).toBe("ısparta")
-    expect(["zeytin", "çilek", "ceviz", "şeker", "süt"].sort(i.compare)).toEqual(["ceviz", "çilek", "süt", "şeker", "zeytin"])
+    expect(["zeytin", "çilek", "ceviz", "şeker", "süt"].sort(i.compare)).toEqual([
+      "ceviz",
+      "çilek",
+      "süt",
+      "şeker",
+      "zeytin",
+    ])
     expect(i.number(1234.5)).toBe("1.234,5")
     expect(i.fileSize(1_500_000)).toContain("1,5")
     expect(i.relativeTime(0, 86_400_000)).toBe("dün")
@@ -38,7 +53,11 @@ describe("LocaleProvider", () => {
     const storage = createMemoryStorage()
     let api!: ReturnType<typeof useLocale>
     const Probe = () => ((api = useLocale()), (<p>{api.t("common.close")}</p>))
-    render(<LocaleProvider defaultLocale="en" storage={storage}><Probe /></LocaleProvider>)
+    render(
+      <LocaleProvider defaultLocale="en" storage={storage}>
+        <Probe />
+      </LocaleProvider>,
+    )
     screen.getByText("Close")
     act(() => api.setLocale("tr"))
     screen.getByText("Kapat")

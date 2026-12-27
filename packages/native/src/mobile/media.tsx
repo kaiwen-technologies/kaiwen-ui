@@ -1,5 +1,22 @@
-import { formatDuration, useT, type SpeechSession, type SpeechState, type SpeechToTextAdapter } from "@kaiwen/ui-core"
-import { CameraIcon, FileIcon, ImageIcon, MicIcon, PaperclipIcon, PauseIcon, PlayIcon, SquareIcon, XIcon, type LucideIcon } from "lucide-react-native"
+import {
+  formatDuration,
+  useT,
+  type SpeechSession,
+  type SpeechState,
+  type SpeechToTextAdapter,
+} from "@kaiwen/ui-core"
+import {
+  CameraIcon,
+  FileIcon,
+  ImageIcon,
+  MicIcon,
+  PaperclipIcon,
+  PauseIcon,
+  PlayIcon,
+  SquareIcon,
+  XIcon,
+  type LucideIcon,
+} from "lucide-react-native"
 import * as React from "react"
 import { Pressable, View, type ViewProps } from "react-native"
 import { cn } from "../lib/utils.ts"
@@ -9,7 +26,12 @@ import { Text } from "../ui/text.tsx"
 import { IconButton } from "./navigation.tsx"
 import { ActionSheet } from "./overlays.tsx"
 
-export interface PickedFile { uri: string; name: string; size?: number; mimeType?: string }
+export interface PickedFile {
+  uri: string
+  name: string
+  size?: number
+  mimeType?: string
+}
 /** Resolves to an empty list when the user cancels. */
 export type PickFiles = () => Promise<PickedFile[]>
 
@@ -28,7 +50,13 @@ function usePick(onPick: (files: PickedFile[]) => void, onError?: (error: Error)
   }
   return { busy, run }
 }
-export interface FilePickerProps { pick: PickFiles; onPick: (files: PickedFile[]) => void; onError?: (error: Error) => void; label?: string; disabled?: boolean }
+export interface FilePickerProps {
+  pick: PickFiles
+  onPick: (files: PickedFile[]) => void
+  onError?: (error: Error) => void
+  label?: string
+  disabled?: boolean
+}
 /** The platform picker is injected, so the component carries no native module of its own. */
 export function FilePicker({ pick, onPick, onError, label, disabled }: FilePickerProps) {
   const t = useT()
@@ -40,28 +68,64 @@ export function FilePicker({ pick, onPick, onError, label, disabled }: FilePicke
     </Button>
   )
 }
-export interface MediaPickerProps extends Omit<FilePickerProps, "pick"> { sources: { photo?: PickFiles; camera?: PickFiles; file?: PickFiles } }
+export interface MediaPickerProps extends Omit<FilePickerProps, "pick"> {
+  sources: { photo?: PickFiles; camera?: PickFiles; file?: PickFiles }
+}
 /** Icon button opening a sheet with the available sources. Permissions are requested by the source, after the tap. */
 export function MediaPicker({ sources, onPick, onError, label, disabled }: MediaPickerProps) {
   const t = useT()
   const [open, setOpen] = React.useState(false)
   const { busy, run } = usePick(onPick, onError)
-  const icons: Record<keyof typeof sources, LucideIcon> = { photo: ImageIcon, camera: CameraIcon, file: FileIcon }
+  const icons: Record<keyof typeof sources, LucideIcon> = {
+    photo: ImageIcon,
+    camera: CameraIcon,
+    file: FileIcon,
+  }
   return (
     <>
-      <IconButton icon={PaperclipIcon} label={label ?? t("media.pick")} disabled={disabled || busy} onPress={() => setOpen(true)} />
-      <ActionSheet open={open} onOpenChange={setOpen} title={label ?? t("media.pick")} actions={(["photo", "camera", "file"] as const).flatMap((id) => { const pick = sources[id]; return pick ? [{ id, label: t(`media.${id}`), icon: icons[id], onPress: () => void run(pick) }] : [] })} />
+      <IconButton
+        icon={PaperclipIcon}
+        label={label ?? t("media.pick")}
+        disabled={disabled || busy}
+        onPress={() => setOpen(true)}
+      />
+      <ActionSheet
+        open={open}
+        onOpenChange={setOpen}
+        title={label ?? t("media.pick")}
+        actions={(["photo", "camera", "file"] as const).flatMap((id) => {
+          const pick = sources[id]
+          return pick ? [{ id, label: t(`media.${id}`), icon: icons[id], onPress: () => void run(pick) }] : []
+        })}
+      />
     </>
   )
 }
 
 /** Levels between 0 and 1, newest last. */
-export function AudioLevels({ levels, bars = 32, active, className, ...props }: { levels: number[]; bars?: number; active?: boolean } & ViewProps) {
+export function AudioLevels({
+  levels,
+  bars = 32,
+  active,
+  className,
+  ...props
+}: { levels: number[]; bars?: number; active?: boolean } & ViewProps) {
   const t = useT()
   const shown = [...Array<number>(Math.max(0, bars - levels.length)).fill(0), ...levels.slice(-bars)]
   return (
-    <View role="img" aria-label={t("audio.live")} className={cn("h-8 flex-row items-center gap-0.5", className)} {...props}>
-      {shown.map((v, i) => <View key={i} className={cn("min-w-0.5 flex-1 rounded-full", active ? "bg-audio-recording" : "bg-audio-wave")} style={{ height: `${Math.max(8, Math.min(1, v) * 100)}%` }} />)}
+    <View
+      role="img"
+      aria-label={t("audio.live")}
+      className={cn("h-8 flex-row items-center gap-0.5", className)}
+      {...props}
+    >
+      {shown.map((v, i) => (
+        <View
+          key={i}
+          className={cn("min-w-0.5 flex-1 rounded-full", active ? "bg-audio-recording" : "bg-audio-wave")}
+          style={{ height: `${Math.max(8, Math.min(1, v) * 100)}%` }}
+        />
+      ))}
     </View>
   )
 }
@@ -150,32 +214,87 @@ export function AudioRecorder({ adapter, onComplete, onError, className, ...prop
     <View className={cn("gap-2 rounded-lg border border-border bg-card p-3", className)} {...props}>
       <View className="flex-row items-center gap-3">
         <AudioLevels levels={levels} active={state === "recording"} className="flex-1" />
-        <Text className="text-sm tabular-nums" aria-label={formatDuration(seconds)}>{formatDuration(seconds)}</Text>
-        {active && <IconButton icon={state === "paused" ? PlayIcon : PauseIcon} label={t(state === "paused" ? "audio.record" : "audio.pause")} onPress={() => void toggle()} />}
-        <IconButton icon={active ? SquareIcon : MicIcon} label={t(active ? "audio.stop" : "audio.record")} disabled={state === "starting" || state === "saving"} onPress={() => void (active ? stop() : start())} iconClassName={active ? "text-audio-recording" : undefined} />
+        <Text className="text-sm tabular-nums" aria-label={formatDuration(seconds)}>
+          {formatDuration(seconds)}
+        </Text>
+        {active && (
+          <IconButton
+            icon={state === "paused" ? PlayIcon : PauseIcon}
+            label={t(state === "paused" ? "audio.record" : "audio.pause")}
+            onPress={() => void toggle()}
+          />
+        )}
+        <IconButton
+          icon={active ? SquareIcon : MicIcon}
+          label={t(active ? "audio.stop" : "audio.record")}
+          disabled={state === "starting" || state === "saving"}
+          onPress={() => void (active ? stop() : start())}
+          iconClassName={active ? "text-audio-recording" : undefined}
+        />
       </View>
-      <Text role="status" className={cn("text-xs", error ? "text-destructive" : "text-muted-foreground")}>{error ?? (state === "recording" ? t("audio.recording") : state === "paused" ? t("audio.paused") : state === "idle" ? t("speech.idle") : t("audio.processing"))}</Text>
+      <Text role="status" className={cn("text-xs", error ? "text-destructive" : "text-muted-foreground")}>
+        {error ??
+          (state === "recording"
+            ? t("audio.recording")
+            : state === "paused"
+              ? t("audio.paused")
+              : state === "idle"
+                ? t("speech.idle")
+                : t("audio.processing"))}
+      </Text>
     </View>
   )
 }
 
 /** Push-to-start dictation over any speech engine. The microphone is touched only after a tap. */
-export function VoiceInput({ adapter, onTranscript, onError, className, ...props }: { adapter: SpeechToTextAdapter; onTranscript: (text: string) => void; onError?: (error: Error) => void } & ViewProps) {
+export function VoiceInput({
+  adapter,
+  onTranscript,
+  onError,
+  className,
+  ...props
+}: {
+  adapter: SpeechToTextAdapter
+  onTranscript: (text: string) => void
+  onError?: (error: Error) => void
+} & ViewProps) {
   const t = useT()
   const [state, setState] = React.useState<SpeechState>("idle")
   const [partial, setPartial] = React.useState("")
   const session = React.useRef<SpeechSession | null>(null)
   const run = React.useRef(0)
-  React.useEffect(() => () => { run.current++; session.current?.cancel() }, [])
+  React.useEffect(
+    () => () => {
+      run.current++
+      session.current?.cancel()
+    },
+    [],
+  )
   const busy = state !== "idle" && state !== "error"
   async function start() {
     const id = ++run.current
     const current = () => run.current === id
     setState("connecting")
     setPartial("")
-    const failed = (e: unknown) => { if (current()) { session.current = null; setState("error"); onError?.(e instanceof Error ? e : new Error(String(e))) } }
+    const failed = (e: unknown) => {
+      if (current()) {
+        session.current = null
+        setState("error")
+        onError?.(e instanceof Error ? e : new Error(String(e)))
+      }
+    }
     try {
-      const next = await adapter.start({ onPartial: (x) => current() && setPartial(x), onFinal: (x) => { if (current()) { setPartial(""); onTranscript(x) } }, onStateChange: (s) => current() && setState(s), onError: failed })
+      const next = await adapter.start({
+        onPartial: (x) => current() && setPartial(x),
+        onFinal: (x) => {
+          if (current()) {
+            setPartial("")
+            onTranscript(x)
+          }
+        },
+        onStateChange: (s) => current() && setState(s),
+        onError: failed,
+      })
       if (!current()) return next.cancel()
       session.current = next
     } catch (e) {
@@ -191,10 +310,23 @@ export function VoiceInput({ adapter, onTranscript, onError, className, ...props
   }
   return (
     <View className={cn("flex-row items-center gap-2", className)} {...props}>
-      <Pressable role="button" aria-label={t(busy ? "audio.stop" : "voice.dictate")} aria-pressed={busy} onPress={() => void (busy ? stop() : start())} className={cn("size-(--k-control) items-center justify-center rounded-full border border-border active:bg-accent", busy && "border-audio-recording")}>
+      <Pressable
+        role="button"
+        aria-label={t(busy ? "audio.stop" : "voice.dictate")}
+        aria-pressed={busy}
+        onPress={() => void (busy ? stop() : start())}
+        className={cn(
+          "size-(--k-control) items-center justify-center rounded-full border border-border active:bg-accent",
+          busy && "border-audio-recording",
+        )}
+      >
         <Icon as={busy ? XIcon : MicIcon} className={cn("size-5", busy && "text-audio-recording")} />
       </Pressable>
-      {state !== "idle" && <Text role="status" numberOfLines={2} className="min-w-0 flex-1 text-sm text-muted-foreground">{partial || t(`speech.${state}`)}</Text>}
+      {state !== "idle" && (
+        <Text role="status" numberOfLines={2} className="min-w-0 flex-1 text-sm text-muted-foreground">
+          {partial || t(`speech.${state}`)}
+        </Text>
+      )}
     </View>
   )
 }

@@ -16,12 +16,12 @@ import { preset } from "@kaiwen/ui-design-lint"
 export default [preset("web"), preset("semantic")]
 ```
 
-| Preset | For |
-| --- | --- |
-| `recommended` | Visual rules as warnings, accessibility as errors |
-| `strict` | Everything as an error, plus raw controls and untranslated text |
-| `web`, `desktop`, `native` | `recommended` with the matching import rules |
-| `semantic` | Ids, required data, actions and private metadata |
+| Preset                     | For                                                             |
+| -------------------------- | --------------------------------------------------------------- |
+| `recommended`              | Visual rules as warnings, accessibility as errors               |
+| `strict`                   | Everything as an error, plus raw controls and untranslated text |
+| `web`, `desktop`, `native` | `recommended` with the matching import rules                    |
+| `semantic`                 | Ids, required data, actions and private metadata                |
 
 ## Settings
 
@@ -38,7 +38,9 @@ export default [preset("web"), preset("semantic")]
 Explain an exception where it happens:
 
 ```tsx
-{/* eslint-disable-next-line kaiwen/no-hardcoded-colors -- brand color of the payment provider */}
+{
+  /* eslint-disable-next-line kaiwen/no-hardcoded-colors -- brand color of the payment provider */
+}
 ```
 
 `--fix` changes only what keeps its meaning: scale values, and physical to logical directions. `--format json` prints a report for CI, and the exit code is 1 when there are errors.

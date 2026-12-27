@@ -33,10 +33,16 @@ export function baseVars(theme: ResolvedTheme): Record<string, string> {
 }
 
 /** All CSS variables for a resolved theme; usable as inline style on a scoped provider. */
-export const themeVars = (theme: ResolvedTheme) => ({ ...colorVars(theme), ...sizeVars(theme), ...baseVars(theme) })
+export const themeVars = (theme: ResolvedTheme) => ({
+  ...colorVars(theme),
+  ...sizeVars(theme),
+  ...baseVars(theme),
+})
 
 const block = (selector: string, vars: Record<string, string>) =>
-  `${selector} {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}\n`
+  `${selector} {\n${Object.entries(vars)
+    .map(([k, v]) => `  ${k}: ${v};`)
+    .join("\n")}\n}\n`
 
 /** Stylesheet covering both modes, all densities, high contrast and reduced motion for one theme. */
 export function themeToCss(config: ThemeConfig, scope = ""): string {
@@ -52,10 +58,14 @@ export function themeToCss(config: ThemeConfig, scope = ""): string {
   for (const density of Object.keys(densities) as Density[])
     parts.push(block(`${scope}[data-density="${density}"]`, sizeVars(at("light", { density }))))
   const still = Object.fromEntries(
-    Object.entries(baseVars(at("light", { motion: "reduced" }))).filter(([k]) => k.startsWith("--k-duration")),
+    Object.entries(baseVars(at("light", { motion: "reduced" }))).filter(([k]) =>
+      k.startsWith("--k-duration"),
+    ),
   )
   parts.push(block(`${scope}[data-motion="reduced"], ${scope}[data-motion="none"]`, still))
-  parts.push(`@media (prefers-reduced-motion: reduce) {\n${block(`${root}:not([data-motion="full"])`, still)}}\n`)
+  parts.push(
+    `@media (prefers-reduced-motion: reduce) {\n${block(`${root}:not([data-motion="full"])`, still)}}\n`,
+  )
   return parts.join("\n")
 }
 
@@ -85,7 +95,12 @@ export function tailwindTheme(colors: readonly ColorToken[]): string {
 /** Plain-number, hex-color theme for React Native, which has no OKLCH or rem support. */
 export function themeToNative(config: ThemeConfig, options: Parameters<typeof resolveTheme>[1]) {
   const t = resolveTheme(config, { density: "touch", ...options })
-  return { ...t, colors: Object.fromEntries(Object.entries(t.colors).map(([k, v]) => [k, toHex(v)])) as ResolvedTheme["colors"] }
+  return {
+    ...t,
+    colors: Object.fromEntries(
+      Object.entries(t.colors).map(([k, v]) => [k, toHex(v)]),
+    ) as ResolvedTheme["colors"],
+  }
 }
 export type NativeTheme = ReturnType<typeof themeToNative>
 
@@ -94,7 +109,10 @@ export function themeToTypeScript(config: ThemeConfig): string {
   return `import { defineTheme } from "@kaiwen/ui-tokens"\n\nexport const theme = defineTheme(${JSON.stringify(rest, null, 2)})\n`
 }
 export function themeToNativeSource(config: ThemeConfig): string {
-  const both = { light: themeToNative(config, { mode: "light" }), dark: themeToNative(config, { mode: "dark" }) }
+  const both = {
+    light: themeToNative(config, { mode: "light" }),
+    dark: themeToNative(config, { mode: "dark" }),
+  }
   return `export const theme = ${JSON.stringify(both, null, 2)} as const\n`
 }
 
@@ -107,11 +125,20 @@ export function nativeVars(theme: ResolvedTheme): Record<string, string | number
   for (const [k, v] of Object.entries(theme.radii)) out[`--k-radius-${k}`] = `${v}px`
   for (const [k, v] of Object.entries(theme.icons)) out[`--k-icon-${k}`] = `${v}px`
   for (const [k, v] of Object.entries(theme.fontWeights)) out[`--k-weight-${k}`] = String(v)
-  return { ...out, "--k-space": `${theme.spacingUnit}px`, "--k-leading-ui": String(theme.lineHeights.ui), "--k-leading-content": String(theme.lineHeights.content), "--k-shadow-floating": theme.shadows.floating, "--k-shadow-dialog": theme.shadows.dialog }
+  return {
+    ...out,
+    "--k-space": `${theme.spacingUnit}px`,
+    "--k-leading-ui": String(theme.lineHeights.ui),
+    "--k-leading-content": String(theme.lineHeights.content),
+    "--k-shadow-floating": theme.shadows.floating,
+    "--k-shadow-dialog": theme.shadows.dialog,
+  }
 }
 /** Uniwind stylesheet with a light and a dark theme at touch density. */
 export function themeToNativeCss(config: ThemeConfig): string {
   const variant = (mode: "light" | "dark") =>
-    `    @variant ${mode} {\n${Object.entries(nativeVars(resolveTheme(config, { density: "touch", mode }))).map(([k, v]) => `      ${k}: ${v};`).join("\n")}\n    }`
+    `    @variant ${mode} {\n${Object.entries(nativeVars(resolveTheme(config, { density: "touch", mode })))
+      .map(([k, v]) => `      ${k}: ${v};`)
+      .join("\n")}\n    }`
   return `@layer theme {\n  :root {\n${variant("light")}\n${variant("dark")}\n  }\n}\n`
 }

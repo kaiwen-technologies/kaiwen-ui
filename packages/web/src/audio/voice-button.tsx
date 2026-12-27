@@ -9,15 +9,9 @@ import { cn } from "../lib/utils.ts"
 import { Button } from "../ui/button.tsx"
 import { LiveWaveform } from "./live-waveform.tsx"
 
-export type VoiceButtonState =
-  | "idle"
-  | "recording"
-  | "processing"
-  | "success"
-  | "error"
+export type VoiceButtonState = "idle" | "recording" | "processing" | "success" | "error"
 
-export interface VoiceButtonProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onError"> {
+export interface VoiceButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onError"> {
   /**
    * Current state of the voice button
    * @default "idle"
@@ -51,13 +45,7 @@ export interface VoiceButtonProps
    * Custom variant for the button
    * @default "outline"
    */
-  variant?:
-    | "default"
-    | "destructive"
-    | "outline"
-    | "secondary"
-    | "ghost"
-    | "link"
+  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link"
 
   /**
    * Size of the button
@@ -90,10 +78,7 @@ export interface VoiceButtonProps
   disabled?: boolean
 }
 
-export const VoiceButton = React.forwardRef<
-  HTMLButtonElement,
-  VoiceButtonProps
->(
+export const VoiceButton = React.forwardRef<HTMLButtonElement, VoiceButtonProps>(
   (
     {
       state = "idle",
@@ -111,7 +96,7 @@ export const VoiceButton = React.forwardRef<
       onClick,
       ...props
     },
-    ref
+    ref,
   ) => {
     const t = useT()
     const [showFeedback, setShowFeedback] = React.useState(false)
@@ -119,10 +104,7 @@ export const VoiceButton = React.forwardRef<
     React.useEffect(() => {
       if (state === "success" || state === "error") {
         setShowFeedback(true)
-        const timeout = setTimeout(
-          () => setShowFeedback(false),
-          feedbackDuration
-        )
+        const timeout = setTimeout(() => setShowFeedback(false), feedbackDuration)
         return () => clearTimeout(timeout)
       } else {
         // Reset feedback when state changes away from success/error
@@ -159,7 +141,7 @@ export const VoiceButton = React.forwardRef<
         className={cn(
           "gap-2 transition-all duration-(--k-duration-drawer)",
           size === "icon" && "relative",
-          className
+          className,
         )}
         aria-label={typeof label === "string" ? undefined : t(isRecording ? "audio.stop" : "audio.record")}
         aria-pressed={isRecording}
@@ -167,23 +149,19 @@ export const VoiceButton = React.forwardRef<
         {...props}
       >
         {size !== "icon" && displayLabel && (
-          <span className="inline-flex shrink-0 items-center justify-start">
-            {displayLabel}
-          </span>
+          <span className="inline-flex shrink-0 items-center justify-start">{displayLabel}</span>
         )}
 
         <div
           className={cn(
             "relative box-content flex shrink-0 items-center justify-center overflow-hidden transition-all duration-(--k-duration-drawer)",
-            size === "icon"
-              ? "absolute inset-0 rounded-sm border-0"
-              : "h-5 w-24 rounded-sm border",
+            size === "icon" ? "absolute inset-0 rounded-sm border-0" : "h-5 w-24 rounded-sm border",
             isRecording
               ? "bg-primary/10 dark:bg-primary/5"
               : size === "icon"
                 ? "bg-muted/50 border-0"
                 : "border-border bg-muted/50",
-            waveformClassName
+            waveformClassName,
           )}
         >
           {shouldShowWaveform && (
@@ -215,14 +193,11 @@ export const VoiceButton = React.forwardRef<
             </div>
           )}
 
-          {!shouldShowWaveform &&
-            !shouldShowTrailing &&
-            icon &&
-            size === "icon" && (
-              <div className="animate-in fade-in absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
-                {icon}
-              </div>
-            )}
+          {!shouldShowWaveform && !shouldShowTrailing && icon && size === "icon" && (
+            <div className="animate-in fade-in absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
+              {icon}
+            </div>
+          )}
 
           {isSuccess && showFeedback && (
             <div className="animate-in fade-in bg-background/80 absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
@@ -243,7 +218,7 @@ export const VoiceButton = React.forwardRef<
         </div>
       </Button>
     )
-  }
+  },
 )
 
 VoiceButton.displayName = "VoiceButton"

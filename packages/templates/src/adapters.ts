@@ -17,7 +17,10 @@ export const createDemoSpeechToText = (phrases: string[], wordDelay = 180): Spee
   async start({ onPartial, onFinal, onStateChange }) {
     const abort = new AbortController()
     let partial = ""
-    const finish = () => { if (partial) onFinal(partial); partial = "" }
+    const finish = () => {
+      if (partial) onFinal(partial)
+      partial = ""
+    }
     void (async () => {
       try {
         await wait(250, abort.signal)
@@ -32,9 +35,18 @@ export const createDemoSpeechToText = (phrases: string[], wordDelay = 180): Spee
           await wait(400, abort.signal)
         }
         onStateChange("idle")
-      } catch { /* stopped by the user */ }
+      } catch {
+        /* stopped by the user */
+      }
     })()
-    return { stop: async () => { abort.abort(); finish(); onStateChange("idle") }, cancel: () => abort.abort() }
+    return {
+      stop: async () => {
+        abort.abort()
+        finish()
+        onStateChange("idle")
+      },
+      cancel: () => abort.abort(),
+    }
   },
 })
 /** Walks through the speaking states without producing sound. */

@@ -2,7 +2,13 @@
 
 import * as React from "react"
 import { createSemanticStore, type SemanticStore, type SemanticStoreOptions } from "./store.ts"
-import type { ActionRegistration, EventFilter, PageRegistration, SemanticNode, SemanticNodeInput } from "./types.ts"
+import type {
+  ActionRegistration,
+  EventFilter,
+  PageRegistration,
+  SemanticNode,
+  SemanticNodeInput,
+} from "./types.ts"
 
 interface Scope {
   store: SemanticStore
@@ -23,7 +29,11 @@ export interface SemanticUIProviderProps {
   windowId?: string
 }
 export function SemanticUIProvider({ enabled = true, ...props }: SemanticUIProviderProps) {
-  return enabled ? <EnabledProvider {...props} /> : <SemanticContext value={null}>{props.children}</SemanticContext>
+  return enabled ? (
+    <EnabledProvider {...props} />
+  ) : (
+    <SemanticContext value={null}>{props.children}</SemanticContext>
+  )
 }
 function EnabledProvider({ children, store, options, windowId }: SemanticUIProviderProps) {
   const [own] = React.useState(() => store ?? createSemanticStore(options))
@@ -35,10 +45,31 @@ function EnabledProvider({ children, store, options, windowId }: SemanticUIProvi
 export const useSemanticStore = () => React.useContext(SemanticContext)?.store ?? null
 export const useSemanticContext = () => React.useContext(SemanticContext)
 
-export type UseSemanticNodeOptions = Omit<SemanticNode, "schemaVersion" | "instanceId" | "parentId" | "pageId" | "windowId" | "workspaceId" | "componentType" | "role"> & { componentType?: string; role?: string }
+export type UseSemanticNodeOptions = Omit<
+  SemanticNode,
+  | "schemaVersion"
+  | "instanceId"
+  | "parentId"
+  | "pageId"
+  | "windowId"
+  | "workspaceId"
+  | "componentType"
+  | "role"
+> & { componentType?: string; role?: string }
 
 // Props that disappear between renders must not linger from the previous registration.
-const cleared = { label: undefined, description: undefined, translationKey: undefined, definitionId: undefined, aliases: undefined, capabilities: undefined, actionIds: undefined, shortcuts: undefined, platform: undefined, metadata: undefined }
+const cleared = {
+  label: undefined,
+  description: undefined,
+  translationKey: undefined,
+  definitionId: undefined,
+  aliases: undefined,
+  capabilities: undefined,
+  actionIds: undefined,
+  shortcuts: undefined,
+  platform: undefined,
+  metadata: undefined,
+}
 
 /** Registers the calling component. Returns its instance id and attributes for the rendered element. */
 export function useSemanticNode(node: UseSemanticNodeOptions | null) {
@@ -48,7 +79,17 @@ export function useSemanticNode(node: UseSemanticNodeOptions | null) {
   const store = scope?.store
   // Registration happens in effects only, so abandoned concurrent renders leave no trace.
   React.useEffect(() => {
-    latest.current = scope && node ? { ...node, instanceId, parentId: scope.parentId, pageId: scope.pageId, windowId: scope.windowId, workspaceId: scope.workspaceId } : null
+    latest.current =
+      scope && node
+        ? {
+            ...node,
+            instanceId,
+            parentId: scope.parentId,
+            pageId: scope.pageId,
+            windowId: scope.windowId,
+            workspaceId: scope.workspaceId,
+          }
+        : null
     if (latest.current) store?.updateNode(instanceId, { ...cleared, ...latest.current })
   })
   const id = node?.id
@@ -59,7 +100,9 @@ export function useSemanticNode(node: UseSemanticNodeOptions | null) {
   return { instanceId, props: store && node ? { "data-semantic-instance": instanceId } : {} }
 }
 
-export type SemanticPageProps = Omit<PageRegistration, "available" | "navigate"> & { children: React.ReactNode }
+export type SemanticPageProps = Omit<PageRegistration, "available" | "navigate"> & {
+  children: React.ReactNode
+}
 /** Marks its children as the content of a page. Registers the page too, unless it already exists. */
 export function SemanticPage({ children, ...page }: SemanticPageProps) {
   const scope = React.useContext(SemanticContext)
@@ -77,8 +120,16 @@ export function SemanticPage({ children, ...page }: SemanticPageProps) {
       unregister?.()
     }
   }, [store, page.id])
-  const { instanceId } = useSemanticNode({ id: page.id, role: "page", componentType: "page", label: page.title })
-  const next = React.useMemo(() => scope && { ...scope, pageId: page.id, parentId: instanceId }, [scope, page.id, instanceId])
+  const { instanceId } = useSemanticNode({
+    id: page.id,
+    role: "page",
+    componentType: "page",
+    label: page.title,
+  })
+  const next = React.useMemo(
+    () => scope && { ...scope, pageId: page.id, parentId: instanceId },
+    [scope, page.id, instanceId],
+  )
   return <SemanticContext value={next}>{children}</SemanticContext>
 }
 /** Declares pages up front so the application tree covers routes that are not mounted. Pass a stable array. */
@@ -91,7 +142,9 @@ export function useSemanticPages(pages: readonly PageRegistration[]) {
   }, [store, pages])
 }
 
-export interface SemanticRegionProps extends UseSemanticNodeOptions { children: React.ReactNode }
+export interface SemanticRegionProps extends UseSemanticNodeOptions {
+  children: React.ReactNode
+}
 /** Groups descendants under a named node without adding an element. */
 export function SemanticRegion({ children, ...node }: SemanticRegionProps) {
   const scope = React.useContext(SemanticContext)
@@ -100,9 +153,25 @@ export function SemanticRegion({ children, ...node }: SemanticRegionProps) {
   return <SemanticContext value={next}>{children}</SemanticContext>
 }
 /** Sets window/workspace identity for a subtree. */
-export function SemanticScope({ children, windowId, workspaceId }: { children: React.ReactNode; windowId?: string; workspaceId?: string }) {
+export function SemanticScope({
+  children,
+  windowId,
+  workspaceId,
+}: {
+  children: React.ReactNode
+  windowId?: string
+  workspaceId?: string
+}) {
   const scope = React.useContext(SemanticContext)
-  const next = React.useMemo(() => scope && { ...scope, windowId: windowId ?? scope.windowId, workspaceId: workspaceId ?? scope.workspaceId }, [scope, windowId, workspaceId])
+  const next = React.useMemo(
+    () =>
+      scope && {
+        ...scope,
+        windowId: windowId ?? scope.windowId,
+        workspaceId: workspaceId ?? scope.workspaceId,
+      },
+    [scope, windowId, workspaceId],
+  )
   return <SemanticContext value={next}>{children}</SemanticContext>
 }
 /** Hides a subtree from the registry, e.g. for private content. */
@@ -119,7 +188,8 @@ export function useSemanticAction<P, R>(action: ActionRegistration<P, R> | null)
     latest.current = action
   })
   // Metadata changes re-register; callback identity does not.
-  const metadata = action && JSON.stringify(action, (_, v: unknown) => (typeof v === "function" ? undefined : v))
+  const metadata =
+    action && JSON.stringify(action, (_, v: unknown) => (typeof v === "function" ? undefined : v))
   React.useEffect(() => {
     const a = latest.current
     if (!store || !a) return
@@ -134,12 +204,22 @@ export function useSemanticAction<P, R>(action: ActionRegistration<P, R> | null)
 }
 
 /** Subscribes to a derived value and re-renders only when it changes. Returns `fallback` when disabled. */
-export function useSemanticSelector<T>(select: (store: SemanticStore) => T, fallback: T, options: { filter?: EventFilter; isEqual?: (a: T, b: T) => boolean } = {}): T {
+export function useSemanticSelector<T>(
+  select: (store: SemanticStore) => T,
+  fallback: T,
+  options: { filter?: EventFilter; isEqual?: (a: T, b: T) => boolean } = {},
+): T {
   const store = useSemanticStore()
-  const cache = React.useRef<{ store: SemanticStore; revision: number; select: unknown; value: T } | null>(null)
+  const cache = React.useRef<{ store: SemanticStore; revision: number; select: unknown; value: T } | null>(
+    null,
+  )
   const { isEqual = Object.is } = options
   const filterKey = JSON.stringify(options.filter ?? null)
-  const subscribe = React.useCallback((cb: () => void) => store?.subscribe(cb, (JSON.parse(filterKey) as EventFilter | null) ?? undefined) ?? (() => {}), [store, filterKey])
+  const subscribe = React.useCallback(
+    (cb: () => void) =>
+      store?.subscribe(cb, (JSON.parse(filterKey) as EventFilter | null) ?? undefined) ?? (() => {}),
+    [store, filterKey],
+  )
   const get = () => {
     if (!store) return fallback
     const c = cache.current
@@ -163,28 +243,67 @@ export interface SemanticProps {
   semanticAction?: string
   semanticMetadata?: Record<string, unknown>
 }
-type Common = { disabled?: boolean | null; "aria-label"?: string; "aria-selected"?: unknown; "aria-expanded"?: unknown; children?: React.ReactNode }
+type Common = {
+  disabled?: boolean | null
+  "aria-label"?: string
+  "aria-selected"?: unknown
+  "aria-expanded"?: unknown
+  children?: React.ReactNode
+}
 
 /**
  * Adds semantic* props to a component without changing it: `const Button = withSemantic(UIButton, { type: "Button", role: "button", definitionId: "button" })`.
  * Instances without a semanticId are rendered untouched and not registered.
  */
-export function withSemantic<P extends object>(Component: React.ComponentType<P>, definition: { type: string; role: string; definitionId?: string; platform?: string }) {
-  function Registered({ semantic, component }: { semantic: SemanticProps & { semanticId: string }; component: P }) {
+export function withSemantic<P extends object>(
+  Component: React.ComponentType<P>,
+  definition: { type: string; role: string; definitionId?: string; platform?: string },
+) {
+  function Registered({
+    semantic,
+    component,
+  }: {
+    semantic: SemanticProps & { semanticId: string }
+    component: P
+  }) {
     const p = component as Common
     const { props } = useSemanticNode({
-      id: semantic.semanticId, componentType: definition.type, role: definition.role, definitionId: definition.definitionId, platform: definition.platform,
-      label: semantic.semanticLabel ?? p["aria-label"] ?? (typeof p.children === "string" ? p.children : undefined),
+      id: semantic.semanticId,
+      componentType: definition.type,
+      role: definition.role,
+      definitionId: definition.definitionId,
+      platform: definition.platform,
+      label:
+        semantic.semanticLabel ??
+        p["aria-label"] ??
+        (typeof p.children === "string" ? p.children : undefined),
       actionIds: semantic.semanticAction ? [semantic.semanticAction] : undefined,
-      state: { enabled: !p.disabled, ...(typeof p["aria-selected"] === "boolean" ? { selected: p["aria-selected"] } : {}), ...(typeof p["aria-expanded"] === "boolean" ? { expanded: p["aria-expanded"] } : {}) },
+      state: {
+        enabled: !p.disabled,
+        ...(typeof p["aria-selected"] === "boolean" ? { selected: p["aria-selected"] } : {}),
+        ...(typeof p["aria-expanded"] === "boolean" ? { expanded: p["aria-expanded"] } : {}),
+      },
       metadata: semantic.semanticMetadata,
     })
     return <Component {...component} {...props} />
   }
-  function Semantic({ semanticId, semanticLabel, semanticAction, semanticMetadata, ...rest }: P & SemanticProps) {
+  function Semantic({
+    semanticId,
+    semanticLabel,
+    semanticAction,
+    semanticMetadata,
+    ...rest
+  }: P & SemanticProps) {
     const enabled = React.useContext(SemanticContext) !== null
     const component = rest as unknown as P
-    return enabled && semanticId ? <Registered semantic={{ semanticId, semanticLabel, semanticAction, semanticMetadata }} component={component} /> : <Component {...component} />
+    return enabled && semanticId ? (
+      <Registered
+        semantic={{ semanticId, semanticLabel, semanticAction, semanticMetadata }}
+        component={component}
+      />
+    ) : (
+      <Component {...component} />
+    )
   }
   Semantic.displayName = `Semantic(${definition.type})`
   return Semantic

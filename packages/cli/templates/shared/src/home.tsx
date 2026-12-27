@@ -36,7 +36,12 @@ export default function Home() {
         <p className="text-muted-foreground tabular-nums">{t("home.count", { count: titles.length })}</p>
       </header>
       <form onSubmit={add} className="flex gap-2">
-        <Input aria-label={t("home.field")} placeholder={t("home.field")} value={draft} onChange={(e) => setDraft(e.target.value)} />
+        <Input
+          aria-label={t("home.field")}
+          placeholder={t("home.field")}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+        />
         <Button type="submit" disabled={!draft.trim()}>
           <PlusIcon />
           {t("home.add")}
@@ -47,7 +52,10 @@ export default function Home() {
           {titles.map((title) => (
             <li key={title} className="flex items-center justify-between gap-2 py-1.5">
               <span className="min-w-0 truncate">{title}</span>
-              <IconButton label={t("home.remove", { title })} onClick={() => setTitles(titles.filter((v) => v !== title))}>
+              <IconButton
+                label={t("home.remove", { title })}
+                onClick={() => setTitles(titles.filter((v) => v !== title))}
+              >
                 <Trash2Icon />
               </IconButton>
             </li>

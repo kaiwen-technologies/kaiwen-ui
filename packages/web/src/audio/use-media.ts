@@ -12,7 +12,10 @@ export interface MediaDeviceState {
 
 /** Lists audio devices. Never triggers a permission prompt by itself. */
 export function useMediaDevices(kind: "audioinput" | "audiooutput"): MediaDeviceState {
-  const [state, setState] = React.useState<Omit<MediaDeviceState, "requestAccess">>({ devices: [], permission: "unknown" })
+  const [state, setState] = React.useState<Omit<MediaDeviceState, "requestAccess">>({
+    devices: [],
+    permission: "unknown",
+  })
   const refresh = React.useCallback(async () => {
     if (!navigator.mediaDevices?.enumerateDevices) {
       setState({ devices: [], permission: "unsupported" })
@@ -52,7 +55,10 @@ export interface Recording {
 }
 
 /** MediaRecorder wrapper that owns the microphone only between start() and stop(). */
-export function useAudioRecorder({ deviceId, onComplete }: { deviceId?: string; onComplete?: (r: Recording) => void } = {}) {
+export function useAudioRecorder({
+  deviceId,
+  onComplete,
+}: { deviceId?: string; onComplete?: (r: Recording) => void } = {}) {
   const [state, setState] = React.useState<RecorderState>("idle")
   const [error, setError] = React.useState<Error | null>(null)
   const [elapsed, setElapsed] = React.useState(0)
@@ -67,7 +73,8 @@ export function useAudioRecorder({ deviceId, onComplete }: { deviceId?: string; 
     complete.current = onComplete
   })
 
-  const seconds = () => (clock.current.total + (clock.current.since ? performance.now() - clock.current.since : 0)) / 1000
+  const seconds = () =>
+    (clock.current.total + (clock.current.since ? performance.now() - clock.current.since : 0)) / 1000
   const release = () => {
     recorder.current?.stream.getTracks().forEach((t) => t.stop())
     recorder.current = null
@@ -99,8 +106,11 @@ export function useAudioRecorder({ deviceId, onComplete }: { deviceId?: string; 
     setState("requesting")
     setError(null)
     try {
-      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") throw new Error("unsupported")
-      const media = await navigator.mediaDevices.getUserMedia({ audio: deviceId ? { deviceId: { exact: deviceId } } : true })
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined")
+        throw new Error("unsupported")
+      const media = await navigator.mediaDevices.getUserMedia({
+        audio: deviceId ? { deviceId: { exact: deviceId } } : true,
+      })
       if (id !== session.current) {
         media.getTracks().forEach((t) => t.stop())
         return

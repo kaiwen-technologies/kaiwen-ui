@@ -30,7 +30,15 @@ export function Home() {
     <SafeAreaContainer edges={["left", "right"]}>
       <AppHeader title={t("home.title")} subtitle={t("home.count", { count: titles.length })} />
       <View className="flex-row gap-2 p-4">
-        <Input className="flex-1" aria-label={t("home.field")} placeholder={t("home.field")} value={draft} onChangeText={setDraft} onSubmitEditing={add} returnKeyType="done" />
+        <Input
+          className="flex-1"
+          aria-label={t("home.field")}
+          placeholder={t("home.field")}
+          value={draft}
+          onChangeText={setDraft}
+          onSubmitEditing={add}
+          returnKeyType="done"
+        />
         <Button onPress={add} disabled={!draft.trim()}>
           <Text>{t("home.add")}</Text>
         </Button>
@@ -38,11 +46,17 @@ export function Home() {
       <FlatList
         data={titles}
         keyExtractor={(title) => title}
-        ListEmptyComponent={<Text className="text-muted-foreground p-6 text-center">{t("home.emptyHelp")}</Text>}
+        ListEmptyComponent={
+          <Text className="text-muted-foreground p-6 text-center">{t("home.emptyHelp")}</Text>
+        }
         renderItem={({ item }) => (
           <View className="border-border min-h-12 flex-row items-center justify-between border-b px-4">
             <Text className="flex-1">{item}</Text>
-            <IconButton icon={Trash2Icon} label={t("home.remove", { title: item })} onPress={() => setTitles(titles.filter((v) => v !== item))} />
+            <IconButton
+              icon={Trash2Icon}
+              label={t("home.remove", { title: item })}
+              onPress={() => setTitles(titles.filter((v) => v !== item))}
+            />
           </View>
         )}
       />

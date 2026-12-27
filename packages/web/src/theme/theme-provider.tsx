@@ -2,8 +2,15 @@
 
 import type { PreferenceStorage } from "@kaiwen/ui-core"
 import {
-  defaultTheme, resolveTheme, themeVars,
-  type Density, type MotionPreference, type ResolvedTheme, type ThemeConfig, type ThemeMode, type ThemeModePreference,
+  defaultTheme,
+  resolveTheme,
+  themeVars,
+  type Density,
+  type MotionPreference,
+  type ResolvedTheme,
+  type ThemeConfig,
+  type ThemeMode,
+  type ThemeModePreference,
 } from "@kaiwen/ui-tokens"
 import * as React from "react"
 
@@ -38,7 +45,11 @@ function useMedia(query: string) {
     },
     [query],
   )
-  return React.useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
+  return React.useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  )
 }
 
 const STORAGE_KEY = "kaiwen-ui"
@@ -70,7 +81,9 @@ const allowed = {
 function readState(storage: PreferenceStorage | undefined, key: string, defaults: ThemeState): ThemeState {
   try {
     const saved = JSON.parse(storage?.get(key) ?? "{}") as Record<string, unknown>
-    const valid = Object.entries(saved).filter(([k, v]) => allowed[k as keyof ThemeState]?.includes(v as string))
+    const valid = Object.entries(saved).filter(([k, v]) =>
+      allowed[k as keyof ThemeState]?.includes(v as string),
+    )
     return { ...defaults, ...Object.fromEntries(valid) }
   } catch {
     return defaults
@@ -80,7 +93,13 @@ function readState(storage: PreferenceStorage | undefined, key: string, defaults
 /** Mirrors resolved settings onto an element. Exported so detached windows can reuse it for their document. */
 export function applyTheme(
   element: HTMLElement,
-  settings: { theme: ThemeConfig; mode: ThemeMode; density: Density; motion: MotionPreference; contrast: "normal" | "high" },
+  settings: {
+    theme: ThemeConfig
+    mode: ThemeMode
+    density: Density
+    motion: MotionPreference
+    contrast: "normal" | "high"
+  },
 ) {
   element.classList.toggle("dark", settings.mode === "dark")
   element.style.colorScheme = settings.mode
@@ -88,7 +107,8 @@ export function applyTheme(
   element.dataset.motion = settings.motion
   element.dataset.contrast = settings.contrast
   const vars = settings.theme === defaultTheme ? {} : themeVars(resolveTheme(settings.theme, settings))
-  for (const name of [...element.style]) if (name.startsWith("--") && !(name in vars)) element.style.removeProperty(name)
+  for (const name of [...element.style])
+    if (name.startsWith("--") && !(name in vars)) element.style.removeProperty(name)
   for (const [k, v] of Object.entries(vars)) element.style.setProperty(k, v)
 }
 
@@ -107,8 +127,15 @@ export interface ThemeProviderProps {
 }
 
 export function ThemeProvider({
-  children, theme: themeProp, defaultMode = "system", defaultDensity = "comfortable", defaultMotion = "system",
-  defaultContrast = "system", storage = browserStorage, storageKey = STORAGE_KEY, target,
+  children,
+  theme: themeProp,
+  defaultMode = "system",
+  defaultDensity = "comfortable",
+  defaultMotion = "system",
+  defaultContrast = "system",
+  storage = browserStorage,
+  storageKey = STORAGE_KEY,
+  target,
 }: ThemeProviderProps) {
   const store = storage ?? undefined
   const [ownTheme, setTheme] = React.useState<ThemeConfig>(themeProp ?? defaultTheme)
@@ -118,9 +145,20 @@ export function ThemeProvider({
     setTheme(themeProp ?? defaultTheme)
   }
   const [state, setState] = React.useState(() =>
-    readState(store, storageKey, { mode: defaultMode, density: defaultDensity, motion: defaultMotion, contrast: defaultContrast }),
+    readState(store, storageKey, {
+      mode: defaultMode,
+      density: defaultDensity,
+      motion: defaultMotion,
+      contrast: defaultContrast,
+    }),
   )
-  const update = React.useCallback((patch: Partial<ThemeState>) => setState((s) => (Object.entries(patch).every(([k, v]) => s[k as keyof ThemeState] === v) ? s : { ...s, ...patch })), [])
+  const update = React.useCallback(
+    (patch: Partial<ThemeState>) =>
+      setState((s) =>
+        Object.entries(patch).every(([k, v]) => s[k as keyof ThemeState] === v) ? s : { ...s, ...patch },
+      ),
+    [],
+  )
   const first = React.useRef(true)
   React.useEffect(() => {
     if (first.current) first.current = false
@@ -131,11 +169,18 @@ export function ThemeProvider({
   const systemReduced = useMedia("(prefers-reduced-motion: reduce)")
   const systemContrast = useMedia("(prefers-contrast: more)")
   const mode: ThemeMode = state.mode === "system" ? (systemDark ? "dark" : "light") : state.mode
-  const motion: MotionPreference = state.motion === "system" ? (systemReduced ? "reduced" : "full") : state.motion
+  const motion: MotionPreference =
+    state.motion === "system" ? (systemReduced ? "reduced" : "full") : state.motion
   const contrast = state.contrast === "system" ? (systemContrast ? "high" : "normal") : state.contrast
 
   React.useLayoutEffect(() => {
-    applyTheme(target ?? document.documentElement, { theme: ownTheme, mode, density: state.density, motion, contrast })
+    applyTheme(target ?? document.documentElement, {
+      theme: ownTheme,
+      mode,
+      density: state.density,
+      motion,
+      contrast,
+    })
   }, [target, ownTheme, mode, state.density, motion, contrast])
 
   const value = React.useMemo<ThemeContextValue>(
@@ -181,7 +226,9 @@ export function ThemeScope({ theme, mode, density, className, style, ...props }:
     <div
       data-slot="theme-scope"
       data-density={d}
-      className={[m === "dark" ? "dark" : "light", "bg-background text-foreground", className].filter(Boolean).join(" ")}
+      className={[m === "dark" ? "dark" : "light", "bg-background text-foreground", className]
+        .filter(Boolean)
+        .join(" ")}
       style={{ ...(vars as React.CSSProperties), colorScheme: m, ...style }}
       {...props}
     />

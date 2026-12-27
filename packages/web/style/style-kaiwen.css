@@ -22,7 +22,7 @@
 
   /* MARK: Alert Dialog */
   .cn-alert-dialog-overlay {
-    @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-overlay duration-(--k-duration-fast) ;
+    @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-overlay duration-(--k-duration-fast);
   }
 
   .cn-alert-dialog-content {
@@ -477,7 +477,7 @@
 
   /* MARK: Dialog */
   .cn-dialog-overlay {
-    @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-overlay duration-(--k-duration-fast) ;
+    @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-overlay duration-(--k-duration-fast);
   }
 
   .cn-dialog-content {
@@ -506,7 +506,7 @@
 
   /* MARK: Drawer */
   .cn-drawer-overlay {
-    @apply bg-overlay ;
+    @apply bg-overlay;
   }
 
   .cn-drawer-content {
@@ -1095,7 +1095,7 @@
 
   /* MARK: Sheet */
   .cn-sheet-overlay {
-    @apply bg-overlay ;
+    @apply bg-overlay;
   }
 
   .cn-sheet-content {
@@ -1790,7 +1790,7 @@
 
   /* MARK: React Aria */
   .cn-alert-dialog-overlay-aria {
-    @apply data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 bg-overlay duration-(--k-duration-fast) ;
+    @apply data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 bg-overlay duration-(--k-duration-fast);
   }
 
   .cn-alert-dialog-content-aria {
@@ -1806,7 +1806,7 @@
   }
 
   .cn-dialog-overlay-aria {
-    @apply data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 bg-overlay duration-(--k-duration-fast) ;
+    @apply data-entering:animate-in data-exiting:animate-out data-exiting:fade-out-0 data-entering:fade-in-0 bg-overlay duration-(--k-duration-fast);
   }
 
   .cn-dialog-content-aria {

@@ -1,21 +1,21 @@
-import { NativeOnlyAnimatedView } from './native-only-animated-view.tsx';
-import { TextClassContext } from './text.tsx';
-import { cn } from '../lib/utils.ts';
-import * as HoverCardPrimitive from '@rn-primitives/hover-card';
-import * as React from 'react';
-import { Platform, StyleSheet } from 'react-native';
-import { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
-import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
+import { NativeOnlyAnimatedView } from "./native-only-animated-view.tsx"
+import { TextClassContext } from "./text.tsx"
+import { cn } from "../lib/utils.ts"
+import * as HoverCardPrimitive from "@rn-primitives/hover-card"
+import * as React from "react"
+import { Platform, StyleSheet } from "react-native"
+import { FadeIn, FadeOut, ReduceMotion } from "react-native-reanimated"
+import { FullWindowOverlay as RNFullWindowOverlay } from "react-native-screens"
 
 const HoverCard: typeof HoverCardPrimitive.Root = HoverCardPrimitive.Root
 
 const HoverCardTrigger: typeof HoverCardPrimitive.Trigger = HoverCardPrimitive.Trigger
 
-const FullWindowOverlay = Platform.OS === 'ios' ? RNFullWindowOverlay : React.Fragment;
+const FullWindowOverlay = Platform.OS === "ios" ? RNFullWindowOverlay : React.Fragment
 
 function HoverCardContent({
   className,
-  align = 'center',
+  align = "center",
   sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof HoverCardPrimitive.Content>) {
@@ -24,25 +24,27 @@ function HoverCardContent({
       <FullWindowOverlay>
         <HoverCardPrimitive.Overlay
           style={Platform.select({ native: StyleSheet.absoluteFill })}
-          asChild={Platform.OS !== 'web'}>
+          asChild={Platform.OS !== "web"}
+        >
           <NativeOnlyAnimatedView
             entering={FadeIn.reduceMotion(ReduceMotion.System)}
             exiting={FadeOut.reduceMotion(ReduceMotion.System)}
-            as="Pressable">
+            as="Pressable"
+          >
             <TextClassContext.Provider value="text-popover-foreground">
               <HoverCardPrimitive.Content
                 align={align}
                 sideOffset={sideOffset}
                 className={cn(
-                  'bg-popover border-border outline-hidden z-50 w-64 rounded-md border p-4',
+                  "bg-popover border-border outline-hidden z-50 w-64 rounded-md border p-4",
                   Platform.select({
                     web: cn(
-                      'animate-in fade-in-0 zoom-in-95 origin-(--radix-hover-card-content-transform-origin) cursor-default [&>*]:cursor-auto',
-                      props.side === 'bottom' && 'slide-in-from-top-2',
-                      props.side === 'top' && 'slide-in-from-bottom-2'
+                      "animate-in fade-in-0 zoom-in-95 origin-(--radix-hover-card-content-transform-origin) cursor-default [&>*]:cursor-auto",
+                      props.side === "bottom" && "slide-in-from-top-2",
+                      props.side === "top" && "slide-in-from-bottom-2",
                     ),
                   }),
-                  className
+                  className,
                 )}
                 {...props}
               />
@@ -51,7 +53,7 @@ function HoverCardContent({
         </HoverCardPrimitive.Overlay>
       </FullWindowOverlay>
     </HoverCardPrimitive.Portal>
-  );
+  )
 }
 
-export { HoverCard, HoverCardContent, HoverCardTrigger };
+export { HoverCard, HoverCardContent, HoverCardTrigger }

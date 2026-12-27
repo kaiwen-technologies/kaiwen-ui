@@ -4,8 +4,18 @@ import { expect, fn, userEvent, within } from "storybook/test"
 import { long, show } from "./_shared.tsx"
 
 const onSubmit = fn()
-export const Playground: StoryObj<typeof PromptComposer> = { args: { placeholder: "Ask about this project", running: false, disabled: false, onSubmit }, render: (args) => <PromptComposer {...args} /> }
-export const States = show([["Running", <PromptComposer onSubmit={onSubmit} running onStop={fn()} />], ["Disabled", <PromptComposer onSubmit={onSubmit} disabled defaultValue="Offline" />], ["Long text", <PromptComposer onSubmit={onSubmit} defaultValue={`${long}. `.repeat(12)} />]], true)
+export const Playground: StoryObj<typeof PromptComposer> = {
+  args: { placeholder: "Ask about this project", running: false, disabled: false, onSubmit },
+  render: (args) => <PromptComposer {...args} />,
+}
+export const States = show(
+  [
+    ["Running", <PromptComposer onSubmit={onSubmit} running onStop={fn()} />],
+    ["Disabled", <PromptComposer onSubmit={onSubmit} disabled defaultValue="Offline" />],
+    ["Long text", <PromptComposer onSubmit={onSubmit} defaultValue={`${long}. `.repeat(12)} />],
+  ],
+  true,
+)
 export const Keyboard: StoryObj = {
   render: () => <PromptComposer onSubmit={onSubmit} />,
   play: async ({ canvasElement }) => {

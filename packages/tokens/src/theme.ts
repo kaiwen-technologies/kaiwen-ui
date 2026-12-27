@@ -1,9 +1,27 @@
 import { contrastRatio, parseColor, readableOn } from "./color.ts"
 import {
-  darkColors, densities, durations, easings, elevation, fontSizes, fontStacks, fontWeights, highContrast,
-  iconSizes, iconStroke, lightColors, lineHeights, radii,
-  type ColorSet, type ColorToken, type Density, type DurationToken, type FontSizeToken,
-  type MotionPreference, type RadiusToken, type SizeToken,
+  darkColors,
+  densities,
+  durations,
+  easings,
+  elevation,
+  fontSizes,
+  fontStacks,
+  fontWeights,
+  highContrast,
+  iconSizes,
+  iconStroke,
+  lightColors,
+  lineHeights,
+  radii,
+  type ColorSet,
+  type ColorToken,
+  type Density,
+  type DurationToken,
+  type FontSizeToken,
+  type MotionPreference,
+  type RadiusToken,
+  type SizeToken,
 } from "./tokens.ts"
 
 export type ThemeMode = "light" | "dark"
@@ -65,7 +83,10 @@ function ensureContrast(color: string, background: string, ratio: number): strin
   if (!c || contrastRatio(color, background) >= ratio) return color
   const target = readableOn(background) === "#ffffff" ? 1 : 0
   for (let t = 0.05; t < 1; t += 0.05) {
-    const m = (v: number) => Math.round((v + (target - v) * t) * 255).toString(16).padStart(2, "0")
+    const m = (v: number) =>
+      Math.round((v + (target - v) * t) * 255)
+        .toString(16)
+        .padStart(2, "0")
     const next = `#${m(c.r)}${m(c.g)}${m(c.b)}`
     if (contrastRatio(next, background) >= ratio) return next
   }
@@ -99,8 +120,15 @@ export function resolveTheme(config: ThemeConfig, options: ResolveOptions): Reso
     colors,
     sizes: { ...densities[density], ...config.sizes },
     fontSizes: mapValues(fontSizes, (v) => round(v * fontScale)),
-    fontFamily: { sans: config.typography?.sans ?? fontStacks.sans, mono: config.typography?.mono ?? fontStacks.mono },
-    fontWeights: { regular: weight, medium: Math.min(weight + 100, 900), semibold: Math.min(weight + 200, 900) },
+    fontFamily: {
+      sans: config.typography?.sans ?? fontStacks.sans,
+      mono: config.typography?.mono ?? fontStacks.mono,
+    },
+    fontWeights: {
+      regular: weight,
+      medium: Math.min(weight + 100, 900),
+      semibold: Math.min(weight + 200, 900),
+    },
     lineHeights: { ...lineHeights, ui: config.typography?.lineHeight ?? lineHeights.ui },
     radii: mapValues(radii, (v) => round(v * (config.radiusScale ?? 1))),
     icons: mapValues(iconSizes, (v) => round(v * (config.icon?.scale ?? 1))),
@@ -160,8 +188,22 @@ const ranges: [string, (c: ThemeConfig) => number | undefined, number, number][]
   ["spacingScale", (c) => c.spacingScale, 0.5, 2],
   ["motion.scale", (c) => c.motion?.scale, 0, 3],
 ]
-const configKeys = ["schemaVersion", "name", "accent", "colors", "typography", "icon", "density", "sizes", "radiusScale", "spacingScale", "shadows", "motion"]
-const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
+const configKeys = [
+  "schemaVersion",
+  "name",
+  "accent",
+  "colors",
+  "typography",
+  "icon",
+  "density",
+  "sizes",
+  "radiusScale",
+  "spacingScale",
+  "shadows",
+  "motion",
+]
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v)
 /** Values end up inside generated CSS, so anything able to close a declaration is refused. */
 const unsafeCss = /[;{}<>]|\/\*|url\s*\(|expression\s*\(/i
 
@@ -173,7 +215,8 @@ export function validateTheme(input: unknown): ThemeIssue[] {
   if (!isObject(input)) return [{ severity: "error", path: "", message: "Theme must be an object." }]
   if (input.schemaVersion !== 1) error("schemaVersion", "Expected schemaVersion 1.")
   if (typeof input.name !== "string" || !input.name.trim()) error("name", "A theme name is required.")
-  for (const key of Object.keys(input)) if (!configKeys.includes(key)) warn(key, "Unknown property is ignored.")
+  for (const key of Object.keys(input))
+    if (!configKeys.includes(key)) warn(key, "Unknown property is ignored.")
   for (const key of ["colors", "typography", "icon", "sizes", "motion"]) {
     if (input[key] !== undefined && !isObject(input[key])) error(key, "Expected an object.")
   }
@@ -184,31 +227,49 @@ export function validateTheme(input: unknown): ThemeIssue[] {
   for (const mode of ["light", "dark"] as const) {
     const set = config.colors?.[mode]
     if (set === undefined) continue
-    if (!isObject(set)) { error(`colors.${mode}`, "Expected an object."); continue }
+    if (!isObject(set)) {
+      error(`colors.${mode}`, "Expected an object.")
+      continue
+    }
     for (const [token, value] of Object.entries(set)) {
       if (!(token in lightColors)) error(`colors.${mode}.${token}`, "Unknown color token.")
-      else if (typeof value !== "string" || !parseColor(value)) error(`colors.${mode}.${token}`, "Not a valid hex or oklch() color.")
+      else if (typeof value !== "string" || !parseColor(value))
+        error(`colors.${mode}.${token}`, "Not a valid hex or oklch() color.")
     }
   }
   for (const [path, get, min, max] of ranges) {
     const v = get(config)
-    if (v !== undefined && !(typeof v === "number" && v >= min && v <= max)) error(path, `Must be a number between ${min} and ${max}.`)
+    if (v !== undefined && !(typeof v === "number" && v >= min && v <= max))
+      error(path, `Must be a number between ${min} and ${max}.`)
   }
   if (config.density !== undefined && !(config.density in densities)) error("density", "Unknown density.")
   for (const [key, v] of Object.entries(config.sizes ?? {})) {
     if (!(key in densities.compact)) error(`sizes.${key}`, "Unknown size token.")
-    else if (typeof v !== "number" || !(v >= 0 && v <= 200)) error(`sizes.${key}`, "Must be a number between 0 and 200.")
+    else if (typeof v !== "number" || !(v >= 0 && v <= 200))
+      error(`sizes.${key}`, "Must be a number between 0 and 200.")
     else if (key === "control" && v < 24) warn(`sizes.${key}`, "Below the 24px WCAG 2.2 minimum target size.")
   }
-  for (const [path, v] of [["typography.sans", config.typography?.sans], ["typography.mono", config.typography?.mono], ["motion.easing", config.motion?.easing]] as const) {
-    if (v !== undefined && (typeof v !== "string" || unsafeCss.test(v))) error(path, "Contains characters that are not allowed in a CSS value.")
+  for (const [path, v] of [
+    ["typography.sans", config.typography?.sans],
+    ["typography.mono", config.typography?.mono],
+    ["motion.easing", config.motion?.easing],
+  ] as const) {
+    if (v !== undefined && (typeof v !== "string" || unsafeCss.test(v)))
+      error(path, "Contains characters that are not allowed in a CSS value.")
   }
-  if (config.motion?.easing && !/^(linear|ease(-in|-out|-in-out)?|cubic-bezier\([\d.,\s-]+\))$/.test(config.motion.easing))
+  if (
+    config.motion?.easing &&
+    !/^(linear|ease(-in|-out|-in-out)?|cubic-bezier\([\d.,\s-]+\))$/.test(config.motion.easing)
+  )
     warn("motion.easing", "React Native supports only linear, ease and cubic-bezier() easings.")
   if (issues.some((i) => i.severity === "error")) return issues
   for (const mode of ["light", "dark"] as const) {
     for (const row of contrastReport(resolveTheme(config, { mode }))) {
-      if (!row.passes) warn(`colors.${mode}.${row.foreground}`, `Contrast on ${row.background} is ${row.ratio.toFixed(2)}:1, below ${row.required}:1.`)
+      if (!row.passes)
+        warn(
+          `colors.${mode}.${row.foreground}`,
+          `Contrast on ${row.background} is ${row.ratio.toFixed(2)}:1, below ${row.required}:1.`,
+        )
     }
   }
   return issues

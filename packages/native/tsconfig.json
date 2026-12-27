@@ -1,5 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "types": ["jest", "react-native", "uniwind/types"], "lib": ["ES2023", "DOM"], "customConditions": ["source"], "noUncheckedIndexedAccess": true },
+  "compilerOptions": {
+    "types": ["jest", "react-native", "uniwind/types"],
+    "lib": ["ES2023", "DOM"],
+    "customConditions": ["source"],
+    "noUncheckedIndexedAccess": true
+  },
   "include": ["src"]
 }

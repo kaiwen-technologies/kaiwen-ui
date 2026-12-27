@@ -31,15 +31,30 @@ describe("behavior", () => {
     expect(screen.queryByRole("button", { name: "Color contrast checker" })).toBeNull()
   })
   it("shows loading and error states", () => {
-    const { rerender } = render(<LocaleProvider locale="en"><TooltipProvider><CollectionPage spec={collections["file-manager"]} state="loading" /></TooltipProvider></LocaleProvider>)
+    const { rerender } = render(
+      <LocaleProvider locale="en">
+        <TooltipProvider>
+          <CollectionPage spec={collections["file-manager"]} state="loading" />
+        </TooltipProvider>
+      </LocaleProvider>,
+    )
     expect(document.querySelector("[aria-busy]")).toBeTruthy()
-    rerender(<LocaleProvider locale="en"><TooltipProvider><CollectionPage spec={collections["file-manager"]} state="error" onRetry={() => {}} /></TooltipProvider></LocaleProvider>)
+    rerender(
+      <LocaleProvider locale="en">
+        <TooltipProvider>
+          <CollectionPage spec={collections["file-manager"]} state="error" onRetry={() => {}} />
+        </TooltipProvider>
+      </LocaleProvider>,
+    )
     expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy()
   })
   it("moves kanban cards with the keyboard", async () => {
     const Page = await load("kanban-board")
     show(<Page />)
-    fireEvent.keyDown(screen.getByText("Check Turkish strings").closest("li")!, { key: "ArrowRight", altKey: true })
+    fireEvent.keyDown(screen.getByText("Check Turkish strings").closest("li")!, {
+      key: "ArrowRight",
+      altKey: true,
+    })
     expect(screen.getByRole("status").textContent).toContain("In progress")
   })
 })

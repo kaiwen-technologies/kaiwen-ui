@@ -19,12 +19,12 @@ manifest ── cli, mcp          design-lint
 
 ## Generated files
 
-| File | Source | Command |
-| --- | --- | --- |
-| `tokens.generated.css`, native theme | `packages/tokens/src/tokens.ts` | `pnpm generate` |
-| `packages/manifest/src/generated/*` | Package sources, examples, guides | `pnpm generate` |
-| `packages/examples/src/generated.ts` | Example exports | `pnpm generate` |
-| `registry/*.json` | Package sources and manifest | `pnpm registry` |
+| File                                 | Source                            | Command         |
+| ------------------------------------ | --------------------------------- | --------------- |
+| `tokens.generated.css`, native theme | `packages/tokens/src/tokens.ts`   | `pnpm generate` |
+| `packages/manifest/src/generated/*`  | Package sources, examples, guides | `pnpm generate` |
+| `packages/examples/src/generated.ts` | Example exports                   | `pnpm generate` |
+| `registry/*.json`                    | Package sources and manifest      | `pnpm registry` |
 
 The manifest is read from the TypeScript sources: exports, props, variants, dependencies and tokens. The site, the CLI, the MCP server and the source registry all read the manifest, so they cannot disagree with the code. `pnpm generate:check` fails when it is out of date.
 

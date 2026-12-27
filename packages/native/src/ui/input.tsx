@@ -1,5 +1,5 @@
-import { cn } from '../lib/utils.ts';
-import { Platform, TextInput } from 'react-native';
+import { cn } from "../lib/utils.ts"
+import { Platform, TextInput } from "react-native"
 
 function Input({
   className,
@@ -8,25 +8,25 @@ function Input({
   return (
     <TextInput
       className={cn(
-        'dark:bg-input/30 border-input bg-background text-foreground flex h-(--k-control) w-full min-w-0 flex-row items-center rounded-md border px-3 py-1 text-base leading-5',
+        "dark:bg-input/30 border-input bg-background text-foreground flex h-(--k-control) w-full min-w-0 flex-row items-center rounded-md border px-3 py-1 text-base leading-5",
         props.editable === false &&
           cn(
-            'opacity-50',
-            Platform.select({ web: 'disabled:pointer-events-none disabled:cursor-not-allowed' })
+            "opacity-50",
+            Platform.select({ web: "disabled:pointer-events-none disabled:cursor-not-allowed" }),
           ),
         Platform.select({
           web: cn(
-            'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground outline-none transition-[color,box-shadow] md:text-sm',
-            'focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-1',
-            'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive'
+            "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground outline-none transition-[color,box-shadow] md:text-sm",
+            "focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-1",
+            "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
           ),
-          native: 'placeholder:text-muted-foreground/50',
+          native: "placeholder:text-muted-foreground/50",
         }),
-        className
+        className,
       )}
       {...props}
     />
-  );
+  )
 }
 
-export { Input };
+export { Input }

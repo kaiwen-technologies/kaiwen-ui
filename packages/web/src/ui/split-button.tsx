@@ -12,14 +12,28 @@ export interface SplitButtonProps extends React.ComponentProps<typeof Button> {
   menu: React.ReactNode
   menuLabel?: string
 }
-export function SplitButton({ menu, menuLabel, variant = "outline", size, disabled, ...props }: SplitButtonProps) {
+export function SplitButton({
+  menu,
+  menuLabel,
+  variant = "outline",
+  size,
+  disabled,
+  ...props
+}: SplitButtonProps) {
   const t = useT()
   return (
     <ButtonGroup>
       <Button variant={variant} size={size} disabled={disabled} {...props} />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant={variant} size={size === "sm" ? "icon-sm" : "icon"} disabled={disabled} aria-label={menuLabel ?? t("common.actions")}><ChevronDownIcon /></Button>
+          <Button
+            variant={variant}
+            size={size === "sm" ? "icon-sm" : "icon"}
+            disabled={disabled}
+            aria-label={menuLabel ?? t("common.actions")}
+          >
+            <ChevronDownIcon />
+          </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">{menu}</DropdownMenuContent>
       </DropdownMenu>

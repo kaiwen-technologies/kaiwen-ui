@@ -18,7 +18,7 @@ function Pages() {
       navigate: () => {
         window.location.hash = `/${p.id}`
       },
-    }))
+    })),
   )
   return null
 }

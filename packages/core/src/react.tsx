@@ -35,7 +35,15 @@ export interface LocaleProviderProps {
 const detect = (): readonly string[] => (typeof navigator === "undefined" ? [] : (navigator.languages ?? []))
 
 export function LocaleProvider({
-  children, locale, defaultLocale = "system", messages, systemLocales, storage, storageKey = "kaiwen-locale", onLocaleChange, onMissing,
+  children,
+  locale,
+  defaultLocale = "system",
+  messages,
+  systemLocales,
+  storage,
+  storageKey = "kaiwen-locale",
+  onLocaleChange,
+  onMissing,
 }: LocaleProviderProps) {
   const parent = useContext(LocaleContext)
   const [stored, setStored] = useState(() => storage?.get(storageKey) ?? defaultLocale)

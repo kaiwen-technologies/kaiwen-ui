@@ -5,7 +5,17 @@
 export const spacing = [0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64] as const
 
 /** px at font scale 1. Web output converts to rem so browser text scaling keeps working. */
-export const fontSizes = { "2xs": 11, xs: 12, sm: 13, base: 14, md: 15, lg: 16, xl: 18, "2xl": 20, "3xl": 24 } as const
+export const fontSizes = {
+  "2xs": 11,
+  xs: 12,
+  sm: 13,
+  base: 14,
+  md: 15,
+  lg: 16,
+  xl: 18,
+  "2xl": 20,
+  "3xl": 24,
+} as const
 export const fontWeights = { regular: 400, medium: 500, semibold: 600 } as const
 export const lineHeights = { tight: 1.25, ui: 1.4, content: 1.65 } as const
 export const iconSizes = { indicator: 12, inline: 14, standard: 16, activity: 18, large: 20, xl: 24 } as const
@@ -189,19 +199,58 @@ export const highContrast: Record<"light" | "dark", Partial<ColorSet>> = {
 /** Component dimensions per density, in px. */
 export const densities = {
   compact: {
-    "control-xs": 22, "control-sm": 26, control: 28, "control-lg": 32, "control-px": 10,
-    "sidebar-row": 26, "menu-row": 26, toolbar: 34, titlebar: 34, tab: 34, statusbar: 22,
-    "table-row": 30, "panel-gap": 8, "form-gap": 12, "card-p": 12, icon: 16,
+    "control-xs": 22,
+    "control-sm": 26,
+    control: 28,
+    "control-lg": 32,
+    "control-px": 10,
+    "sidebar-row": 26,
+    "menu-row": 26,
+    toolbar: 34,
+    titlebar: 34,
+    tab: 34,
+    statusbar: 22,
+    "table-row": 30,
+    "panel-gap": 8,
+    "form-gap": 12,
+    "card-p": 12,
+    icon: 16,
   },
   comfortable: {
-    "control-xs": 24, "control-sm": 28, control: 32, "control-lg": 36, "control-px": 12,
-    "sidebar-row": 28, "menu-row": 30, toolbar: 36, titlebar: 36, tab: 36, statusbar: 24,
-    "table-row": 36, "panel-gap": 12, "form-gap": 16, "card-p": 16, icon: 16,
+    "control-xs": 24,
+    "control-sm": 28,
+    control: 32,
+    "control-lg": 36,
+    "control-px": 12,
+    "sidebar-row": 28,
+    "menu-row": 30,
+    toolbar: 36,
+    titlebar: 36,
+    tab: 36,
+    statusbar: 24,
+    "table-row": 36,
+    "panel-gap": 12,
+    "form-gap": 16,
+    "card-p": 16,
+    icon: 16,
   },
   touch: {
-    "control-xs": 32, "control-sm": 36, control: 44, "control-lg": 48, "control-px": 16,
-    "sidebar-row": 44, "menu-row": 44, toolbar: 48, titlebar: 48, tab: 44, statusbar: 28,
-    "table-row": 48, "panel-gap": 16, "form-gap": 20, "card-p": 16, icon: 20,
+    "control-xs": 32,
+    "control-sm": 36,
+    control: 44,
+    "control-lg": 48,
+    "control-px": 16,
+    "sidebar-row": 44,
+    "menu-row": 44,
+    toolbar: 48,
+    titlebar: 48,
+    tab: 44,
+    statusbar: 28,
+    "table-row": 48,
+    "panel-gap": 16,
+    "form-gap": 20,
+    "card-p": 16,
+    icon: 20,
   },
 } as const
 

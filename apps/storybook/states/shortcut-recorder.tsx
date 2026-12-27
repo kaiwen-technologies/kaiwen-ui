@@ -5,7 +5,14 @@ import { expect, userEvent, within } from "storybook/test"
 
 function Demo() {
   const [value, setValue] = useState("mod+k")
-  return <ShortcutRecorder label="Search" value={value} onValueChange={setValue} validate={(s) => (s.toLowerCase().endsWith("+s") ? "Taken by Save" : undefined)} />
+  return (
+    <ShortcutRecorder
+      label="Search"
+      value={value}
+      onValueChange={setValue}
+      validate={(s) => (s.toLowerCase().endsWith("+s") ? "Taken by Save" : undefined)}
+    />
+  )
 }
 export const Keyboard: StoryObj = {
   render: () => <Demo />,

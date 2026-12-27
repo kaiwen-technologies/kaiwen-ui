@@ -9,7 +9,7 @@ The semantic registry is an optional, in-memory description of pages, controls a
 ```tsx
 import { SemanticUIProvider, SemanticPage, useSemanticAction } from "@kaiwen/ui-semantic"
 
-<SemanticUIProvider enabled={import.meta.env.DEV}>
+;<SemanticUIProvider enabled={import.meta.env.DEV}>
   <SemanticPage id="page.document" title="Document">
     <Editor />
   </SemanticPage>

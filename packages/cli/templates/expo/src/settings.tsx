@@ -22,7 +22,10 @@ export function Settings() {
                 label={t("app.appearance")}
                 value={theme.mode}
                 onValueChange={(mode) => theme.update({ mode: mode as NativeThemeState["mode"] })}
-                options={(["light", "dark", "system"] as const).map((value) => ({ value, label: t(`theme.${value}`) }))}
+                options={(["light", "dark", "system"] as const).map((value) => ({
+                  value,
+                  label: t(`theme.${value}`),
+                }))}
               />
             </View>
           ),
@@ -32,7 +35,12 @@ export function Settings() {
           title: t("app.language"),
           children: (
             <View className="p-4">
-              <SegmentedControl label={t("app.language")} value={locale} onValueChange={setLocale} options={locales.map((value) => ({ value, label: names[value] ?? value }))} />
+              <SegmentedControl
+                label={t("app.language")}
+                value={locale}
+                onValueChange={setLocale}
+                options={locales.map((value) => ({ value, label: names[value] ?? value }))}
+              />
             </View>
           ),
         },

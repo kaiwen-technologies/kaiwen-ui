@@ -21,12 +21,27 @@ test("every catalog item has a page", async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto("/components")
   for (const item of items.filter((i) => i.kind !== "template" && i.kind !== "starter")) {
-    await page.evaluate((path) => { history.pushState(null, "", path); dispatchEvent(new PopStateEvent("popstate")) }, `/components/${item.id}`)
+    await page.evaluate((path) => {
+      history.pushState(null, "", path)
+      dispatchEvent(new PopStateEvent("popstate"))
+    }, `/components/${item.id}`)
     await expect(page.locator("main h1").first(), item.id).toHaveText(item.name)
   }
   expect(errors).toEqual([])
 })
-for (const path of ["/", "/docs/theming", "/foundations/colors", "/foundations/density", "/components", "/components/button", "/templates", "/templates/ai-chat", "/api", "/studio", "/performance"]) {
+for (const path of [
+  "/",
+  "/docs/theming",
+  "/foundations/colors",
+  "/foundations/density",
+  "/components",
+  "/components/button",
+  "/templates",
+  "/templates/ai-chat",
+  "/api",
+  "/studio",
+  "/performance",
+]) {
   test(`accessible: ${path}`, async ({ page }) => {
     for (const colorScheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" })
@@ -52,9 +67,12 @@ test("theme, density and language apply and are remembered", async ({ page }) =>
   const button = page.getByRole("button", { name: "Save changes" })
   const before = (await button.boundingBox())!.height
   const open = () => page.getByRole("button", { name: /Display settings|Görünüm ayarları/ }).click()
-  await open(); await page.getByRole("menuitemradio", { name: "Dark" }).click()
-  await open(); await page.getByRole("menuitemradio", { name: "Compact" }).click()
-  await open(); await page.getByRole("menuitemradio", { name: "Türkçe" }).click()
+  await open()
+  await page.getByRole("menuitemradio", { name: "Dark" }).click()
+  await open()
+  await page.getByRole("menuitemradio", { name: "Compact" }).click()
+  await open()
+  await page.getByRole("menuitemradio", { name: "Türkçe" }).click()
   await expect(page.locator("html")).toHaveClass(/dark/)
   await expect.poll(async () => (await button.boundingBox())!.height).toBeLessThan(before)
   await page.reload()

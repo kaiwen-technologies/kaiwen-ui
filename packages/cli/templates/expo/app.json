@@ -9,6 +9,9 @@
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.example.__IDENT__" },
     "android": { "package": "com.example.__IDENT__" },
     "web": { "bundler": "metro", "output": "single" },
-    "plugins": [["expo-audio", { "microphonePermission": "The microphone is used only while you record." }], "expo-localization"]
+    "plugins": [
+      ["expo-audio", { "microphonePermission": "The microphone is used only while you record." }],
+      "expo-localization"
+    ]
   }
 }

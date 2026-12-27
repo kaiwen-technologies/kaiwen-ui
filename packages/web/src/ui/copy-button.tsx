@@ -6,7 +6,11 @@ import * as React from "react"
 import { IconButton, type IconButtonProps } from "./icon-button.tsx"
 
 /** Copies text and confirms it, both visually and to screen readers. */
-export function CopyButton({ value, onCopied, ...props }: { value: string; onCopied?: () => void } & Omit<IconButtonProps, "label" | "value">) {
+export function CopyButton({
+  value,
+  onCopied,
+  ...props
+}: { value: string; onCopied?: () => void } & Omit<IconButtonProps, "label" | "value">) {
   const t = useT()
   const [copied, setCopied] = React.useState(false)
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -30,7 +34,9 @@ export function CopyButton({ value, onCopied, ...props }: { value: string; onCop
       >
         {copied ? <CheckIcon /> : <CopyIcon />}
       </IconButton>
-      <span role="status" className="sr-only">{copied ? t("common.copied") : ""}</span>
+      <span role="status" className="sr-only">
+        {copied ? t("common.copied") : ""}
+      </span>
     </>
   )
 }

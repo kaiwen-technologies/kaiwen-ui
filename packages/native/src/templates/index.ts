@@ -1,5 +1,12 @@
 import type { ComponentType } from "react"
-import { HomeScreen, DashboardScreen, SearchScreen, NotificationsScreen, ActivityFeedScreen, OfflineScreen } from "./home.tsx"
+import {
+  HomeScreen,
+  DashboardScreen,
+  SearchScreen,
+  NotificationsScreen,
+  ActivityFeedScreen,
+  OfflineScreen,
+} from "./home.tsx"
 import { LoginScreen, RegisterScreen, OnboardingScreen, ProfileScreen, SettingsScreen } from "./account.tsx"
 import { ChatScreen, VoiceChatScreen, AgentMonitorScreen } from "./chat.tsx"
 import { RecorderScreen, AudioPlayerScreen, TranscriptionScreen } from "./audio.tsx"

@@ -7,7 +7,9 @@ function Fallback({ error, onRetry }: { error: Error; onRetry: () => void }) {
   const t = useT()
   return (
     <View role="alert" className="bg-background flex-1 items-center justify-center gap-3 p-6">
-      <Text role="heading" className="text-lg font-semibold">{t("app.error")}</Text>
+      <Text role="heading" className="text-lg font-semibold">
+        {t("app.error")}
+      </Text>
       <Text className="text-muted-foreground text-center">{error.message}</Text>
       <Button onPress={onRetry}>
         <Text>{t("app.reload")}</Text>
@@ -21,6 +23,10 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     return { error }
   }
   render() {
-    return this.state.error ? <Fallback error={this.state.error} onRetry={() => this.setState({ error: undefined })} /> : this.props.children
+    return this.state.error ? (
+      <Fallback error={this.state.error} onRetry={() => this.setState({ error: undefined })} />
+    ) : (
+      this.props.children
+    )
   }
 }

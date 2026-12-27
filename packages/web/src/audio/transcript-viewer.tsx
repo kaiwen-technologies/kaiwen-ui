@@ -37,15 +37,12 @@ type TranscriptViewerContextValue = UseTranscriptViewerResult & {
   audioProps: Omit<ComponentPropsWithRef<"audio">, "children" | "src">
 }
 
-const TranscriptViewerContext =
-  createContext<TranscriptViewerContextValue | null>(null)
+const TranscriptViewerContext = createContext<TranscriptViewerContextValue | null>(null)
 
 function useTranscriptViewerContext() {
   const context = useContext(TranscriptViewerContext)
   if (!context) {
-    throw new Error(
-      "useTranscriptViewerContext must be used within a TranscriptViewer"
-    )
+    throw new Error("useTranscriptViewerContext must be used within a TranscriptViewer")
   }
   return context
 }
@@ -55,25 +52,12 @@ type TranscriptViewerProviderProps = {
   children: ReactNode
 }
 
-function TranscriptViewerProvider({
-  value,
-  children,
-}: TranscriptViewerProviderProps) {
-  return (
-    <TranscriptViewerContext.Provider value={value}>
-      {children}
-    </TranscriptViewerContext.Provider>
-  )
+function TranscriptViewerProvider({ value, children }: TranscriptViewerProviderProps) {
+  return <TranscriptViewerContext.Provider value={value}>{children}</TranscriptViewerContext.Provider>
 }
 
 type AudioType =
-  | "audio/mpeg"
-  | "audio/wav"
-  | "audio/ogg"
-  | "audio/mp3"
-  | "audio/m4a"
-  | "audio/aac"
-  | "audio/webm"
+  "audio/mpeg" | "audio/wav" | "audio/ogg" | "audio/mp3" | "audio/m4a" | "audio/aac" | "audio/webm"
 
 type TranscriptViewerContainerProps = {
   audioSrc: string
@@ -124,7 +108,7 @@ function TranscriptViewerContainer({
       src: audioSrc,
       children: <source src={audioSrc} type={audioType} />,
     }),
-    [audioRef, audioSrc]
+    [audioRef, audioSrc],
   )
 
   const contextValue = useMemo(
@@ -132,16 +116,12 @@ function TranscriptViewerContainer({
       ...viewerState,
       audioProps,
     }),
-    [viewerState, audioProps]
+    [viewerState, audioProps],
   )
 
   return (
     <TranscriptViewerProvider value={contextValue}>
-      <div
-        data-slot="transcript-viewer-root"
-        className={cn("space-y-4 p-4", className)}
-        {...props}
-      >
+      <div data-slot="transcript-viewer-root" className={cn("space-y-4 p-4", className)} {...props}>
         {children}
       </div>
     </TranscriptViewerProvider>
@@ -149,20 +129,13 @@ function TranscriptViewerContainer({
 }
 
 type TranscriptViewerWordStatus = "spoken" | "unspoken" | "current"
-interface TranscriptViewerWordProps
-  extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
+interface TranscriptViewerWordProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
   word: TranscriptWordType
   status: TranscriptViewerWordStatus
   children?: ReactNode
 }
 
-function TranscriptViewerWord({
-  word,
-  status,
-  className,
-  children,
-  ...props
-}: TranscriptViewerWordProps) {
+function TranscriptViewerWord({ word, status, className, children, ...props }: TranscriptViewerWordProps) {
   return (
     <span
       data-slot="transcript-word"
@@ -173,7 +146,7 @@ function TranscriptViewerWord({
         status === "spoken" && "text-foreground",
         status === "unspoken" && "text-muted-foreground",
         status === "current" && "bg-primary text-primary-foreground",
-        className
+        className,
       )}
       {...props}
     >
@@ -183,14 +156,8 @@ function TranscriptViewerWord({
 }
 
 interface TranscriptViewerWordsProps extends HTMLAttributes<HTMLDivElement> {
-  renderWord?: (props: {
-    word: TranscriptWordType
-    status: TranscriptViewerWordStatus
-  }) => ReactNode
-  renderGap?: (props: {
-    segment: TranscriptGap
-    status: TranscriptViewerWordStatus
-  }) => ReactNode
+  renderWord?: (props: { word: TranscriptWordType; status: TranscriptViewerWordStatus }) => ReactNode
+  renderGap?: (props: { segment: TranscriptGap; status: TranscriptViewerWordStatus }) => ReactNode
   wordClassNames?: string
   gapClassNames?: string
 }
@@ -203,14 +170,8 @@ function TranscriptViewerWords({
   gapClassNames,
   ...props
 }: TranscriptViewerWordsProps) {
-  const {
-    spokenSegments,
-    unspokenSegments,
-    currentWord,
-    segments,
-    duration,
-    currentTime,
-  } = useTranscriptViewerContext()
+  const { spokenSegments, unspokenSegments, currentWord, segments, duration, currentTime } =
+    useTranscriptViewerContext()
 
   const nearEnd = useMemo(() => {
     if (!duration) return false
@@ -250,9 +211,7 @@ function TranscriptViewerWords({
     >
       {segmentsWithStatus.map(({ segment, status }) => {
         if (segment.kind === "gap") {
-          const content = renderGap
-            ? renderGap({ segment, status })
-            : segment.text
+          const content = renderGap ? renderGap({ segment, status }) : segment.text
           return (
             <span
               key={`gap-${segment.segmentIndex}`}
@@ -291,26 +250,14 @@ function TranscriptViewerWords({
   )
 }
 
-function TranscriptViewerAudio({
-  ...props
-}: ComponentPropsWithoutRef<"audio">) {
+function TranscriptViewerAudio({ ...props }: ComponentPropsWithoutRef<"audio">) {
   const { audioProps } = useTranscriptViewerContext()
-  return (
-    <audio
-      data-slot="transcript-audio"
-      {...audioProps}
-      {...props}
-      ref={audioProps.ref}
-    />
-  )
+  return <audio data-slot="transcript-audio" {...audioProps} {...props} ref={audioProps.ref} />
 }
 
 type RenderChildren = (state: { isPlaying: boolean }) => ReactNode
 
-type TranscriptViewerPlayPauseButtonProps = Omit<
-  ComponentPropsWithoutRef<typeof Button>,
-  "children"
-> & {
+type TranscriptViewerPlayPauseButtonProps = Omit<ComponentPropsWithoutRef<typeof Button>, "children"> & {
   children?: ReactNode | RenderChildren
 }
 
@@ -330,10 +277,7 @@ function TranscriptViewerPlayPauseButton({
     onClick?.(event)
   }
 
-  const content =
-    typeof children === "function"
-      ? (children as RenderChildren)({ isPlaying })
-      : children
+  const content = typeof children === "function" ? (children as RenderChildren)({ isPlaying }) : children
 
   return (
     <Button
@@ -375,8 +319,7 @@ function TranscriptViewerScrubBar({
   thumbClassName,
   ...props
 }: TranscriptViewerScrubBarProps) {
-  const { duration, currentTime, seekToTime, startScrubbing, endScrubbing } =
-    useTranscriptViewerContext()
+  const { duration, currentTime, seekToTime, startScrubbing, endScrubbing } = useTranscriptViewerContext()
   return (
     <ScrubBarContainer
       data-slot="transcript-scrub-bar"
@@ -395,10 +338,7 @@ function TranscriptViewerScrubBar({
         </ScrubBarTrack>
         {showTimeLabels && (
           <div
-            className={cn(
-              "text-muted-foreground flex items-center justify-between text-xs",
-              labelsClassName
-            )}
+            className={cn("text-muted-foreground flex items-center justify-between text-xs", labelsClassName)}
           >
             <ScrubBarTimeLabel time={currentTime} />
             <ScrubBarTimeLabel time={duration - currentTime} />

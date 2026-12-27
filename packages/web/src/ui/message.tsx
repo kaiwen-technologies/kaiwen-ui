@@ -4,11 +4,7 @@ import { cn } from "../lib/utils.ts"
 
 function MessageGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="message-group"
-      className={cn("gap-1.5 flex min-w-0 flex-col", className)}
-      {...props}
-    />
+    <div data-slot="message-group" className={cn("gap-1.5 flex min-w-0 flex-col", className)} {...props} />
   )
 }
 
@@ -23,7 +19,7 @@ function Message({
       data-align={align}
       className={cn(
         "text-sm gap-1.5 group/message relative flex w-full min-w-0 data-[align=end]:flex-row-reverse",
-        className
+        className,
       )}
       {...props}
     />
@@ -36,7 +32,7 @@ function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="message-avatar"
       className={cn(
         "min-w-8 group-has-data-[slot=message-footer]/message:-translate-y-8 flex w-fit shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted",
-        className
+        className,
       )}
       {...props}
     />
@@ -49,7 +45,7 @@ function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="message-content"
       className={cn(
         "gap-2 group-data-[align=end]/message:*:data-slot:self-end flex w-full min-w-0 flex-col wrap-break-word",
-        className
+        className,
       )}
       {...props}
     />
@@ -62,7 +58,7 @@ function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="message-header"
       className={cn(
         "text-2xs font-medium text-muted-foreground px-2.5 group-has-data-[variant=ghost]/message:px-0 flex max-w-full min-w-0 items-center",
-        className
+        className,
       )}
       {...props}
     />
@@ -75,18 +71,11 @@ function MessageFooter({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="message-footer"
       className={cn(
         "text-2xs font-medium text-muted-foreground px-2.5 group-has-data-[variant=ghost]/message:px-0 flex max-w-full min-w-0 items-center group-data-[align=end]/message:justify-end",
-        className
+        className,
       )}
       {...props}
     />
   )
 }
 
-export {
-  MessageGroup,
-  Message,
-  MessageAvatar,
-  MessageContent,
-  MessageFooter,
-  MessageHeader,
-}
+export { MessageGroup, Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader }

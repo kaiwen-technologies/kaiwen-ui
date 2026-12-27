@@ -17,7 +17,11 @@ function Tabs() {
   const [current, setCurrent] = React.useState(pages[0]!.id)
   const Page = pages.find((p) => p.id === current)!.component
   return (
-    <BottomTabLayout items={pages.map((p) => ({ id: p.id, label: p.label(t), icon: p.icon }))} value={current} onValueChange={setCurrent}>
+    <BottomTabLayout
+      items={pages.map((p) => ({ id: p.id, label: p.label(t), icon: p.icon }))}
+      value={current}
+      onValueChange={setCurrent}
+    >
       <Page />
     </BottomTabLayout>
   )
@@ -26,7 +30,11 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <LocaleProvider messages={messages} storage={storage} systemLocales={getLocales().map((l) => l.languageTag)}>
+        <LocaleProvider
+          messages={messages}
+          storage={storage}
+          systemLocales={getLocales().map((l) => l.languageTag)}
+        >
           <ThemeProvider theme={theme} storage={storage}>
             <ToastProvider>
               <StatusBar style="auto" />

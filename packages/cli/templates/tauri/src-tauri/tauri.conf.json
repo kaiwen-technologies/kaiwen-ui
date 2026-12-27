@@ -10,8 +10,19 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [{ "title": "__TITLE__", "width": 1100, "height": 720, "minWidth": 480, "minHeight": 360, "decorations": false }],
-    "security": { "csp": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost" }
+    "windows": [
+      {
+        "title": "__TITLE__",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 480,
+        "minHeight": 360,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost"
+    }
   },
   "bundle": { "active": false }
 }

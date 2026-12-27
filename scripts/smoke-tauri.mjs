@@ -3,12 +3,20 @@ import { spawn } from "node:child_process"
 import { chromium } from "@playwright/test"
 
 const [exe, out] = process.argv.slice(2)
-const child = spawn(exe, { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9333" } })
+const child = spawn(exe, {
+  env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9333" },
+})
 let failed = false
-const check = (name, ok) => { console.log(`${ok ? "ok    " : "failed"} ${name}`); failed ||= !ok }
+const check = (name, ok) => {
+  console.log(`${ok ? "ok    " : "failed"} ${name}`)
+  failed ||= !ok
+}
 try {
   let browser
-  for (let i = 0; i < 20 && !browser; i++) { await new Promise((r) => setTimeout(r, 500)); browser = await chromium.connectOverCDP("http://127.0.0.1:9333").catch(() => undefined) }
+  for (let i = 0; i < 20 && !browser; i++) {
+    await new Promise((r) => setTimeout(r, 500))
+    browser = await chromium.connectOverCDP("http://127.0.0.1:9333").catch(() => undefined)
+  }
   const page = browser.contexts()[0].pages()[0]
   const errors = []
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()))
@@ -27,5 +35,7 @@ try {
   await controls.nth(2).click()
   await new Promise((r) => setTimeout(r, 1000))
   check("title bar closes the window", child.exitCode !== null)
-} finally { if (child.exitCode === null) child.kill() }
+} finally {
+  if (child.exitCode === null) child.kill()
+}
 process.exit(failed ? 1 : 0)

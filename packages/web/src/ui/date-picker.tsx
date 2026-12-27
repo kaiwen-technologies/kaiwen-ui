@@ -19,7 +19,14 @@ export interface DatePickerProps {
   "aria-label"?: string
 }
 
-export function DatePicker({ value, defaultValue, onValueChange, placeholder, className, ...props }: DatePickerProps) {
+export function DatePicker({
+  value,
+  defaultValue,
+  onValueChange,
+  placeholder,
+  className,
+  ...props
+}: DatePickerProps) {
   const { t, date, locale } = useLocale()
   const [open, setOpen] = React.useState(false)
   const [own, setOwn] = React.useState(defaultValue)
@@ -28,7 +35,11 @@ export function DatePicker({ value, defaultValue, onValueChange, placeholder, cl
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" className={cn("w-48 justify-start", !selected && "text-muted-foreground", className)} {...props}>
+        <Button
+          variant="outline"
+          className={cn("w-48 justify-start", !selected && "text-muted-foreground", className)}
+          {...props}
+        >
           <CalendarIcon />
           {selected ? date(selected) : (placeholder ?? t("date.pick"))}
         </Button>
@@ -39,7 +50,10 @@ export function DatePicker({ value, defaultValue, onValueChange, placeholder, cl
           selected={selected}
           defaultMonth={selected}
           weekStartsOn={/^en(-US)?$/.test(locale) ? 0 : 1}
-          formatters={{ formatCaption: intl({ month: "long", year: "numeric" }), formatWeekdayName: intl({ weekday: "short" }) }}
+          formatters={{
+            formatCaption: intl({ month: "long", year: "numeric" }),
+            formatWeekdayName: intl({ weekday: "short" }),
+          }}
           onSelect={(d) => {
             setOwn(d)
             onValueChange?.(d)

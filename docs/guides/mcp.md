@@ -14,15 +14,15 @@ This writes the server to `.mcp.json`. `cursor` and `vscode` use their own files
 { "mcpServers": { "kaiwen-ui": { "command": "npx", "args": ["-y", "@kaiwen/ui-mcp"] } } }
 ```
 
-| Tool | Returns |
-| --- | --- |
-| `search`, `list` | Components, blocks, layouts, templates, hooks |
-| `get_item` | Props, variants, example, accessibility, install commands |
-| `get_guide` | These guides |
-| `get_tokens` | Token values |
-| `validate_theme` | Theme problems and exports |
-| `list_starters` | Presets and commands |
-| `get_coverage` | Upstream coverage |
+| Tool             | Returns                                                   |
+| ---------------- | --------------------------------------------------------- |
+| `search`, `list` | Components, blocks, layouts, templates, hooks             |
+| `get_item`       | Props, variants, example, accessibility, install commands |
+| `get_guide`      | These guides                                              |
+| `get_tokens`     | Token values                                              |
+| `validate_theme` | Theme problems and exports                                |
+| `list_starters`  | Presets and commands                                      |
+| `get_coverage`   | Upstream coverage                                         |
 
 The guides are also resources under `kaiwen://guides/`.
 

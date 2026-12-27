@@ -1,7 +1,18 @@
 "use client"
 
 import { formatDuration, useLocale, useT } from "@kaiwen/ui-core"
-import { FileAudioIcon, MicIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SquareIcon, Volume1Icon, Volume2Icon, VolumeXIcon } from "lucide-react"
+import {
+  FileAudioIcon,
+  MicIcon,
+  PauseIcon,
+  PlayIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
+  SquareIcon,
+  Volume1Icon,
+  Volume2Icon,
+  VolumeXIcon,
+} from "lucide-react"
 import * as React from "react"
 import { cn } from "../lib/utils.ts"
 import { Button } from "../ui/button.tsx"
@@ -9,7 +20,13 @@ import { IconButton } from "../ui/icon-button.tsx"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "../ui/item.tsx"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select.tsx"
 import { Slider } from "../ui/slider.tsx"
-import { AudioPlayerButton, AudioPlayerDuration, AudioPlayerProgress, AudioPlayerSpeed, AudioPlayerTime } from "./audio-player.tsx"
+import {
+  AudioPlayerButton,
+  AudioPlayerDuration,
+  AudioPlayerProgress,
+  AudioPlayerSpeed,
+  AudioPlayerTime,
+} from "./audio-player.tsx"
 import { LiveWaveform } from "./live-waveform.tsx"
 import { useAudioRecorder, useMediaDevices, type Recording } from "./use-media.ts"
 
@@ -20,13 +37,24 @@ export interface VolumeControlProps extends Omit<React.ComponentProps<"div">, "o
   muted?: boolean
   onMutedChange?: (muted: boolean) => void
 }
-export function VolumeControl({ value, onValueChange, muted = false, onMutedChange, className, ...props }: VolumeControlProps) {
+export function VolumeControl({
+  value,
+  onValueChange,
+  muted = false,
+  onMutedChange,
+  className,
+  ...props
+}: VolumeControlProps) {
   const t = useT()
   const silent = muted || value === 0
   const Icon = silent ? VolumeXIcon : value < 0.5 ? Volume1Icon : Volume2Icon
   return (
     <div data-slot="volume-control" className={cn("flex w-36 items-center gap-2", className)} {...props}>
-      <IconButton label={t(muted ? "audio.unmute" : "audio.mute")} disabled={!onMutedChange} onClick={() => onMutedChange?.(!muted)}>
+      <IconButton
+        label={t(muted ? "audio.unmute" : "audio.mute")}
+        disabled={!onMutedChange}
+        onClick={() => onMutedChange?.(!muted)}
+      >
         <Icon />
       </IconButton>
       <Slider
@@ -52,20 +80,35 @@ export interface AudioDeviceSelectorProps {
 const DEFAULT_DEVICE = "default"
 
 /** Lists devices without prompting; asks for permission only when the user presses the button. */
-export function AudioDeviceSelector({ kind, value, onValueChange, className, disabled }: AudioDeviceSelectorProps) {
+export function AudioDeviceSelector({
+  kind,
+  value,
+  onValueChange,
+  className,
+  disabled,
+}: AudioDeviceSelectorProps) {
   const t = useT()
   const { devices, permission, requestAccess } = useMediaDevices(kind)
   const label = t(kind === "audioinput" ? "audio.selectMicrophone" : "audio.selectSpeaker")
   if (permission === "prompt" || permission === "denied")
     return (
-      <Button variant="outline" className={className} disabled={disabled || permission === "denied"} onClick={() => void requestAccess()}>
+      <Button
+        variant="outline"
+        className={className}
+        disabled={disabled || permission === "denied"}
+        onClick={() => void requestAccess()}
+      >
         <MicIcon />
         {t(permission === "denied" ? "audio.permissionDenied" : "audio.permissionNeeded")}
       </Button>
     )
   const rest = devices.filter((d) => d.deviceId !== DEFAULT_DEVICE)
   return (
-    <Select value={value ?? DEFAULT_DEVICE} onValueChange={onValueChange} disabled={disabled || permission === "unsupported"}>
+    <Select
+      value={value ?? DEFAULT_DEVICE}
+      onValueChange={onValueChange}
+      disabled={disabled || permission === "unsupported"}
+    >
       <SelectTrigger className={cn("w-56", className)} aria-label={label}>
         <SelectValue placeholder={label} />
       </SelectTrigger>
@@ -80,20 +123,39 @@ export function AudioDeviceSelector({ kind, value, onValueChange, className, dis
     </Select>
   )
 }
-export const MicSelector = (props: Omit<AudioDeviceSelectorProps, "kind">) => <AudioDeviceSelector kind="audioinput" {...props} />
-export const SpeakerSelector = (props: Omit<AudioDeviceSelectorProps, "kind">) => <AudioDeviceSelector kind="audiooutput" {...props} />
+export const MicSelector = (props: Omit<AudioDeviceSelectorProps, "kind">) => (
+  <AudioDeviceSelector kind="audioinput" {...props} />
+)
+export const SpeakerSelector = (props: Omit<AudioDeviceSelectorProps, "kind">) => (
+  <AudioDeviceSelector kind="audiooutput" {...props} />
+)
 
 export interface RecordingIndicatorProps extends React.ComponentProps<"div"> {
   state?: "recording" | "paused"
   elapsed?: number
 }
-export function RecordingIndicator({ state = "recording", elapsed, className, ...props }: RecordingIndicatorProps) {
+export function RecordingIndicator({
+  state = "recording",
+  elapsed,
+  className,
+  ...props
+}: RecordingIndicatorProps) {
   const t = useT()
   return (
-    <div data-slot="recording-indicator" data-state={state} className={cn("flex items-center gap-2 text-sm", className)} {...props}>
+    <div
+      data-slot="recording-indicator"
+      data-state={state}
+      className={cn("flex items-center gap-2 text-sm", className)}
+      {...props}
+    >
       <span
         aria-hidden
-        className={cn("size-2 rounded-full", state === "recording" ? "bg-audio-recording animate-pulse motion-reduce:animate-none" : "border-muted-foreground border")}
+        className={cn(
+          "size-2 rounded-full",
+          state === "recording"
+            ? "bg-audio-recording animate-pulse motion-reduce:animate-none"
+            : "border-muted-foreground border",
+        )}
       />
       <span role="status">{t(state === "recording" ? "audio.recording" : "audio.paused")}</span>
       {elapsed !== undefined && <time className="text-muted-foreground">{formatDuration(elapsed)}</time>}
@@ -106,7 +168,12 @@ export interface VoiceActivityIndicatorProps extends React.ComponentProps<"span"
   /** 0–1 level. Write to it at audio rate; it updates the DOM without React renders. */
   levelRef?: React.RefObject<number>
 }
-export function VoiceActivityIndicator({ active, levelRef, className, ...props }: VoiceActivityIndicatorProps) {
+export function VoiceActivityIndicator({
+  active,
+  levelRef,
+  className,
+  ...props
+}: VoiceActivityIndicatorProps) {
   const t = useT()
   const ref = React.useRef<HTMLSpanElement>(null)
   React.useEffect(() => {
@@ -118,12 +185,24 @@ export function VoiceActivityIndicator({ active, levelRef, className, ...props }
     return () => cancelAnimationFrame(frame)
   }, [active, levelRef])
   return (
-    <span ref={ref} role="img" aria-label={t(active ? "audio.speaking" : "audio.silent")} data-active={active} className={cn("inline-flex h-3.5 items-center gap-0.5", className)} {...props}>
+    <span
+      ref={ref}
+      role="img"
+      aria-label={t(active ? "audio.speaking" : "audio.silent")}
+      data-active={active}
+      className={cn("inline-flex h-3.5 items-center gap-0.5", className)}
+      {...props}
+    >
       {[0.6, 1, 0.75].map((k, i) => (
         <span
           key={i}
-          className={cn("h-full w-0.5 origin-center rounded-xs", active ? "bg-success" : "bg-muted-foreground")}
-          style={{ transform: active ? `scaleY(calc(0.25 + var(--level, 0.6) * ${k * 0.75}))` : "scaleY(0.2)" }}
+          className={cn(
+            "h-full w-0.5 origin-center rounded-xs",
+            active ? "bg-success" : "bg-muted-foreground",
+          )}
+          style={{
+            transform: active ? `scaleY(calc(0.25 + var(--level, 0.6) * ${k * 0.75}))` : "scaleY(0.2)",
+          }}
         />
       ))}
     </span>
@@ -139,13 +218,31 @@ export function AudioRecorder({ deviceId, onComplete, className, ...props }: Aud
   const r = useAudioRecorder({ deviceId, onComplete })
   const live = r.state === "recording" || r.state === "paused"
   return (
-    <div data-slot="audio-recorder" data-state={r.state} className={cn("flex w-full min-w-0 flex-col gap-2 rounded-lg border p-3", className)} {...props}>
-      <LiveWaveform active={r.state === "recording" && !!r.stream} stream={r.stream} height={48} mode="scrolling" barColor="var(--audio-wave-active)" />
+    <div
+      data-slot="audio-recorder"
+      data-state={r.state}
+      className={cn("flex w-full min-w-0 flex-col gap-2 rounded-lg border p-3", className)}
+      {...props}
+    >
+      <LiveWaveform
+        active={r.state === "recording" && !!r.stream}
+        stream={r.stream}
+        height={48}
+        mode="scrolling"
+        barColor="var(--audio-wave-active)"
+      />
       <div className="flex min-h-(--k-control) items-center gap-2">
         {live ? (
           <>
-            <RecordingIndicator state={r.state === "paused" ? "paused" : "recording"} elapsed={r.elapsed} className="me-auto" />
-            <IconButton label={t(r.state === "paused" ? "audio.record" : "audio.pause")} onClick={r.state === "paused" ? r.resume : r.pause}>
+            <RecordingIndicator
+              state={r.state === "paused" ? "paused" : "recording"}
+              elapsed={r.elapsed}
+              className="me-auto"
+            />
+            <IconButton
+              label={t(r.state === "paused" ? "audio.record" : "audio.pause")}
+              onClick={r.state === "paused" ? r.resume : r.pause}
+            >
               {r.state === "paused" ? <MicIcon /> : <PauseIcon />}
             </IconButton>
             <IconButton label={t("audio.stop")} variant="destructive" onClick={r.stop}>
@@ -169,7 +266,9 @@ export function AudioRecorder({ deviceId, onComplete, className, ...props }: Aud
         )}
       </div>
       {/* Recordings have no caption track; the transcript components cover that need. */}
-      {r.recording && !live && <audio controls src={r.recording.url} className="h-8 w-full" aria-label={t("audio.play")} />}
+      {r.recording && !live && (
+        <audio controls src={r.recording.url} className="h-8 w-full" aria-label={t("audio.play")} />
+      )}
     </div>
   )
 }
@@ -181,15 +280,35 @@ export interface PlaybackControlsProps extends React.ComponentProps<"div"> {
   onNext?: () => void
 }
 /** Presentational transport controls for custom engines. For <audio> playback use AudioTransport. */
-export function PlaybackControls({ playing, onPlayingChange, onPrevious, onNext, className, ...props }: PlaybackControlsProps) {
+export function PlaybackControls({
+  playing,
+  onPlayingChange,
+  onPrevious,
+  onNext,
+  className,
+  ...props
+}: PlaybackControlsProps) {
   const t = useT()
   return (
     <div data-slot="playback-controls" className={cn("flex items-center gap-1", className)} {...props}>
-      {onPrevious && <IconButton label={t("common.previous")} onClick={onPrevious}><SkipBackIcon className="rtl:-scale-x-100" /></IconButton>}
-      <IconButton size="md" variant="outline" label={t(playing ? "audio.pause" : "audio.play")} onClick={() => onPlayingChange(!playing)}>
+      {onPrevious && (
+        <IconButton label={t("common.previous")} onClick={onPrevious}>
+          <SkipBackIcon className="rtl:-scale-x-100" />
+        </IconButton>
+      )}
+      <IconButton
+        size="md"
+        variant="outline"
+        label={t(playing ? "audio.pause" : "audio.play")}
+        onClick={() => onPlayingChange(!playing)}
+      >
         {playing ? <PauseIcon /> : <PlayIcon />}
       </IconButton>
-      {onNext && <IconButton label={t("common.next")} onClick={onNext}><SkipForwardIcon className="rtl:-scale-x-100" /></IconButton>}
+      {onNext && (
+        <IconButton label={t("common.next")} onClick={onNext}>
+          <SkipForwardIcon className="rtl:-scale-x-100" />
+        </IconButton>
+      )}
     </div>
   )
 }
@@ -197,7 +316,11 @@ export function PlaybackControls({ playing, onPlayingChange, onPrevious, onNext,
 /** Ready-made player row. Needs an AudioPlayerProvider above it. */
 export function AudioTransport({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="audio-transport" className={cn("flex w-full min-w-0 items-center gap-3", className)} {...props}>
+    <div
+      data-slot="audio-transport"
+      className={cn("flex w-full min-w-0 items-center gap-3", className)}
+      {...props}
+    >
       <AudioPlayerButton variant="outline" size="icon" />
       <AudioPlayerTime />
       <AudioPlayerProgress className="flex-1" />
@@ -214,7 +337,14 @@ export interface AudioTimelineProps extends Omit<React.ComponentProps<"div">, "o
   markers?: { time: number; label: string }[]
 }
 /** Ruler with ticks, markers and a keyboard-operable playhead. */
-export function AudioTimeline({ duration, value, onValueChange, markers = [], className, ...props }: AudioTimelineProps) {
+export function AudioTimeline({
+  duration,
+  value,
+  onValueChange,
+  markers = [],
+  className,
+  ...props
+}: AudioTimelineProps) {
   const t = useT()
   const safe = Math.max(duration, 0.001)
   const step = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800, 3600].find((s) => safe / s <= 8) ?? safe / 8
@@ -229,10 +359,21 @@ export function AudioTimeline({ duration, value, onValueChange, markers = [], cl
           </span>
         ))}
         {markers.map((m) => (
-          <span key={`${m.time}-${m.label}`} title={m.label} className="bg-brand absolute bottom-0 h-2 w-0.5" style={at(m.time)} />
+          <span
+            key={`${m.time}-${m.label}`}
+            title={m.label}
+            className="bg-brand absolute bottom-0 h-2 w-0.5"
+            style={at(m.time)}
+          />
         ))}
       </div>
-      <Slider aria-label={t("audio.seek")} value={[value]} max={safe} step={0.1} onValueChange={([v = 0]) => onValueChange?.(v)} />
+      <Slider
+        aria-label={t("audio.seek")}
+        value={[value]}
+        max={safe}
+        step={0.1}
+        onValueChange={([v = 0]) => onValueChange?.(v)}
+      />
     </div>
   )
 }
@@ -246,10 +387,15 @@ export interface AudioFilePreviewProps extends React.ComponentProps<typeof Item>
 }
 export function AudioFilePreview({ name, duration, bytes, actions, ...props }: AudioFilePreviewProps) {
   const { fileSize } = useLocale()
-  const meta = [duration !== undefined && formatDuration(duration), bytes !== undefined && fileSize(bytes)].filter(Boolean)
+  const meta = [
+    duration !== undefined && formatDuration(duration),
+    bytes !== undefined && fileSize(bytes),
+  ].filter(Boolean)
   return (
     <Item size="sm" variant="outline" {...props}>
-      <ItemMedia variant="icon"><FileAudioIcon /></ItemMedia>
+      <ItemMedia variant="icon">
+        <FileAudioIcon />
+      </ItemMedia>
       <ItemContent>
         <ItemTitle className="truncate">{name}</ItemTitle>
         {meta.length > 0 && <ItemDescription className="tabular-nums">{meta.join(" · ")}</ItemDescription>}

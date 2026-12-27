@@ -9,6 +9,9 @@
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.kaiwentechnologies.ui.playground" },
     "android": { "package": "com.kaiwentechnologies.ui.playground" },
     "web": { "bundler": "metro", "output": "single" },
-    "plugins": [["expo-audio", { "microphonePermission": "Kaiwen UI records audio only while you use the recorder." }], "expo-localization"]
+    "plugins": [
+      ["expo-audio", { "microphonePermission": "Kaiwen UI records audio only while you use the recorder." }],
+      "expo-localization"
+    ]
   }
 }

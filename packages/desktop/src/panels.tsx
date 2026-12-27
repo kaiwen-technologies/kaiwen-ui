@@ -1,14 +1,28 @@
 "use client"
 
 import { useT } from "@kaiwen/ui-core"
-import { cn, IconButton, ResizableHandle, ResizablePanel, ResizablePanelGroup, Tabs, TabsContent, TabsList, TabsTrigger } from "@kaiwen/ui"
+import {
+  cn,
+  IconButton,
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@kaiwen/ui"
 import { XIcon } from "lucide-react"
 import * as React from "react"
 
 export { ResizablePanel }
 
 /** Percentage-based split built on react-resizable-panels. */
-export function SplitPane({ children, orientation = "horizontal", ...props }: React.ComponentProps<typeof ResizablePanelGroup>) {
+export function SplitPane({
+  children,
+  orientation = "horizontal",
+  ...props
+}: React.ComponentProps<typeof ResizablePanelGroup>) {
   const panes = React.Children.toArray(children)
   return (
     <ResizablePanelGroup orientation={orientation} {...props}>
@@ -36,7 +50,18 @@ export interface DockPanelProps extends Omit<React.ComponentProps<"div">, "onRes
  * Fixed-pixel docked panel, the behavior desktop sidebars need. Dragging writes to the DOM directly and
  * commits once on release, so the workspace does not re-render per pointer event.
  */
-export function DockPanel({ side, open, size, onSizeChange, minSize = 160, maxSize = 520, onOpenChange, className, children, ...props }: DockPanelProps) {
+export function DockPanel({
+  side,
+  open,
+  size,
+  onSizeChange,
+  minSize = 160,
+  maxSize = 520,
+  onOpenChange,
+  className,
+  children,
+  ...props
+}: DockPanelProps) {
   const t = useT()
   const ref = React.useRef<HTMLDivElement>(null)
   const vertical = side === "bottom"
@@ -80,12 +105,32 @@ export function DockPanel({ side, open, size, onSizeChange, minSize = 160, maxSi
       data-side={side}
       data-state={open ? "open" : "closed"}
       inert={!open}
-      style={{ "--dock-size": `${size}px`, [vertical ? "height" : "width"]: open ? "var(--dock-size)" : 0 } as React.CSSProperties}
-      className={cn("relative shrink-0 ease-out data-[resizing=true]:transition-none", vertical ? "w-full transition-[height]" : "h-full transition-[width]", "duration-(--k-duration-panel)", className)}
+      style={
+        {
+          "--dock-size": `${size}px`,
+          [vertical ? "height" : "width"]: open ? "var(--dock-size)" : 0,
+        } as React.CSSProperties
+      }
+      className={cn(
+        "relative shrink-0 ease-out data-[resizing=true]:transition-none",
+        vertical ? "w-full transition-[height]" : "h-full transition-[width]",
+        "duration-(--k-duration-panel)",
+        className,
+      )}
       {...props}
     >
-      <div className={cn("size-full overflow-hidden", open && (side === "start" ? "border-e" : side === "end" ? "border-s" : "border-t"))}>
-        <div className="size-full" style={vertical ? { height: "var(--dock-size)" } : { width: "var(--dock-size)" }}>{children}</div>
+      <div
+        className={cn(
+          "size-full overflow-hidden",
+          open && (side === "start" ? "border-e" : side === "end" ? "border-s" : "border-t"),
+        )}
+      >
+        <div
+          className="size-full"
+          style={vertical ? { height: "var(--dock-size)" } : { width: "var(--dock-size)" }}
+        >
+          {children}
+        </div>
       </div>
       {open && (
         <div
@@ -123,55 +168,125 @@ export function DockPanel({ side, open, size, onSizeChange, minSize = 160, maxSi
 export const BottomPanel = (props: Omit<DockPanelProps, "side">) => <DockPanel side="bottom" {...props} />
 export const CollapsiblePanel = DockPanel
 
-export function PanelHeader({ title, onClose, children, className, ...props }: { title?: React.ReactNode; onClose?: () => void } & Omit<React.ComponentProps<"div">, "title">) {
+export function PanelHeader({
+  title,
+  onClose,
+  children,
+  className,
+  ...props
+}: { title?: React.ReactNode; onClose?: () => void } & Omit<React.ComponentProps<"div">, "title">) {
   const t = useT()
   return (
-    <div data-slot="panel-header" className={cn("flex h-(--k-toolbar) shrink-0 items-center gap-1 border-b px-2", className)} {...props}>
+    <div
+      data-slot="panel-header"
+      className={cn("flex h-(--k-toolbar) shrink-0 items-center gap-1 border-b px-2", className)}
+      {...props}
+    >
       {title && <h2 className="truncate px-1 text-sm font-medium">{title}</h2>}
       {children}
-      {onClose && <IconButton className="ms-auto" label={t("common.close")} onClick={onClose}><XIcon /></IconButton>}
+      {onClose && (
+        <IconButton className="ms-auto" label={t("common.close")} onClick={onClose}>
+          <XIcon />
+        </IconButton>
+      )}
     </div>
   )
 }
 export function PanelActions({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="panel-actions" className={cn("ms-auto flex items-center gap-0.5", className)} {...props} />
+  return (
+    <div
+      data-slot="panel-actions"
+      className={cn("ms-auto flex items-center gap-0.5", className)}
+      {...props}
+    />
+  )
 }
 /** Tab strip for panels. Wrap the panels in the returned Tabs via children (TabsContent). */
-export function PanelTabs({ tabs, value, onValueChange, actions, children, className }: { tabs: { id: string; label: string }[]; value: string; onValueChange: (id: string) => void; actions?: React.ReactNode; children: React.ReactNode; className?: string }) {
+export function PanelTabs({
+  tabs,
+  value,
+  onValueChange,
+  actions,
+  children,
+  className,
+}: {
+  tabs: { id: string; label: string }[]
+  value: string
+  onValueChange: (id: string) => void
+  actions?: React.ReactNode
+  children: React.ReactNode
+  className?: string
+}) {
   return (
     <Tabs value={value} onValueChange={onValueChange} className={cn("size-full min-h-0 gap-0", className)}>
       <div className="flex h-(--k-toolbar) shrink-0 items-center border-b px-1">
-        <TabsList variant="line">{tabs.map((x) => <TabsTrigger key={x.id} value={x.id}>{x.label}</TabsTrigger>)}</TabsList>
+        <TabsList variant="line">
+          {tabs.map((x) => (
+            <TabsTrigger key={x.id} value={x.id}>
+              {x.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
         {actions && <PanelActions>{actions}</PanelActions>}
       </div>
-      <TabsContent value={value} className="mt-0 min-h-0 flex-1 overflow-y-auto">{children}</TabsContent>
+      <TabsContent value={value} className="mt-0 min-h-0 flex-1 overflow-y-auto">
+        {children}
+      </TabsContent>
     </Tabs>
   )
 }
-export function InspectorPanel({ title, onClose, className, children, ...props }: { title: string; onClose?: () => void } & Omit<React.ComponentProps<"section">, "title">) {
+export function InspectorPanel({
+  title,
+  onClose,
+  className,
+  children,
+  ...props
+}: { title: string; onClose?: () => void } & Omit<React.ComponentProps<"section">, "title">) {
   return (
-    <section data-slot="inspector-panel" aria-label={title} className={cn("bg-panel flex size-full min-h-0 flex-col", className)} {...props}>
+    <section
+      data-slot="inspector-panel"
+      aria-label={title}
+      className={cn("bg-panel flex size-full min-h-0 flex-col", className)}
+      {...props}
+    >
       <PanelHeader title={title} onClose={onClose} />
       <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
     </section>
   )
 }
 
-export interface PropertyRow { id: string; label: string; value: React.ReactNode }
+export interface PropertyRow {
+  id: string
+  label: string
+  value: React.ReactNode
+}
 /** Label/value grid. Values may be plain text or editors such as Input and Switch. */
-export function PropertyGrid({ rows, className, ...props }: { rows: PropertyRow[] } & React.ComponentProps<"dl">) {
+export function PropertyGrid({
+  rows,
+  className,
+  ...props
+}: { rows: PropertyRow[] } & React.ComponentProps<"dl">) {
   return (
-    <dl data-slot="property-grid" className={cn("grid grid-cols-[minmax(5rem,2fr)_3fr] items-center text-sm", className)} {...props}>
+    <dl
+      data-slot="property-grid"
+      className={cn("grid grid-cols-[minmax(5rem,2fr)_3fr] items-center text-sm", className)}
+      {...props}
+    >
       {rows.map((r) => (
         <React.Fragment key={r.id}>
           <dt className="text-muted-foreground flex min-h-(--k-control) items-center px-3">{r.label}</dt>
-          <dd className="flex min-h-(--k-control) min-w-0 items-center pe-3 [overflow-wrap:anywhere]">{r.value}</dd>
+          <dd className="flex min-h-(--k-control) min-w-0 items-center pe-3 [overflow-wrap:anywhere]">
+            {r.value}
+          </dd>
         </React.Fragment>
       ))}
     </dl>
   )
 }
-export function PropertiesPanel({ groups, ...props }: { groups: { title: string; rows: PropertyRow[] }[] } & React.ComponentProps<typeof InspectorPanel>) {
+export function PropertiesPanel({
+  groups,
+  ...props
+}: { groups: { title: string; rows: PropertyRow[] }[] } & React.ComponentProps<typeof InspectorPanel>) {
   return (
     <InspectorPanel {...props}>
       {groups.map((g) => (

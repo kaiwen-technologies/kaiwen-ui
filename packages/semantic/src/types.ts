@@ -38,9 +38,13 @@ export interface SemanticNode {
   state?: SemanticState
   metadata?: Record<string, unknown>
 }
-export type SemanticNodeInput = Omit<SemanticNode, "schemaVersion" | "componentType" | "role"> & { componentType?: string; role?: string }
+export type SemanticNodeInput = Omit<SemanticNode, "schemaVersion" | "componentType" | "role"> & {
+  componentType?: string
+  role?: string
+}
 
-export type PageKind = "application" | "window" | "workspace" | "group" | "page" | "settings" | "panel" | "feature"
+export type PageKind =
+  "application" | "window" | "workspace" | "group" | "page" | "settings" | "panel" | "feature"
 /** Logical destination. Registered statically, so it exists even when nothing is mounted. */
 export interface PageDefinition {
   id: string
@@ -76,7 +80,12 @@ export interface StandardSchema<T = unknown> {
   "~standard": {
     version: 1
     vendor: string
-    validate(value: unknown): { value: T; issues?: undefined } | { issues: readonly { message: string }[] } | Promise<{ value: T; issues?: undefined } | { issues: readonly { message: string }[] }>
+    validate(
+      value: unknown,
+    ):
+      | { value: T; issues?: undefined }
+      | { issues: readonly { message: string }[] }
+      | Promise<{ value: T; issues?: undefined } | { issues: readonly { message: string }[] }>
   }
 }
 
@@ -109,7 +118,8 @@ export interface ActionContext {
   signal: AbortSignal
   source: ActionSource
 }
-export interface ActionRegistration<P = any, R = unknown> extends ActionMetadata { // eslint-disable-line @typescript-eslint/no-explicit-any -- registry holds heterogeneous actions
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- registry holds heterogeneous actions
+export interface ActionRegistration<P = any, R = unknown> extends ActionMetadata {
   parameters?: StandardSchema<P>
   available?: () => boolean
   execute: (params: P, context: ActionContext) => R | Promise<R>
@@ -127,7 +137,15 @@ export interface ActionSource {
   type: "user" | "shortcut" | "menu" | "voice" | "automation" | "external"
   id?: string
 }
-export type ActionErrorCode = "not-found" | "unavailable" | "forbidden" | "invalid-parameters" | "confirmation-required" | "declined" | "timeout" | "failed"
+export type ActionErrorCode =
+  | "not-found"
+  | "unavailable"
+  | "forbidden"
+  | "invalid-parameters"
+  | "confirmation-required"
+  | "declined"
+  | "timeout"
+  | "failed"
 export type ActionResult<R = unknown> =
   | { status: "success"; executionId: string; value: R; undo?: () => Promise<void> }
   | { status: "cancelled"; executionId: string }
@@ -138,8 +156,21 @@ export type SemanticEvent =
   | { type: "node.registered" | "node.updated" | "node.removed"; nodeId: string; instanceId: string }
   | { type: "focus.changed" | "selection.changed"; instanceId: string | null }
   | { type: "action.registered" | "action.unregistered"; actionId: string }
-  | { type: "action.started" | "action.completed" | "action.cancelled"; actionId: string; executionId: string; source: ActionSource["type"]; durationMs?: number }
-  | { type: "action.failed"; actionId: string; executionId: string; source: ActionSource["type"]; code: ActionErrorCode; durationMs?: number }
+  | {
+      type: "action.started" | "action.completed" | "action.cancelled"
+      actionId: string
+      executionId: string
+      source: ActionSource["type"]
+      durationMs?: number
+    }
+  | {
+      type: "action.failed"
+      actionId: string
+      executionId: string
+      source: ActionSource["type"]
+      code: ActionErrorCode
+      durationMs?: number
+    }
   | { type: "duplicate"; kind: "page" | "action" | "node"; id: string }
 export type TimedEvent = SemanticEvent & { at: number; sequence: number }
 export interface EventFilter {

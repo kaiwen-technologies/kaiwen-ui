@@ -1,17 +1,70 @@
 import * as React from "react"
 import { BoldIcon, CopyIcon, ItalicIcon, PlusIcon, SearchIcon, UnderlineIcon } from "lucide-react"
 import {
-  Button, ButtonGroup, ButtonGroupText, Calendar, Checkbox, Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, CopyButton, DatePicker, DropdownMenuItem, Field, FieldDescription, FieldError, FieldGroup, FieldLabel, IconButton, Input, InputGroup,
-  InputGroupAddon, InputGroupInput, InputOTP, InputOTPGroup, InputOTPSlot, Label, NativeSelect, NativeSelectOption, RadioGroup, RadioGroupItem, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Slider, SplitButton, Switch, Textarea, Toggle, ToggleGroup, ToggleGroupItem,
+  Button,
+  ButtonGroup,
+  ButtonGroupText,
+  Calendar,
+  Checkbox,
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  CopyButton,
+  DatePicker,
+  DropdownMenuItem,
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  IconButton,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+  Label,
+  NativeSelect,
+  NativeSelectOption,
+  RadioGroup,
+  RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Slider,
+  SplitButton,
+  Switch,
+  Textarea,
+  Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
 } from "@kaiwen/ui"
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@kaiwen/ui/form"
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@kaiwen/ui/form"
 import { useForm } from "react-hook-form"
 
 export const ButtonExample = () => (
   <div className="flex flex-wrap items-center gap-2">
     <Button>Save changes</Button>
     <Button variant="outline">Cancel</Button>
-    <Button variant="secondary"><PlusIcon />New note</Button>
+    <Button variant="secondary">
+      <PlusIcon />
+      New note
+    </Button>
     <Button variant="ghost">Skip</Button>
     <Button variant="destructive">Delete</Button>
     <Button variant="link">Read more</Button>
@@ -19,20 +72,40 @@ export const ButtonExample = () => (
 )
 export const IconButtonExample = () => (
   <div className="flex items-center gap-1">
-    <IconButton label="New note" shortcut="mod+n"><PlusIcon /></IconButton>
-    <IconButton label="Search" shortcut="mod+f"><SearchIcon /></IconButton>
-    <IconButton label="Copy" variant="outline"><CopyIcon /></IconButton>
+    <IconButton label="New note" shortcut="mod+n">
+      <PlusIcon />
+    </IconButton>
+    <IconButton label="Search" shortcut="mod+f">
+      <SearchIcon />
+    </IconButton>
+    <IconButton label="Copy" variant="outline">
+      <CopyIcon />
+    </IconButton>
   </div>
 )
 export const ButtonGroupExample = () => (
   <ButtonGroup aria-label="Page">
-    <Button variant="outline" size="sm">Previous</Button>
+    <Button variant="outline" size="sm">
+      Previous
+    </Button>
     <ButtonGroupText>3 of 12</ButtonGroupText>
-    <Button variant="outline" size="sm">Next</Button>
+    <Button variant="outline" size="sm">
+      Next
+    </Button>
   </ButtonGroup>
 )
 export const SplitButtonExample = () => (
-  <SplitButton menuLabel="More ways to export" menu={<><DropdownMenuItem>Export as CSV</DropdownMenuItem><DropdownMenuItem>Export as JSON</DropdownMenuItem></>}>Export as PDF</SplitButton>
+  <SplitButton
+    menuLabel="More ways to export"
+    menu={
+      <>
+        <DropdownMenuItem>Export as CSV</DropdownMenuItem>
+        <DropdownMenuItem>Export as JSON</DropdownMenuItem>
+      </>
+    }
+  >
+    Export as PDF
+  </SplitButton>
 )
 export const CopyButtonExample = () => (
   <div className="flex items-center gap-2 rounded-md border px-2 py-1 font-mono text-xs">
@@ -40,28 +113,48 @@ export const CopyButtonExample = () => (
     <CopyButton value="pnpm add @kaiwen/ui" />
   </div>
 )
-export const ToggleExample = () => <Toggle aria-label="Bold"><BoldIcon /></Toggle>
+export const ToggleExample = () => (
+  <Toggle aria-label="Bold">
+    <BoldIcon />
+  </Toggle>
+)
 export const ToggleGroupExample = () => (
   <ToggleGroup type="multiple" defaultValue={["bold"]} aria-label="Text style">
-    <ToggleGroupItem value="bold" aria-label="Bold"><BoldIcon /></ToggleGroupItem>
-    <ToggleGroupItem value="italic" aria-label="Italic"><ItalicIcon /></ToggleGroupItem>
-    <ToggleGroupItem value="underline" aria-label="Underline"><UnderlineIcon /></ToggleGroupItem>
+    <ToggleGroupItem value="bold" aria-label="Bold">
+      <BoldIcon />
+    </ToggleGroupItem>
+    <ToggleGroupItem value="italic" aria-label="Italic">
+      <ItalicIcon />
+    </ToggleGroupItem>
+    <ToggleGroupItem value="underline" aria-label="Underline">
+      <UnderlineIcon />
+    </ToggleGroupItem>
   </ToggleGroup>
 )
-export const InputExample = () => <Input type="email" aria-label="Email" placeholder="name@example.com" className="max-w-64" />
+export const InputExample = () => (
+  <Input type="email" aria-label="Email" placeholder="name@example.com" className="max-w-64" />
+)
 export const InputGroupExample = () => (
   <InputGroup className="max-w-72">
-    <InputGroupAddon><SearchIcon /></InputGroupAddon>
+    <InputGroupAddon>
+      <SearchIcon />
+    </InputGroupAddon>
     <InputGroupInput aria-label="Search notes" placeholder="Search notes" />
     <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
   </InputGroup>
 )
 export const InputOtpExample = () => (
   <InputOTP maxLength={6} aria-label="Verification code">
-    <InputOTPGroup>{[0, 1, 2, 3, 4, 5].map((i) => <InputOTPSlot key={i} index={i} />)}</InputOTPGroup>
+    <InputOTPGroup>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <InputOTPSlot key={i} index={i} />
+      ))}
+    </InputOTPGroup>
   </InputOTP>
 )
-export const TextareaExample = () => <Textarea aria-label="Description" placeholder="Describe the change" className="max-w-80" />
+export const TextareaExample = () => (
+  <Textarea aria-label="Description" placeholder="Describe the change" className="max-w-80" />
+)
 export const LabelExample = () => (
   <div className="grid w-full max-w-64 gap-1.5">
     <Label htmlFor="workspace-name">Workspace name</Label>
@@ -95,14 +188,20 @@ export function FormExample() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Name</FormLabel>
-              <FormControl><Input {...field} /></FormControl>
+              <FormControl>
+                <Input {...field} />
+              </FormControl>
               <FormDescription>Shown to people you share with.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit" className="justify-self-start">Save</Button>
-        <p role="status" className="text-muted-foreground text-xs">{saved && `Saved as ${saved}.`}</p>
+        <Button type="submit" className="justify-self-start">
+          Save
+        </Button>
+        <p role="status" className="text-muted-foreground text-xs">
+          {saved && `Saved as ${saved}.`}
+        </p>
       </form>
     </Form>
   )
@@ -131,7 +230,9 @@ export const RadioGroupExample = () => (
 )
 export const SelectExample = () => (
   <Select defaultValue="en">
-    <SelectTrigger aria-label="Language" className="w-48"><SelectValue /></SelectTrigger>
+    <SelectTrigger aria-label="Language" className="w-48">
+      <SelectValue />
+    </SelectTrigger>
     <SelectContent>
       <SelectItem value="en">English</SelectItem>
       <SelectItem value="tr">Türkçe</SelectItem>
@@ -149,13 +250,29 @@ export const ComboboxExample = () => (
     <ComboboxInput aria-label="City" placeholder="Choose a city" className="w-56" />
     <ComboboxContent>
       <ComboboxEmpty>No city found.</ComboboxEmpty>
-      <ComboboxList>{(city: string) => <ComboboxItem key={city} value={city}>{city}</ComboboxItem>}</ComboboxList>
+      <ComboboxList>
+        {(city: string) => (
+          <ComboboxItem key={city} value={city}>
+            {city}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
     </ComboboxContent>
   </Combobox>
 )
 export function CalendarExample() {
   const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 2, 12))
-  return <Calendar mode="single" selected={date} onSelect={setDate} defaultMonth={new Date(2026, 2)} className="rounded-md border" />
+  return (
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelect={setDate}
+      defaultMonth={new Date(2026, 2)}
+      className="rounded-md border"
+    />
+  )
 }
 export const DatePickerExample = () => <DatePicker aria-label="Due date" />
-export const SliderExample = () => <Slider aria-label="Font size" defaultValue={[14]} min={10} max={24} className="w-56" />
+export const SliderExample = () => (
+  <Slider aria-label="Font size" defaultValue={[14]} min={10} max={24} className="w-56" />
+)

@@ -23,23 +23,47 @@ const classes = [
   [/\bfocus-visible:ring-ring\/50\b/g, "focus-visible:ring-ring"],
   [/\bfont-(?:extrabold|bold)\b/g, "font-semibold"],
   [/\btext-(?:4xl|3xl)\b/g, "text-3xl"],
-  [/(?<![\w-])(-?)left-/g, "$1start-"], [/(?<![\w-])(-?)right-/g, "$1end-"],
-  [/(?<![\w-])pl-/g, "ps-"], [/(?<![\w-])pr-/g, "pe-"], [/(?<![\w-])ml-/g, "ms-"], [/(?<![\w-])mr-/g, "me-"],
-  [/(?<![\w-])border-l(-|\b)/g, "border-s$1"], [/\bsm:text-left\b/g, "sm:text-start"], [/\bsm:pl-/g, "sm:ps-"],
+  [/(?<![\w-])(-?)left-/g, "$1start-"],
+  [/(?<![\w-])(-?)right-/g, "$1end-"],
+  [/(?<![\w-])pl-/g, "ps-"],
+  [/(?<![\w-])pr-/g, "pe-"],
+  [/(?<![\w-])ml-/g, "ms-"],
+  [/(?<![\w-])mr-/g, "me-"],
+  [/(?<![\w-])border-l(-|\b)/g, "border-s$1"],
+  [/\bsm:text-left\b/g, "sm:text-start"],
+  [/\bsm:pl-/g, "sm:ps-"],
 ]
 const strings = /(['"`])((?:(?!\1)[^\n\\])*)\1/g
 const report = []
 for (const file of readdirSync(from).filter((f) => f.endsWith(".tsx"))) {
   const target = join(to, file)
-  if (existsSync(target) && flag !== "--force") { report.push(`kept ${file}`); continue }
+  if (existsSync(target) && flag !== "--force") {
+    report.push(`kept ${file}`)
+    continue
+  }
   let s = readFileSync(join(from, file), "utf8")
-  s = s.replace(/'@\/registry\/uniwind\/components\/ui\/([\w-]+)'/g, "'./$1.tsx'").replace(/'@\/registry\/uniwind\/lib\/utils'/g, "'../lib/utils.ts'")
-  s = s.split("\n").map((line) => (/^\s*(import|\} from|\*|\/\/)/.test(line) ? line : line.replace(strings, (all, q, body) => {
-    if (!/[ -]/.test(body) || /[{}<>;]/.test(body)) return all
-    const next = classes.reduce((v, [a, b]) => v.replace(a, b), body).replace(/ {2,}/g, " ").trim()
-    return q + next + q
-  }))).join("\n")
-  if (s.includes(">Close<")) s = s.replace(">Close<", '><Msg id="common.close" /><').replace(/^/, "import { Msg } from '@kaiwen/ui-core';\n")
+  s = s
+    .replace(/'@\/registry\/uniwind\/components\/ui\/([\w-]+)'/g, "'./$1.tsx'")
+    .replace(/'@\/registry\/uniwind\/lib\/utils'/g, "'../lib/utils.ts'")
+  s = s
+    .split("\n")
+    .map((line) =>
+      /^\s*(import|\} from|\*|\/\/)/.test(line)
+        ? line
+        : line.replace(strings, (all, q, body) => {
+            if (!/[ -]/.test(body) || /[{}<>;]/.test(body)) return all
+            const next = classes
+              .reduce((v, [a, b]) => v.replace(a, b), body)
+              .replace(/ {2,}/g, " ")
+              .trim()
+            return q + next + q
+          }),
+    )
+    .join("\n")
+  if (s.includes(">Close<"))
+    s = s
+      .replace(">Close<", '><Msg id="common.close" /><')
+      .replace(/^/, "import { Msg } from '@kaiwen/ui-core';\n")
   writeFileSync(target, s)
   report.push(`wrote ${file}`)
 }

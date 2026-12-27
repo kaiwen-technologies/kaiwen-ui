@@ -8,12 +8,12 @@ A compact, content-first design system for web, desktop and mobile apps. One set
 
 ## What is in it
 
-| | Web and desktop | Mobile |
-| --- | --- | --- |
-| Components | 197 | 66 |
-| Blocks | 71 | |
-| Layouts | 29 | 10 |
-| Full pages | 178 | 21 |
+|            | Web and desktop | Mobile |
+| ---------- | --------------- | ------ |
+| Components | 197             | 66     |
+| Blocks     | 71              |        |
+| Layouts    | 29              | 10     |
+| Full pages | 178             | 21     |
 
 - **Three densities** (compact, comfortable, touch), light, dark and high contrast, reduced motion.
 - **English and Turkish** as originals, any other language as data, right-to-left layouts.
@@ -30,16 +30,16 @@ export const Ask = () => <PromptComposer onSubmit={(text) => console.log(text)} 
 
 ## Packages
 
-| Package | Contents |
-| --- | --- |
-| `@kaiwen/ui` | Web components, with `/ai`, `/audio`, `/chart` and other entry points |
-| `@kaiwen/ui-native` | React Native components, layouts and screens |
-| `@kaiwen/ui-desktop` | Windows, panels, trees, tabs, shortcuts |
-| `@kaiwen/ui-templates` | Pages, blocks and layouts |
-| `@kaiwen/ui-tokens`, `@kaiwen/ui-core` | Tokens and themes; localization and shared types |
-| `@kaiwen/ui-semantic`, `@kaiwen/ui-inspector` | Optional description of the running interface, and its developer panels |
-| `@kaiwen/ui-cli`, `@kaiwen/ui-mcp` | Command line and MCP server |
-| `@kaiwen/ui-design-lint`, `@kaiwen/ui-manifest` | ESLint rules; machine-readable catalog |
+| Package                                         | Contents                                                                |
+| ----------------------------------------------- | ----------------------------------------------------------------------- |
+| `@kaiwen/ui`                                    | Web components, with `/ai`, `/audio`, `/chart` and other entry points   |
+| `@kaiwen/ui-native`                             | React Native components, layouts and screens                            |
+| `@kaiwen/ui-desktop`                            | Windows, panels, trees, tabs, shortcuts                                 |
+| `@kaiwen/ui-templates`                          | Pages, blocks and layouts                                               |
+| `@kaiwen/ui-tokens`, `@kaiwen/ui-core`          | Tokens and themes; localization and shared types                        |
+| `@kaiwen/ui-semantic`, `@kaiwen/ui-inspector`   | Optional description of the running interface, and its developer panels |
+| `@kaiwen/ui-cli`, `@kaiwen/ui-mcp`              | Command line and MCP server                                             |
+| `@kaiwen/ui-design-lint`, `@kaiwen/ui-manifest` | ESLint rules; machine-readable catalog                                  |
 
 ## Try it before the first release
 
@@ -64,14 +64,14 @@ pnpm --filter @kaiwen/mobile-playground start      # Expo playground
 pnpm --filter @kaiwen/mobile-playground storybook  # Storybook on a device
 ```
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` | Everyday checks |
-| `pnpm site && pnpm test:e2e` | Site, templates and examples in Chromium with accessibility checks |
-| `pnpm --filter @kaiwen/storybook build && pnpm test:storybook` | Every story, with keyboard steps |
-| `pnpm generate`, `pnpm registry` | Token files, catalog, source registry |
-| `pnpm bundle --check`, `pnpm benchmark` | Bundle sizes, timings |
-| `pnpm upstream:check` | Changes in the projects this library adapts |
+| Command                                                        | Purpose                                                            |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`       | Everyday checks                                                    |
+| `pnpm site && pnpm test:e2e`                                   | Site, templates and examples in Chromium with accessibility checks |
+| `pnpm --filter @kaiwen/storybook build && pnpm test:storybook` | Every story, with keyboard steps                                   |
+| `pnpm generate`, `pnpm registry`                               | Token files, catalog, source registry                              |
+| `pnpm bundle --check`, `pnpm benchmark`                        | Bundle sizes, timings                                              |
+| `pnpm upstream:check`                                          | Changes in the projects this library adapts                        |
 
 [Architecture](docs/architecture/overview.md) · [Design principles](DESIGN_PRINCIPLES.md) · [Performance](docs/performance/README.md) · [Upstream coverage](docs/upstream/coverage.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 

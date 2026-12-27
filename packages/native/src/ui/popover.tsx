@@ -1,51 +1,53 @@
-import { NativeOnlyAnimatedView } from './native-only-animated-view.tsx';
-import { TextClassContext } from './text.tsx';
-import { cn } from '../lib/utils.ts';
-import * as PopoverPrimitive from '@rn-primitives/popover';
-import * as React from 'react';
-import { Platform, StyleSheet } from 'react-native';
-import { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
-import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
+import { NativeOnlyAnimatedView } from "./native-only-animated-view.tsx"
+import { TextClassContext } from "./text.tsx"
+import { cn } from "../lib/utils.ts"
+import * as PopoverPrimitive from "@rn-primitives/popover"
+import * as React from "react"
+import { Platform, StyleSheet } from "react-native"
+import { FadeIn, FadeOut, ReduceMotion } from "react-native-reanimated"
+import { FullWindowOverlay as RNFullWindowOverlay } from "react-native-screens"
 
 const Popover: typeof PopoverPrimitive.Root = PopoverPrimitive.Root
 
 const PopoverTrigger: typeof PopoverPrimitive.Trigger = PopoverPrimitive.Trigger
 
-const FullWindowOverlay = Platform.OS === 'ios' ? RNFullWindowOverlay : React.Fragment;
+const FullWindowOverlay = Platform.OS === "ios" ? RNFullWindowOverlay : React.Fragment
 
 function PopoverContent({
   className,
-  align = 'center',
+  align = "center",
   sideOffset = 4,
   portalHost,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content> & {
-    portalHost?: string;
-  }) {
+  portalHost?: string
+}) {
   return (
     <PopoverPrimitive.Portal hostName={portalHost}>
       <FullWindowOverlay>
         <PopoverPrimitive.Overlay
           style={Platform.select({ native: StyleSheet.absoluteFill })}
-          asChild={Platform.OS !== 'web'}>
+          asChild={Platform.OS !== "web"}
+        >
           <NativeOnlyAnimatedView
             entering={FadeIn.duration(200).reduceMotion(ReduceMotion.System)}
             exiting={FadeOut.reduceMotion(ReduceMotion.System)}
-            as="Pressable">
+            as="Pressable"
+          >
             <TextClassContext.Provider value="text-popover-foreground">
               <PopoverPrimitive.Content
                 align={align}
                 sideOffset={sideOffset}
                 className={cn(
-                  'bg-popover border-border outline-hidden z-50 w-72 rounded-md border p-4',
+                  "bg-popover border-border outline-hidden z-50 w-72 rounded-md border p-4",
                   Platform.select({
                     web: cn(
-                      'animate-in fade-in-0 zoom-in-95 origin-(--radix-popover-content-transform-origin) cursor-auto',
-                      props.side === 'bottom' && 'slide-in-from-top-2',
-                      props.side === 'top' && 'slide-in-from-bottom-2'
+                      "animate-in fade-in-0 zoom-in-95 origin-(--radix-popover-content-transform-origin) cursor-auto",
+                      props.side === "bottom" && "slide-in-from-top-2",
+                      props.side === "top" && "slide-in-from-bottom-2",
                     ),
                   }),
-                  className
+                  className,
                 )}
                 {...props}
               />
@@ -54,7 +56,7 @@ function PopoverContent({
         </PopoverPrimitive.Overlay>
       </FullWindowOverlay>
     </PopoverPrimitive.Portal>
-  );
+  )
 }
 
-export { Popover, PopoverContent, PopoverTrigger };
+export { Popover, PopoverContent, PopoverTrigger }

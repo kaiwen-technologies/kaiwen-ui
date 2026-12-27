@@ -45,6 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
+      - run: pnpm registry
       - run: pnpm pack:all
       - name: Install the packed packages in new projects
         run: node scripts/test-starters.mjs web:workspace electron:ai-chat expo:mobile-productivity
@@ -58,6 +59,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - run: pnpm --filter @kaiwen/mobile-playground export:web
+      - run: pnpm registry
       - run: pnpm site
       - run: pnpm --filter @kaiwen/storybook build
       - run: pnpm exec playwright install --with-deps chromium

@@ -1,15 +1,7 @@
 // Adapted from ElevenLabs UI (MIT): https://ui.elevenlabs.io/docs/components/bar-visualizer
 "use client"
 
-import {
-  forwardRef,
-  memo,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type HTMLAttributes,
-} from "react"
+import { forwardRef, memo, useEffect, useMemo, useRef, useState, type HTMLAttributes } from "react"
 
 import { cn } from "../lib/utils.ts"
 
@@ -20,13 +12,11 @@ export interface AudioAnalyserOptions {
   maxDecibels?: number
 }
 
-function createAudioAnalyser(
-  mediaStream: MediaStream,
-  options: AudioAnalyserOptions = {}
-) {
-  const audioContext = new (window.AudioContext ||
-    (window as unknown as { webkitAudioContext: typeof AudioContext })
-      .webkitAudioContext)()
+function createAudioAnalyser(mediaStream: MediaStream, options: AudioAnalyserOptions = {}) {
+  const audioContext = new (
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+  )()
   const source = audioContext.createMediaStreamSource(mediaStream)
   const analyser = audioContext.createAnalyser()
 
@@ -34,10 +24,8 @@ function createAudioAnalyser(
   if (options.smoothingTimeConstant !== undefined) {
     analyser.smoothingTimeConstant = options.smoothingTimeConstant
   }
-  if (options.minDecibels !== undefined)
-    analyser.minDecibels = options.minDecibels
-  if (options.maxDecibels !== undefined)
-    analyser.maxDecibels = options.maxDecibels
+  if (options.minDecibels !== undefined) analyser.minDecibels = options.minDecibels
+  if (options.maxDecibels !== undefined) analyser.maxDecibels = options.maxDecibels
 
   source.connect(analyser)
 
@@ -57,7 +45,7 @@ function createAudioAnalyser(
  */
 export function useAudioVolume(
   mediaStream?: MediaStream | null,
-  options: AudioAnalyserOptions = { fftSize: 32, smoothingTimeConstant: 0 }
+  options: AudioAnalyserOptions = { fftSize: 32, smoothingTimeConstant: 0 },
 ) {
   const [volume, setVolume] = useState(0)
   const volumeRef = useRef(0)
@@ -66,12 +54,7 @@ export function useAudioVolume(
   // Memoize options to prevent unnecessary re-renders
   const memoizedOptions = useMemo(
     () => options,
-    [
-      options.fftSize,
-      options.smoothingTimeConstant,
-      options.minDecibels,
-      options.maxDecibels,
-    ]
+    [options.fftSize, options.smoothingTimeConstant, options.minDecibels, options.maxDecibels],
   )
 
   useEffect(() => {
@@ -81,10 +64,7 @@ export function useAudioVolume(
       return
     }
 
-    const { analyser, cleanup } = createAudioAnalyser(
-      mediaStream,
-      memoizedOptions
-    )
+    const { analyser, cleanup } = createAudioAnalyser(mediaStream, memoizedOptions)
 
     const bufferLength = analyser.frequencyBinCount
     const dataArray = new Uint8Array(bufferLength)
@@ -155,10 +135,7 @@ const normalizeDb = (value: number) => {
  * @param options - Multiband options
  * @returns Array of volume levels for each frequency band
  */
-export function useMultibandVolume(
-  mediaStream?: MediaStream | null,
-  options: MultiBandVolumeOptions = {}
-) {
+export function useMultibandVolume(mediaStream?: MediaStream | null, options: MultiBandVolumeOptions = {}) {
   const opts = useMemo(
     () => ({ ...multibandDefaults, ...options }),
     [
@@ -170,12 +147,10 @@ export function useMultibandVolume(
       options.analyserOptions?.smoothingTimeConstant,
       options.analyserOptions?.minDecibels,
       options.analyserOptions?.maxDecibels,
-    ]
+    ],
   )
 
-  const [frequencyBands, setFrequencyBands] = useState<number[]>(() =>
-    new Array(opts.bands).fill(0)
-  )
+  const [frequencyBands, setFrequencyBands] = useState<number[]>(() => new Array(opts.bands).fill(0))
   const bandsRef = useRef<number[]>(new Array(opts.bands).fill(0))
   const frameId = useRef<number | undefined>(undefined)
 
@@ -187,10 +162,7 @@ export function useMultibandVolume(
       return
     }
 
-    const { analyser, cleanup } = createAudioAnalyser(
-      mediaStream,
-      opts.analyserOptions
-    )
+    const { analyser, cleanup } = createAudioAnalyser(mediaStream, opts.analyserOptions)
 
     const bufferLength = analyser.frequencyBinCount
     const dataArray = new Float32Array(bufferLength)
@@ -256,19 +228,9 @@ export function useMultibandVolume(
   return frequencyBands
 }
 
-type AnimationState =
-  | "connecting"
-  | "initializing"
-  | "listening"
-  | "speaking"
-  | "thinking"
-  | undefined
+type AnimationState = "connecting" | "initializing" | "listening" | "speaking" | "thinking" | undefined
 
-export const useBarAnimator = (
-  state: AnimationState,
-  columns: number,
-  interval: number
-): number[] => {
+export const useBarAnimator = (state: AnimationState, columns: number, interval: number): number[] => {
   const indexRef = useRef(0)
   const [currentFrame, setCurrentFrame] = useState<number[]>([])
   const animationFrameId = useRef<number | null>(null)
@@ -334,12 +296,7 @@ const generateListeningSequenceBar = (columns: number): number[][] => {
   return [[center], [noIndex]]
 }
 
-export type AgentState =
-  | "connecting"
-  | "initializing"
-  | "listening"
-  | "speaking"
-  | "thinking"
+export type AgentState = "connecting" | "initializing" | "listening" | "speaking" | "thinking"
 
 export interface BarVisualizerProps extends HTMLAttributes<HTMLDivElement> {
   /** Voice assistant state */
@@ -371,7 +328,7 @@ const BarVisualizerComponent = forwardRef<HTMLDivElement, BarVisualizerProps>(
       style,
       ...props
     },
-    ref
+    ref,
   ) => {
     // Audio processing
     const realVolumeBands = useMultibandVolume(mediaStream, {
@@ -382,9 +339,7 @@ const BarVisualizerComponent = forwardRef<HTMLDivElement, BarVisualizerProps>(
 
     // Generate fake volume data for demo mode using refs to avoid state updates
     const fakeVolumeBandsRef = useRef<number[]>(new Array(barCount).fill(0.2))
-    const [fakeVolumeBands, setFakeVolumeBands] = useState<number[]>(() =>
-      new Array(barCount).fill(0.2)
-    )
+    const [fakeVolumeBands, setFakeVolumeBands] = useState<number[]>(() => new Array(barCount).fill(0.2))
     const fakeAnimationRef = useRef<number | undefined>(undefined)
 
     // Animate fake volume bands for speaking and listening states
@@ -446,7 +401,7 @@ const BarVisualizerComponent = forwardRef<HTMLDivElement, BarVisualizerProps>(
     // Use fake or real volume data based on demo mode
     const volumeBands = useMemo(
       () => (demo ? fakeVolumeBands : realVolumeBands),
-      [demo, fakeVolumeBands, realVolumeBands]
+      [demo, fakeVolumeBands, realVolumeBands],
     )
 
     // Animation sequencing
@@ -459,7 +414,7 @@ const BarVisualizerComponent = forwardRef<HTMLDivElement, BarVisualizerProps>(
           ? 150
           : state === "listening"
             ? 500
-            : 1000
+            : 1000,
     )
 
     return (
@@ -470,7 +425,7 @@ const BarVisualizerComponent = forwardRef<HTMLDivElement, BarVisualizerProps>(
           "relative flex justify-center gap-1.5",
           centerAlign ? "items-center" : "items-end",
           "bg-muted h-32 w-full overflow-hidden rounded-lg p-4",
-          className
+          className,
         )}
         style={{
           ...style,
@@ -478,24 +433,14 @@ const BarVisualizerComponent = forwardRef<HTMLDivElement, BarVisualizerProps>(
         {...props}
       >
         {volumeBands.map((volume, index) => {
-          const heightPct = Math.min(
-            maxHeight,
-            Math.max(minHeight, volume * 100 + 5)
-          )
+          const heightPct = Math.min(maxHeight, Math.max(minHeight, volume * 100 + 5))
           const isHighlighted = highlightedIndices?.includes(index) ?? false
 
-          return (
-            <Bar
-              key={index}
-              heightPct={heightPct}
-              isHighlighted={isHighlighted}
-              state={state}
-            />
-          )
+          return <Bar key={index} heightPct={heightPct} isHighlighted={isHighlighted} state={state} />
         })}
       </div>
     )
-  }
+  },
 )
 
 // Memoized Bar component to prevent unnecessary re-renders
@@ -511,7 +456,7 @@ const Bar = memo<{
       "rounded-full",
       "bg-border data-[highlighted=true]:bg-primary",
       state === "speaking" && "bg-primary",
-      state === "thinking" && isHighlighted && "animate-pulse"
+      state === "thinking" && isHighlighted && "animate-pulse",
     )}
     style={{
       height: `${heightPct}%`,

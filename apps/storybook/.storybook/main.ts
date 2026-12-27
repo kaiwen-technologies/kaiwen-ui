@@ -12,7 +12,11 @@ const config: StorybookConfig = {
     ...vite,
     plugins: [...(vite.plugins ?? []), tailwindcss()],
     // The packages' own source, so a change shows without a build.
-    resolve: { ...vite.resolve, conditions: ["source", "module", "browser", "development|production"], dedupe: ["react", "react-dom"] },
+    resolve: {
+      ...vite.resolve,
+      conditions: ["source", "module", "browser", "development|production"],
+      dedupe: ["react", "react-dom"],
+    },
     build: { ...vite.build, chunkSizeWarningLimit: 3000 },
   }),
 }

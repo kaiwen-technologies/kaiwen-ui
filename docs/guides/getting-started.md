@@ -60,18 +60,18 @@ export const Save = () => <Button>Save</Button>
 
 ## Packages
 
-| Package | Content |
-| --- | --- |
-| `@kaiwen/ui` | Web components. Heavy ones have their own entry: `/audio`, `/ai`, `/chart`, `/form`, `/response`, `/highlight`, `/orb`. |
-| `@kaiwen/ui-desktop` | Window chrome, workspace, dock panels, trees, shortcuts, Tauri and Electron adapters |
-| `@kaiwen/ui-native` | React Native components. `/templates` has layouts and screens. |
-| `@kaiwen/ui-templates` | Blocks, layouts and pages for web and desktop |
-| `@kaiwen/ui-core` | Localization, storage contract, shared types |
-| `@kaiwen/ui-tokens` | Tokens, theme resolution and exports |
-| `@kaiwen/ui-semantic` | Optional semantic and action registries |
-| `@kaiwen/ui-inspector` | Optional developer inspector |
-| `@kaiwen/ui-design-lint` | ESLint rules |
-| `@kaiwen/ui-cli`, `@kaiwen/ui-mcp`, `@kaiwen/ui-manifest` | Tools and the machine-readable catalog |
+| Package                                                   | Content                                                                                                                 |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `@kaiwen/ui`                                              | Web components. Heavy ones have their own entry: `/audio`, `/ai`, `/chart`, `/form`, `/response`, `/highlight`, `/orb`. |
+| `@kaiwen/ui-desktop`                                      | Window chrome, workspace, dock panels, trees, shortcuts, Tauri and Electron adapters                                    |
+| `@kaiwen/ui-native`                                       | React Native components. `/templates` has layouts and screens.                                                          |
+| `@kaiwen/ui-templates`                                    | Blocks, layouts and pages for web and desktop                                                                           |
+| `@kaiwen/ui-core`                                         | Localization, storage contract, shared types                                                                            |
+| `@kaiwen/ui-tokens`                                       | Tokens, theme resolution and exports                                                                                    |
+| `@kaiwen/ui-semantic`                                     | Optional semantic and action registries                                                                                 |
+| `@kaiwen/ui-inspector`                                    | Optional developer inspector                                                                                            |
+| `@kaiwen/ui-design-lint`                                  | ESLint rules                                                                                                            |
+| `@kaiwen/ui-cli`, `@kaiwen/ui-mcp`, `@kaiwen/ui-manifest` | Tools and the machine-readable catalog                                                                                  |
 
 Desktop and template packages contain Tailwind classes. Tell Tailwind where they are:
 

@@ -14,14 +14,17 @@ export interface ActionCandidate {
   match: "id" | "label" | "alias" | "keyword" | "fuzzy"
   score: number
 }
-export type Resolution = { status: "resolved"; action: ActionInfo; candidates: ActionCandidate[] } | { status: "ambiguous" | "none"; candidates: ActionCandidate[] }
+export type Resolution =
+  | { status: "resolved"; action: ActionInfo; candidates: ActionCandidate[] }
+  | { status: "ambiguous" | "none"; candidates: ActionCandidate[] }
 
 function distance(a: string, b: string, max: number): number {
   if (Math.abs(a.length - b.length) > max) return max + 1
   let row = Array.from({ length: b.length + 1 }, (_, i) => i)
   for (let i = 1; i <= a.length; i++) {
     const next = [i]
-    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j]! + 1, next[j - 1]! + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1))
+    for (let j = 1; j <= b.length; j++)
+      next[j] = Math.min(row[j]! + 1, next[j - 1]! + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1))
     row = next
   }
   return row[b.length]!
@@ -31,8 +34,17 @@ function distance(a: string, b: string, max: number): number {
  * Deterministic text → action lookup. "resolved" requires exactly one best exact match;
  * everything weaker is returned as candidates for the caller to present. Nothing is executed.
  */
-export function resolveAction(query: string, actions: ActionInfo[], options: ResolveOptions = {}): Resolution {
-  const norm = (s: string) => s.toLocaleLowerCase(options.locale).normalize("NFC").replace(/[\s\p{P}]+/gu, " ").trim()
+export function resolveAction(
+  query: string,
+  actions: ActionInfo[],
+  options: ResolveOptions = {},
+): Resolution {
+  const norm = (s: string) =>
+    s
+      .toLocaleLowerCase(options.locale)
+      .normalize("NFC")
+      .replace(/[\s\p{P}]+/gu, " ")
+      .trim()
   const q = norm(query)
   if (!q) return { status: "none", candidates: [] }
   const candidates: ActionCandidate[] = []
@@ -61,5 +73,7 @@ export function resolveAction(query: string, actions: ActionInfo[], options: Res
   const [first, second] = candidates
   if (!first) return { status: "none", candidates }
   const list = candidates.slice(0, options.limit ?? 10)
-  return first.score >= 80 && second?.score !== first.score ? { status: "resolved", action: first.action, candidates: list } : { status: "ambiguous", candidates: list }
+  return first.score >= 80 && second?.score !== first.score
+    ? { status: "resolved", action: first.action, candidates: list }
+    : { status: "ambiguous", candidates: list }
 }

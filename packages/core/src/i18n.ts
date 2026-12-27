@@ -16,10 +16,15 @@ export const builtInMessages: Catalogs = { en, tr }
 const rtlLanguages = new Set(["ar", "he", "fa", "ur", "ps", "dv", "yi", "ckb", "sd", "ug"])
 
 export const languageOf = (locale: string) => locale.toLowerCase().split(/[-_]/)[0] ?? locale
-export const directionOf = (locale: string): "ltr" | "rtl" => (rtlLanguages.has(languageOf(locale)) ? "rtl" : "ltr")
+export const directionOf = (locale: string): "ltr" | "rtl" =>
+  rtlLanguages.has(languageOf(locale)) ? "rtl" : "ltr"
 
 /** Picks the best supported locale from a preference list such as navigator.languages. */
-export function matchLocale(preferred: readonly string[], supported: readonly string[], fallback = "en"): string {
+export function matchLocale(
+  preferred: readonly string[],
+  supported: readonly string[],
+  fallback = "en",
+): string {
   for (const p of preferred) {
     const exact = supported.find((s) => s.toLowerCase() === p.toLowerCase())
     const hit = exact ?? supported.find((s) => languageOf(s) === languageOf(p))
@@ -57,8 +62,10 @@ export function createI18n({ locale, messages = {}, fallbackLocale = "en", onMis
     direction: directionOf(locale),
     t,
     number,
-    currency: (v: number, currency: string, o?: Intl.NumberFormatOptions) => number(v, { style: "currency", currency, ...o }),
-    percent: (v: number, o?: Intl.NumberFormatOptions) => number(v, { style: "percent", maximumFractionDigits: 0, ...o }),
+    currency: (v: number, currency: string, o?: Intl.NumberFormatOptions) =>
+      number(v, { style: "currency", currency, ...o }),
+    percent: (v: number, o?: Intl.NumberFormatOptions) =>
+      number(v, { style: "percent", maximumFractionDigits: 0, ...o }),
     date: (v: Date | number, o: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) =>
       new Intl.DateTimeFormat(locale, o).format(v),
     time: (v: Date | number, o: Intl.DateTimeFormatOptions = { timeStyle: "short" }) =>
@@ -66,7 +73,12 @@ export function createI18n({ locale, messages = {}, fallbackLocale = "en", onMis
     relativeTime(v: Date | number, now: Date | number = Date.now()) {
       const s = (Number(v) - Number(now)) / 1000
       const units: [Intl.RelativeTimeFormatUnit, number][] = [
-        ["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60],
+        ["year", 31536000],
+        ["month", 2592000],
+        ["week", 604800],
+        ["day", 86400],
+        ["hour", 3600],
+        ["minute", 60],
       ]
       const [unit, size] = units.find(([, n]) => Math.abs(s) >= n) ?? (["second", 1] as const)
       return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(Math.trunc(s / size), unit)
@@ -74,7 +86,12 @@ export function createI18n({ locale, messages = {}, fallbackLocale = "en", onMis
     fileSize(bytes: number) {
       const units = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"]
       const i = bytes < 1 ? 0 : Math.min(units.length - 1, Math.floor(Math.log10(bytes) / 3))
-      return number(bytes / 1000 ** i, { style: "unit", unit: units[i], unitDisplay: "short", maximumFractionDigits: i ? 1 : 0 })
+      return number(bytes / 1000 ** i, {
+        style: "unit",
+        unit: units[i],
+        unitDisplay: "short",
+        maximumFractionDigits: i ? 1 : 0,
+      })
     },
     compare: new Intl.Collator(locale, { numeric: true, sensitivity: "base" }).compare,
     upper: (s: string) => s.toLocaleUpperCase(locale),
@@ -91,7 +108,8 @@ export function formatDuration(seconds: number): string {
   return h ? `${h}:${String(m).padStart(2, "0")}:${r}` : `${m}:${r}`
 }
 
-const placeholders = (s: string) => [...new Set([...s.matchAll(/\{\s*(\w+)/g)].map((m) => m[1]))].sort().join()
+const placeholders = (s: string) =>
+  [...new Set([...s.matchAll(/\{\s*(\w+)/g)].map((m) => m[1]))].sort().join()
 
 /** Compares a catalog with a reference one; used by tests, the CLI and consumers' CI. */
 export function compareCatalogs(reference: Messages, candidate: Messages) {
@@ -99,7 +117,10 @@ export function compareCatalogs(reference: Messages, candidate: Messages) {
     missing: Object.keys(reference).filter((k) => !(k in candidate)),
     extra: Object.keys(candidate).filter((k) => !(k in reference)),
     placeholderMismatch: Object.keys(reference).filter(
-      (k) => candidate[k] !== undefined && !/plural|select/.test(reference[k]!) && placeholders(reference[k]!) !== placeholders(candidate[k]!),
+      (k) =>
+        candidate[k] !== undefined &&
+        !/plural|select/.test(reference[k]!) &&
+        placeholders(reference[k]!) !== placeholders(candidate[k]!),
     ),
   }
 }

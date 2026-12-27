@@ -5,4 +5,8 @@ import { installRouter } from "./router.ts"
 import "./styles.css"
 
 installRouter()
-createRoot(document.getElementById("root")!).render(<StrictMode><Root /></StrictMode>)
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <Root />
+  </StrictMode>,
+)

@@ -1,14 +1,7 @@
 // Adapted from ElevenLabs UI (MIT): https://ui.elevenlabs.io/docs/components/use-transcript-viewer
 "use client"
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type RefObject,
-} from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react"
 
 /** Per-character timing. Any TTS or alignment engine can produce it. */
 export interface CharacterAlignment {
@@ -44,19 +37,13 @@ type ComposeSegmentsResult = {
   words: TranscriptWord[]
 }
 
-type SegmentComposer = (
-  alignment: CharacterAlignment
-) => ComposeSegmentsResult
+type SegmentComposer = (alignment: CharacterAlignment) => ComposeSegmentsResult
 
 function composeSegments(
   alignment: CharacterAlignment,
-  options: ComposeSegmentsOptions = {}
+  options: ComposeSegmentsOptions = {},
 ): ComposeSegmentsResult {
-  const {
-    characters,
-    characterStartTimesSeconds: starts,
-    characterEndTimesSeconds: ends,
-  } = alignment
+  const { characters, characterStartTimesSeconds: starts, characterEndTimesSeconds: ends } = alignment
 
   const segments: TranscriptSegment[] = []
   const words: TranscriptWord[] = []
@@ -214,9 +201,7 @@ function useTranscriptViewer({
     return 0
   }, [alignment, words])
 
-  const [currentWordIndex, setCurrentWordIndex] = useState<number>(() =>
-    words.length ? 0 : -1
-  )
+  const [currentWordIndex, setCurrentWordIndex] = useState<number>(() => (words.length ? 0 : -1))
 
   useEffect(() => {
     setCurrentTime(0)
@@ -246,7 +231,7 @@ function useTranscriptViewer({
       }
       return answer
     },
-    [words]
+    [words],
   )
 
   const handleTimeUpdate = useCallback(
@@ -254,9 +239,7 @@ function useTranscriptViewer({
       if (!words.length) return
 
       const currentWord =
-        currentWordIndex >= 0 && currentWordIndex < words.length
-          ? words[currentWordIndex]
-          : undefined
+        currentWordIndex >= 0 && currentWordIndex < words.length ? words[currentWordIndex] : undefined
 
       if (!currentWord) {
         const found = findWordIndex(currentTime)
@@ -265,14 +248,8 @@ function useTranscriptViewer({
       }
 
       let next = currentWordIndex
-      if (
-        currentTime >= currentWord.endTime &&
-        currentWordIndex + 1 < words.length
-      ) {
-        while (
-          next + 1 < words.length &&
-          currentTime >= words[next + 1].startTime
-        ) {
+      if (currentTime >= currentWord.endTime && currentWordIndex + 1 < words.length) {
+        while (next + 1 < words.length && currentTime >= words[next + 1].startTime) {
           next++
         }
         // If we're inside the next word's window, pick it.
@@ -297,7 +274,7 @@ function useTranscriptViewer({
         setCurrentWordIndex(found)
       }
     },
-    [findWordIndex, currentWordIndex, words]
+    [findWordIndex, currentWordIndex, words],
   )
 
   useEffect(() => {
@@ -348,8 +325,7 @@ function useTranscriptViewer({
 
     const syncPlayback = () => setIsPlaying(!audio.paused)
     const syncTime = () => setCurrentTime(audio.currentTime)
-    const syncDuration = () =>
-      setDuration(Number.isFinite(audio.duration) ? audio.duration : 0)
+    const syncDuration = () => setDuration(Number.isFinite(audio.duration) ? audio.duration : 0)
 
     const handlePlay = () => {
       syncPlayback()
@@ -408,16 +384,7 @@ function useTranscriptViewer({
       audio.removeEventListener("durationchange", handleDuration)
       audio.removeEventListener("loadedmetadata", handleDuration)
     }
-  }, [
-    audioRef,
-    startRaf,
-    stopRaf,
-    onPlay,
-    onPause,
-    onEnded,
-    onTimeUpdate,
-    onDurationChange,
-  ])
+  }, [audioRef, startRaf, stopRaf, onPlay, onPause, onEnded, onTimeUpdate, onDurationChange])
 
   const seekToTime = useCallback(
     (time: number) => {
@@ -429,7 +396,7 @@ function useTranscriptViewer({
       node.currentTime = time
       handleTimeUpdateRef.current(time)
     },
-    [audioRef]
+    [audioRef],
   )
 
   const seekToWord = useCallback(
@@ -438,7 +405,7 @@ function useTranscriptViewer({
       if (!target) return
       seekToTime(target.startTime)
     },
-    [seekToTime, words]
+    [seekToTime, words],
   )
 
   const play = useCallback(() => {
@@ -470,9 +437,7 @@ function useTranscriptViewer({
   }, [audioRef, startRaf])
 
   const currentWord =
-    currentWordIndex >= 0 && currentWordIndex < words.length
-      ? words[currentWordIndex]
-      : null
+    currentWordIndex >= 0 && currentWordIndex < words.length ? words[currentWordIndex] : null
   const currentSegmentIndex = currentWord?.segmentIndex ?? -1
 
   const spokenSegments = useMemo(() => {

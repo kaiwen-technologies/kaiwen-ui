@@ -1,11 +1,24 @@
-import { AudioModule, RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, type AudioRecorder } from "expo-audio"
+import {
+  AudioModule,
+  RecordingPresets,
+  requestRecordingPermissionsAsync,
+  setAudioModeAsync,
+  type AudioRecorder,
+} from "expo-audio"
 import * as DocumentPicker from "expo-document-picker"
 import type { PickFiles, RecorderAdapter } from "./mobile/media.tsx"
 
-export const pickDocuments: (options?: DocumentPicker.DocumentPickerOptions) => PickFiles = (options) => async () => {
-  const result = await DocumentPicker.getDocumentAsync({ multiple: true, copyToCacheDirectory: true, ...options })
-  return result.canceled ? [] : result.assets.map((a) => ({ uri: a.uri, name: a.name, size: a.size, mimeType: a.mimeType }))
-}
+export const pickDocuments: (options?: DocumentPicker.DocumentPickerOptions) => PickFiles =
+  (options) => async () => {
+    const result = await DocumentPicker.getDocumentAsync({
+      multiple: true,
+      copyToCacheDirectory: true,
+      ...options,
+    })
+    return result.canceled
+      ? []
+      : result.assets.map((a) => ({ uri: a.uri, name: a.name, size: a.size, mimeType: a.mimeType }))
+  }
 
 /** expo-audio recorder. `deniedMessage` is what the user reads when access is refused. */
 export function createExpoRecorder({ deniedMessage = "Microphone access was denied" } = {}): RecorderAdapter {

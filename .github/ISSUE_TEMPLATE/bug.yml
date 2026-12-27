@@ -9,7 +9,12 @@ body:
     attributes: { label: Platform, options: [Web, Tauri, Electron, iOS, Android] }
     validations: { required: true }
   - type: textarea
-    attributes: { label: What happened, description: Steps, what you expected and what you saw. A small reproduction helps most. }
+    attributes:
+      {
+        label: What happened,
+        description: Steps,
+        what you expected and what you saw. A small reproduction helps most.,
+      }
     validations: { required: true }
   - type: input
     attributes: { label: Browser or system, placeholder: "Firefox 140 on Windows 11, NVDA" }

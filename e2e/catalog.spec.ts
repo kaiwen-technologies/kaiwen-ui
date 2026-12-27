@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test"
 import { exampleIds, templates, violations, watchErrors } from "./util.ts"
 
 /** Every page and example, in both color schemes: it renders, logs no error, and passes the WCAG A and AA rules including contrast. */
-const web = templates.filter((t) => !t.id.startsWith("native/")).map((t) => `page/${t.id.replace("template/", "")}`)
+const web = templates
+  .filter((t) => !t.id.startsWith("native/"))
+  .map((t) => `page/${t.id.replace("template/", "")}`)
 for (const path of [...web, ...exampleIds.map((id) => `example/${id}`)]) {
   test(path, async ({ page }) => {
     const errors = watchErrors(page)
@@ -16,7 +18,9 @@ for (const path of [...web, ...exampleIds.map((id) => `example/${id}`)]) {
     expect.soft(await violations(page), "dark").toEqual([])
     if (path.startsWith("page/")) {
       await page.setViewportSize({ width: 375, height: 740 })
-      expect.soft(await page.evaluate(() => document.documentElement.scrollWidth), "page width on a phone").toBeLessThanOrEqual(375)
+      expect
+        .soft(await page.evaluate(() => document.documentElement.scrollWidth), "page width on a phone")
+        .toBeLessThanOrEqual(375)
     }
     expect(errors).toEqual([])
   })

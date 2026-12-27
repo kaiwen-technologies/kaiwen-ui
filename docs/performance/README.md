@@ -7,20 +7,20 @@ Numbers from one laptop, so that a change can be compared with an earlier state.
 - Intel Core i5-12450H, 12 threads, 16 GB
 - 5 warm-up runs, 15 samples, median. Each time includes React work and layout, not painting.
 
-| Case | Median |
-| --- | --- |
-| Mount 100 buttons | 5.4 ms |
-| Update one text input | 0.2 ms |
-| Switch the theme with 200 components | 20.4 ms |
-| Switch the density with 200 components | 8.7 ms |
-| Resize a dock panel, one step | 2.9 ms |
-| Open or close a dialog | 9.1 ms |
-| Mount a workspace page | 5.3 ms |
-| Virtual tree with 10,000 items | 9.4 ms |
-| Virtual table with 10,000 rows | 30.3 ms |
-| Redraw a waveform with 1,000 bars | 0.4 ms |
-| 1,000 semantic nodes, registry off | 8.7 ms |
-| 1,000 semantic nodes, registry on | 11.9 ms |
+| Case                                   | Median  |
+| -------------------------------------- | ------- |
+| Mount 100 buttons                      | 5.4 ms  |
+| Update one text input                  | 0.2 ms  |
+| Switch the theme with 200 components   | 20.4 ms |
+| Switch the density with 200 components | 8.7 ms  |
+| Resize a dock panel, one step          | 2.9 ms  |
+| Open or close a dialog                 | 9.1 ms  |
+| Mount a workspace page                 | 5.3 ms  |
+| Virtual tree with 10,000 items         | 9.4 ms  |
+| Virtual table with 10,000 rows         | 30.3 ms |
+| Redraw a waveform with 1,000 bars      | 0.4 ms  |
+| 1,000 semantic nodes, registry off     | 8.7 ms  |
+| 1,000 semantic nodes, registry on      | 11.9 ms |
 
 Panel animation: 90 frames, median 16.7 ms, none dropped.
 

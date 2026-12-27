@@ -6,7 +6,13 @@ import * as s from "./index.ts"
 import { bindNavigation } from "./native.ts"
 import { elementFor, highlightNode, observeFocus } from "./web.ts"
 
-const node = (id: string, extra: Partial<s.SemanticNodeInput> = {}): s.SemanticNodeInput => ({ id, instanceId: `i-${id}`, componentType: "Button", role: "button", ...extra })
+const node = (id: string, extra: Partial<s.SemanticNodeInput> = {}): s.SemanticNodeInput => ({
+  id,
+  instanceId: `i-${id}`,
+  componentType: "Button",
+  role: "button",
+  ...extra,
+})
 const tick = () => act(async () => {})
 
 describe("nodes", () => {
@@ -57,16 +63,39 @@ describe("nodes", () => {
     const cycle: Record<string, unknown> = { ok: 1 }
     cycle.self = cycle
     const store = s.createSemanticStore()
-    store.registerNode(node("a", { metadata: { variant: "ghost", password: "x", apiKey: "x", accessToken: "x", value: "typed text", el: document.body, fn() {}, react: <div />, nested: { clipboard: "x", size: 2 }, cycle } }))
+    store.registerNode(
+      node("a", {
+        metadata: {
+          variant: "ghost",
+          password: "x",
+          apiKey: "x",
+          accessToken: "x",
+          value: "typed text",
+          el: document.body,
+          fn() {},
+          react: <div />,
+          nested: { clipboard: "x", size: 2 },
+          cycle,
+        },
+      }),
+    )
     const out = store.getNode("i-a")!.metadata!
     expect(Object.keys(out).sort()).toEqual(["cycle", "nested", "variant"])
     expect(out.nested).toEqual({ size: 2 })
     expect(() => JSON.stringify(store.getSnapshot())).not.toThrow()
   })
   it("validates and migrates external nodes", () => {
-    expect(s.validateNode({ id: "a", instanceId: "1", type: "Button", role: "button" }).node).toMatchObject({ schemaVersion: 1, componentType: "Button" })
-    expect(s.validateNode({ id: "bad id", instanceId: "", componentType: "x", role: "y", metadata: { token: 1 } }).errors).toHaveLength(3)
-    expect(s.validateNode({ schemaVersion: 99, id: "a", instanceId: "1", componentType: "x", role: "y" }).node).toBeNull()
+    expect(s.validateNode({ id: "a", instanceId: "1", type: "Button", role: "button" }).node).toMatchObject({
+      schemaVersion: 1,
+      componentType: "Button",
+    })
+    expect(
+      s.validateNode({ id: "bad id", instanceId: "", componentType: "x", role: "y", metadata: { token: 1 } })
+        .errors,
+    ).toHaveLength(3)
+    expect(
+      s.validateNode({ schemaVersion: 99, id: "a", instanceId: "1", componentType: "x", role: "y" }).node,
+    ).toBeNull()
     expect(() => s.createSemanticStore().registerNode(node("no spaces"))).toThrow(/Invalid semantic id/)
   })
 })
@@ -101,8 +130,17 @@ describe("actions", () => {
   it("validates parameters and returns structured results with undo", async () => {
     const store = s.createSemanticStore()
     const undo = vi.fn()
-    store.registerAction({ id: "doc.rename", label: "Rename", parameters: z.object({ name: z.string().min(1) }), execute: ({ name }) => name.toUpperCase(), undo })
-    expect(await store.execute("doc.rename", { name: "" })).toMatchObject({ status: "error", code: "invalid-parameters" })
+    store.registerAction({
+      id: "doc.rename",
+      label: "Rename",
+      parameters: z.object({ name: z.string().min(1) }),
+      execute: ({ name }) => name.toUpperCase(),
+      undo,
+    })
+    expect(await store.execute("doc.rename", { name: "" })).toMatchObject({
+      status: "error",
+      code: "invalid-parameters",
+    })
     const ok = await store.execute<string>("doc.rename", { name: "a" })
     expect(ok).toMatchObject({ status: "success", value: "A" })
     if (ok.status === "success") await ok.undo!()
@@ -114,7 +152,9 @@ describe("actions", () => {
     store.registerAction({ id: "a", label: "A", execute: run })
     store.registerAction({ id: "b", label: "B", exposed: true, execute: run })
     expect(await store.execute("a", undefined, { source: external })).toMatchObject({ code: "not-found" })
-    expect(await store.execute("b", { sneaky: 1 }, { source: external })).toMatchObject({ code: "invalid-parameters" })
+    expect(await store.execute("b", { sneaky: 1 }, { source: external })).toMatchObject({
+      code: "invalid-parameters",
+    })
     expect(run).not.toHaveBeenCalled()
   })
   it("refuses destructive actions without confirmation", async () => {
@@ -134,13 +174,23 @@ describe("actions", () => {
   it("rechecks availability after the user confirmed", async () => {
     let available = true
     const run = vi.fn()
-    const store = s.createSemanticStore({ confirm: () => { available = false; return true } })
+    const store = s.createSemanticStore({
+      confirm: () => {
+        available = false
+        return true
+      },
+    })
     store.registerAction({ id: "d", label: "D", confirm: true, available: () => available, execute: run })
     expect(await store.execute("d")).toMatchObject({ code: "unavailable" })
     expect(run).not.toHaveBeenCalled()
   })
   it("checks permissions and authorization", async () => {
-    const store = s.createSemanticStore({ hasPermission: () => false, authorize: () => { throw new Error("down") } })
+    const store = s.createSemanticStore({
+      hasPermission: () => false,
+      authorize: () => {
+        throw new Error("down")
+      },
+    })
     store.registerAction({ id: "p", label: "P", permissions: ["x"], execute() {} })
     store.registerAction({ id: "q", label: "Q", execute() {} })
     expect(await store.execute("p")).toMatchObject({ code: "forbidden" })
@@ -151,14 +201,22 @@ describe("actions", () => {
     const never = () => new Promise(() => {})
     store.registerAction({ id: "slow", label: "Slow", timeoutMs: 5, execute: never })
     store.registerAction({ id: "wait", label: "Wait", execute: never })
-    store.registerAction({ id: "boom", label: "Boom", execute: () => { throw new Error("bad") } })
+    store.registerAction({
+      id: "boom",
+      label: "Boom",
+      execute: () => {
+        throw new Error("bad")
+      },
+    })
     expect(await store.execute("slow")).toMatchObject({ code: "timeout" })
     const pending = store.execute("wait")
     await vi.waitFor(() => expect(store.getAction("wait")!.running).toBe(1))
     store.cancel("wait")
     expect(await pending).toMatchObject({ status: "cancelled" })
     expect(store.getAction("wait")!.running).toBe(0)
-    expect(await store.execute("wait", undefined, { signal: AbortSignal.abort() })).toMatchObject({ status: "cancelled" })
+    expect(await store.execute("wait", undefined, { signal: AbortSignal.abort() })).toMatchObject({
+      status: "cancelled",
+    })
     expect(await store.execute("boom")).toMatchObject({ code: "failed", message: "bad" })
     expect(store.getHistory().filter((e) => e.type === "action.failed")).toHaveLength(2)
   })
@@ -171,15 +229,30 @@ describe("resolveAction", () => {
     { id: "app.settings", label: "Settings" },
   ].map((a) => ({ ...a, available: true, undoable: false, running: 0 }))
   it("resolves exact ids, labels, aliases and translations", () => {
-    expect(s.resolveAction("doc.open", list)).toMatchObject({ status: "resolved", action: { id: "doc.open" } })
+    expect(s.resolveAction("doc.open", list)).toMatchObject({
+      status: "resolved",
+      action: { id: "doc.open" },
+    })
     expect(s.resolveAction("OPEN DOCUMENT!", list)).toMatchObject({ status: "resolved" })
-    expect(s.resolveAction("BELGE AÇ", list, { locale: "tr" })).toMatchObject({ status: "resolved", action: { id: "doc.open" } })
-    expect(s.resolveAction("ayarlar", list, { labels: { "app.settings": "Ayarlar" } })).toMatchObject({ status: "resolved", action: { id: "app.settings" } })
+    expect(s.resolveAction("BELGE AÇ", list, { locale: "tr" })).toMatchObject({
+      status: "resolved",
+      action: { id: "doc.open" },
+    })
+    expect(s.resolveAction("ayarlar", list, { labels: { "app.settings": "Ayarlar" } })).toMatchObject({
+      status: "resolved",
+      action: { id: "app.settings" },
+    })
   })
   it("returns candidates instead of guessing", () => {
-    expect(s.resolveAction("document", list)).toMatchObject({ status: "ambiguous", candidates: [{ action: { id: "doc.close" } }, { action: { id: "doc.open" } }] })
+    expect(s.resolveAction("document", list)).toMatchObject({
+      status: "ambiguous",
+      candidates: [{ action: { id: "doc.close" } }, { action: { id: "doc.open" } }],
+    })
     expect(s.resolveAction("setings", list).status).toBe("none")
-    expect(s.resolveAction("setings", list, { fuzzy: true })).toMatchObject({ status: "ambiguous", candidates: [{ match: "fuzzy" }] })
+    expect(s.resolveAction("setings", list, { fuzzy: true })).toMatchObject({
+      status: "ambiguous",
+      candidates: [{ match: "fuzzy" }],
+    })
   })
 })
 
@@ -195,18 +268,42 @@ describe("bridge", () => {
     store.registerAction({ id: "wipe", label: "Wipe", exposed: true, effect: "destructive", execute: run })
     store.registerAction({ id: "hidden", label: "Hidden", execute: run })
     const audit = vi.fn()
-    return { run, audit, bridge: s.createRuntimeBridge(store, { capabilities: ["runtime-tree", "actions", "execute"], authorize: (c) => c === "ok", scope: { pageIds: ["docs"] }, onAudit: audit, ...options }) }
+    return {
+      run,
+      audit,
+      bridge: s.createRuntimeBridge(store, {
+        capabilities: ["runtime-tree", "actions", "execute"],
+        authorize: (c) => c === "ok",
+        scope: { pageIds: ["docs"] },
+        onAudit: audit,
+        ...options,
+      }),
+    }
   }
   it("authorizes, scopes and never bypasses app policy", async () => {
     const { bridge, run, audit } = setup()
-    expect(await bridge.handle({ id: 1, method: "listActions" }, "bad")).toMatchObject({ error: { code: "unauthorized" } })
-    expect(await bridge.handle({ id: 2, method: "getApplicationTree" }, "ok")).toMatchObject({ error: { code: "forbidden" } })
-    expect(await bridge.handle({ id: 3, method: "constructor" }, "ok")).toMatchObject({ error: { code: "invalid-request" } })
-    expect(await bridge.handle({ id: 4, method: "getRuntimeTree" }, "ok")).toMatchObject({ result: [{ id: "save" }] })
-    expect(await bridge.handle({ id: 5, method: "executeAction", params: { actionId: "hidden" } }, "ok")).toMatchObject({ result: { code: "not-found" } })
-    expect(await bridge.handle({ id: 6, method: "executeAction", params: { actionId: "wipe" } }, "ok")).toMatchObject({ result: { code: "declined" } })
+    expect(await bridge.handle({ id: 1, method: "listActions" }, "bad")).toMatchObject({
+      error: { code: "unauthorized" },
+    })
+    expect(await bridge.handle({ id: 2, method: "getApplicationTree" }, "ok")).toMatchObject({
+      error: { code: "forbidden" },
+    })
+    expect(await bridge.handle({ id: 3, method: "constructor" }, "ok")).toMatchObject({
+      error: { code: "invalid-request" },
+    })
+    expect(await bridge.handle({ id: 4, method: "getRuntimeTree" }, "ok")).toMatchObject({
+      result: [{ id: "save" }],
+    })
+    expect(
+      await bridge.handle({ id: 5, method: "executeAction", params: { actionId: "hidden" } }, "ok"),
+    ).toMatchObject({ result: { code: "not-found" } })
+    expect(
+      await bridge.handle({ id: 6, method: "executeAction", params: { actionId: "wipe" } }, "ok"),
+    ).toMatchObject({ result: { code: "declined" } })
     expect(run).not.toHaveBeenCalled()
-    expect(await bridge.handle({ id: 7, method: "executeAction", params: { actionId: "save" } }, "ok")).toMatchObject({ result: { status: "success", value: "done" } })
+    expect(
+      await bridge.handle({ id: 7, method: "executeAction", params: { actionId: "save" } }, "ok"),
+    ).toMatchObject({ result: { status: "success", value: "done" } })
     expect(audit).toHaveBeenCalledTimes(7)
     bridge.close()
     expect(await bridge.handle({ id: 8, method: "hello" }, "ok")).toMatchObject({ error: { code: "closed" } })
@@ -214,12 +311,17 @@ describe("bridge", () => {
   it("limits the request rate", async () => {
     const { bridge } = setup({ rateLimit: 2 })
     for (let i = 0; i < 2; i++) await bridge.handle({ id: i, method: "hello" }, "ok")
-    expect(await bridge.handle({ id: 3, method: "hello" }, "ok")).toMatchObject({ error: { code: "rate-limited" } })
+    expect(await bridge.handle({ id: 3, method: "hello" }, "ok")).toMatchObject({
+      error: { code: "rate-limited" },
+    })
   })
 })
 
 describe("react", () => {
-  const Button = s.withSemantic((p: React.ComponentProps<"button">) => <button {...p} />, { type: "Button", role: "button" })
+  const Button = s.withSemantic((p: React.ComponentProps<"button">) => <button {...p} />, {
+    type: "Button",
+    role: "button",
+  })
   it("registers through StrictMode with page and region ancestry, and cleans up", async () => {
     const store = s.createSemanticStore()
     const App = ({ label = "Save" }: { label?: string }) => (
@@ -227,15 +329,31 @@ describe("react", () => {
         <s.SemanticUIProvider store={store} windowId="main">
           <s.SemanticPage id="docs" title="Docs">
             <s.SemanticRegion id="docs.toolbar">
-              <Button semanticId="docs.save" semanticAction="save">{label}</Button>
+              <Button semanticId="docs.save" semanticAction="save">
+                {label}
+              </Button>
             </s.SemanticRegion>
           </s.SemanticPage>
-          <s.SemanticBoundary><Button semanticId="private">Private</Button></s.SemanticBoundary>
+          <s.SemanticBoundary>
+            <Button semanticId="private">Private</Button>
+          </s.SemanticBoundary>
         </s.SemanticUIProvider>
       </React.StrictMode>
     )
     const view = render(<App />)
-    expect(store.getRuntimeTree()).toMatchObject([{ id: "docs", children: [{ id: "docs.toolbar", children: [{ id: "docs.save", label: "Save", pageId: "docs", windowId: "main", actionIds: ["save"] }] }] }])
+    expect(store.getRuntimeTree()).toMatchObject([
+      {
+        id: "docs",
+        children: [
+          {
+            id: "docs.toolbar",
+            children: [
+              { id: "docs.save", label: "Save", pageId: "docs", windowId: "main", actionIds: ["save"] },
+            ],
+          },
+        ],
+      },
+    ])
     expect(store.getActivePage()?.id).toBe("docs")
     expect(store.size).toBe(3)
     expect(screen.getByText("Private").hasAttribute("data-semantic-instance")).toBe(false)
@@ -248,8 +366,17 @@ describe("react", () => {
   })
   it("is inert when disabled and passes no semantic props to the DOM", () => {
     const seen = vi.fn()
-    const Probe = () => { seen(s.useSemanticStore(), s.useSemanticTree()); s.useSemanticAction({ id: "x", label: "X", execute() {} }); return null }
-    render(<s.SemanticUIProvider enabled={false}><Button semanticId="a">A</Button><Probe /></s.SemanticUIProvider>)
+    const Probe = () => {
+      seen(s.useSemanticStore(), s.useSemanticTree())
+      s.useSemanticAction({ id: "x", label: "X", execute() {} })
+      return null
+    }
+    render(
+      <s.SemanticUIProvider enabled={false}>
+        <Button semanticId="a">A</Button>
+        <Probe />
+      </s.SemanticUIProvider>,
+    )
     expect(seen).toHaveBeenCalledWith(null, [])
     expect(screen.getByRole("button").outerHTML).toBe("<button>A</button>")
   })
@@ -257,9 +384,25 @@ describe("react", () => {
     const store = s.createSemanticStore()
     const calls: number[] = []
     const renders = vi.fn()
-    const Act = ({ n }: { n: number }) => { s.useSemanticAction({ id: "a", label: "A", execute: () => void calls.push(n) }); return null }
-    const Count = React.memo(() => { renders(s.useSemanticSelector(React.useCallback((x: s.SemanticStore) => x.findNodes({ role: "button" }).length, []), 0)); return null })
-    const App = ({ n }: { n: number }) => <s.SemanticUIProvider store={store}><Act n={n} /><Count /></s.SemanticUIProvider>
+    const Act = ({ n }: { n: number }) => {
+      s.useSemanticAction({ id: "a", label: "A", execute: () => void calls.push(n) })
+      return null
+    }
+    const Count = React.memo(() => {
+      renders(
+        s.useSemanticSelector(
+          React.useCallback((x: s.SemanticStore) => x.findNodes({ role: "button" }).length, []),
+          0,
+        ),
+      )
+      return null
+    })
+    const App = ({ n }: { n: number }) => (
+      <s.SemanticUIProvider store={store}>
+        <Act n={n} />
+        <Count />
+      </s.SemanticUIProvider>
+    )
     const view = render(<App n={1} />)
     view.rerender(<App n={2} />)
     await store.execute("a")
@@ -273,7 +416,11 @@ describe("react", () => {
   })
   it("tracks focus and highlights rendered nodes", () => {
     const store = s.createSemanticStore()
-    render(<s.SemanticUIProvider store={store}><Button semanticId="a">A</Button></s.SemanticUIProvider>)
+    render(
+      <s.SemanticUIProvider store={store}>
+        <Button semanticId="a">A</Button>
+      </s.SemanticUIProvider>,
+    )
     const off = observeFocus(store)
     act(() => screen.getByRole("button").focus())
     const focused = store.getFocused()!
@@ -293,7 +440,13 @@ describe("react", () => {
     let listener = () => {}
     store.registerPage({ id: "home", title: "Home" })
     store.registerPage({ id: "chat", title: "Chat" })
-    const off = bindNavigation(store, { addListener: (_, l) => { listener = l; return () => {} }, getCurrentRoute: () => ({ name: route }) })
+    const off = bindNavigation(store, {
+      addListener: (_, l) => {
+        listener = l
+        return () => {}
+      },
+      getCurrentRoute: () => ({ name: route }),
+    })
     route = "chat"
     listener()
     expect(store.getActivePage()?.id).toBe("chat")

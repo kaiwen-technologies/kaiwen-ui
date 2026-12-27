@@ -56,9 +56,15 @@ export interface SpeechSession {
 }
 /** Implement this for any TTS engine. */
 export interface TextToSpeechAdapter {
-  speak(text: string, options: { voiceId?: string; signal?: AbortSignal; onStateChange?: (s: SpeechState) => void }): Promise<void>
+  speak(
+    text: string,
+    options: { voiceId?: string; signal?: AbortSignal; onStateChange?: (s: SpeechState) => void },
+  ): Promise<void>
 }
 /** Implement this for any chat or agent backend. */
 export interface AgentTransport {
-  send(messages: ChatMessage[], options: { signal: AbortSignal }): AsyncIterable<{ type: "text"; text: string } | { type: "status"; status: RunStatus }>
+  send(
+    messages: ChatMessage[],
+    options: { signal: AbortSignal },
+  ): AsyncIterable<{ type: "text"; text: string } | { type: "status"; status: RunStatus }>
 }

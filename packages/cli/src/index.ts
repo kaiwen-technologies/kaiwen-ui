@@ -10,7 +10,8 @@ try {
 } catch (error) {
   const known = error instanceof CliError
   const message = known ? error.message : `Unexpected error: ${(error as Error).stack ?? String(error)}`
-  if (args.includes("--json") || args.join(" ").includes("--format json")) process.stdout.write(`${JSON.stringify({ error: message }, null, 2)}\n`)
+  if (args.includes("--json") || args.join(" ").includes("--format json"))
+    process.stdout.write(`${JSON.stringify({ error: message }, null, 2)}\n`)
   else process.stderr.write(`${message}\n`)
   process.exitCode = known ? 2 : 70
 }

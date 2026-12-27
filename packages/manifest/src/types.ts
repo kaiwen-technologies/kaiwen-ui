@@ -1,8 +1,21 @@
 export type Platform = "web" | "desktop" | "ios" | "android"
-export type ItemKind = "component" | "block" | "layout" | "template" | "hook" | "adapter" | "utility" | "theme" | "starter"
+export type ItemKind =
+  "component" | "block" | "layout" | "template" | "hook" | "adapter" | "utility" | "theme" | "starter"
 export type UpstreamId = "shadcn" | "elevenlabs" | "rnr"
-export interface PropInfo { name: string; type: string; optional: boolean; default?: string; description?: string }
-export interface Source { id: UpstreamId | "kaiwen"; component?: string; revision?: string; url?: string; license: string }
+export interface PropInfo {
+  name: string
+  type: string
+  optional: boolean
+  default?: string
+  description?: string
+}
+export interface Source {
+  id: UpstreamId | "kaiwen"
+  component?: string
+  revision?: string
+  url?: string
+  license: string
+}
 export interface ManifestItem {
   /** Canonical id. Native components are prefixed with `native/`. */
   id: string
@@ -55,7 +68,10 @@ export interface UpstreamItem {
   note?: string
 }
 export interface UpstreamInventory {
-  sources: Record<UpstreamId, { repo: string; revision: string; date: string; license: string; licenseHash: string }>
+  sources: Record<
+    UpstreamId,
+    { repo: string; revision: string; date: string; license: string; licenseHash: string }
+  >
   items: UpstreamItem[]
 }
 export interface Manifest {
@@ -71,4 +87,9 @@ export interface StarterSpec {
   pages: string[]
   mobilePages?: string[]
 }
-export interface GuideDoc { id: string; title: string; description: string; body: string }
+export interface GuideDoc {
+  id: string
+  title: string
+  description: string
+  body: string
+}

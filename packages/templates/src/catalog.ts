@@ -1,8 +1,32 @@
 import type * as React from "react"
 import type { L } from "./text.ts"
 
-export type TemplateFamily = "auth" | "onboarding" | "settings" | "collections" | "planner" | "workspace" | "ai" | "audio" | "developer" | "admin" | "system" | "marketplace" | "site"
-export type TemplateCategory = "authentication" | "onboarding" | "settings" | "productivity" | "ai" | "audio" | "developer" | "administration" | "system" | "marketplace" | "website"
+export type TemplateFamily =
+  | "auth"
+  | "onboarding"
+  | "settings"
+  | "collections"
+  | "planner"
+  | "workspace"
+  | "ai"
+  | "audio"
+  | "developer"
+  | "admin"
+  | "system"
+  | "marketplace"
+  | "site"
+export type TemplateCategory =
+  | "authentication"
+  | "onboarding"
+  | "settings"
+  | "productivity"
+  | "ai"
+  | "audio"
+  | "developer"
+  | "administration"
+  | "system"
+  | "marketplace"
+  | "website"
 export interface TemplateEntry {
   id: string
   title: L
@@ -30,8 +54,17 @@ const families: Record<TemplateFamily, () => Promise<Pages>> = {
   site: () => import("./pages/site.tsx"),
 }
 export const categoryLabels: Record<TemplateCategory, L> = {
-  authentication: ["Authentication", "Kimlik doğrulama"], onboarding: ["Onboarding", "İlk kurulum"], settings: ["Settings", "Ayarlar"], productivity: ["Productivity", "Üretkenlik"], ai: ["AI and agents", "Yapay zekâ ve ajanlar"], audio: ["Audio and speech", "Ses ve konuşma"],
-  developer: ["Developer", "Geliştirici"], administration: ["Administration", "Yönetim"], system: ["System", "Sistem"], marketplace: ["Marketplace", "Pazar yeri"], website: ["Docs and website", "Belgeler ve site"],
+  authentication: ["Authentication", "Kimlik doğrulama"],
+  onboarding: ["Onboarding", "İlk kurulum"],
+  settings: ["Settings", "Ayarlar"],
+  productivity: ["Productivity", "Üretkenlik"],
+  ai: ["AI and agents", "Yapay zekâ ve ajanlar"],
+  audio: ["Audio and speech", "Ses ve konuşma"],
+  developer: ["Developer", "Geliştirici"],
+  administration: ["Administration", "Yönetim"],
+  system: ["System", "Sistem"],
+  marketplace: ["Marketplace", "Pazar yeri"],
+  website: ["Docs and website", "Belgeler ve site"],
 }
 
 /** id | family | English title | Turkish title | English description | Turkish description */
@@ -227,17 +260,31 @@ help-center|site|Help Center|Yardım Merkezi|Search and topics over the same ans
 faq|site|FAQ|Sık Sorulanlar|Searchable questions.|Aranabilir sorular.`,
 }
 export const templates: TemplateEntry[] = Object.entries(table).flatMap(([category, rows]) =>
-  rows.trim().split("\n").map((row) => {
-    const [id, source, en, tr, den, dtr] = row.split("|") as [string, string, string, string, string, string]
-    const [family, page = id] = source.split(":") as [TemplateFamily, string?]
-    return {
-      id, family, category: category as TemplateCategory, title: [en, tr], description: [den, dtr],
-      load: async () => {
-        const component = (await families[family]()).pages[page]
-        if (!component) throw new Error(`Template "${id}" is missing from the ${family} family.`)
-        return { default: component }
-      },
-    }
-  }),
+  rows
+    .trim()
+    .split("\n")
+    .map((row) => {
+      const [id, source, en, tr, den, dtr] = row.split("|") as [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+      ]
+      const [family, page = id] = source.split(":") as [TemplateFamily, string?]
+      return {
+        id,
+        family,
+        category: category as TemplateCategory,
+        title: [en, tr],
+        description: [den, dtr],
+        load: async () => {
+          const component = (await families[family]()).pages[page]
+          if (!component) throw new Error(`Template "${id}" is missing from the ${family} family.`)
+          return { default: component }
+        },
+      }
+    }),
 )
 export const getTemplate = (id: string) => templates.find((t) => t.id === id)

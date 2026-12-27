@@ -1,9 +1,36 @@
-import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@kaiwen/ui"
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@kaiwen/ui"
 import type { StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 import { long } from "./_shared.tsx"
 
-const Demo = ({ body = "The file moves to the trash for 30 days.", ...props }: { body?: string } & React.ComponentProps<typeof Dialog>) => <Dialog {...props}><DialogTrigger asChild><Button variant="outline">Open</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Delete the file?</DialogTitle><DialogDescription>{body}</DialogDescription></DialogHeader><DialogFooter><Button variant="destructive">Delete</Button></DialogFooter></DialogContent></Dialog>
+const Demo = ({
+  body = "The file moves to the trash for 30 days.",
+  ...props
+}: { body?: string } & React.ComponentProps<typeof Dialog>) => (
+  <Dialog {...props}>
+    <DialogTrigger asChild>
+      <Button variant="outline">Open</Button>
+    </DialogTrigger>
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>Delete the file?</DialogTitle>
+        <DialogDescription>{body}</DialogDescription>
+      </DialogHeader>
+      <DialogFooter>
+        <Button variant="destructive">Delete</Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+)
 export const Open: StoryObj = { render: () => <Demo defaultOpen /> }
 export const LongText: StoryObj = { render: () => <Demo defaultOpen body={`${long}. `.repeat(40)} /> }
 export const Keyboard: StoryObj = {
