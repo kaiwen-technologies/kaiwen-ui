@@ -16,20 +16,34 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}
-      - uses: ./.github/actions/setup
-      - run: pnpm exec playwright install --with-deps chromium
-      - name: Draw the target branch
+      - name: Look for a site on the target branch
+        id: base
+        run: |
+          if [ -f .github/actions/setup/action.yml ] && [ -f e2e/visual.spec.ts ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The target branch has no site yet, so there is nothing to compare with."
+          fi
+      - if: steps.base.outputs.ready
+        uses: ./.github/actions/setup
+      - if: steps.base.outputs.ready
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.base.outputs.ready
+        name: Draw the target branch
         run: pnpm site && pnpm test:visual --update-snapshots
-      - uses: actions/checkout@v7
+      - if: steps.base.outputs.ready
+        uses: actions/checkout@v7
         with:
           clean: false
-      - run: pnpm install --frozen-lockfile
-      - name: Compare the change
+      - if: steps.base.outputs.ready
+        run: pnpm install --frozen-lockfile
+      - if: steps.base.outputs.ready
+        name: Compare the change
         run: pnpm site && pnpm test:visual
         env:
           VISUAL_COMPARE: 1
-      - uses: actions/upload-artifact@v7
-        if: failure()
+      - if: failure() && steps.base.outputs.ready
+        uses: actions/upload-artifact@v7
         with:
           name: visual-differences
           path: playwright-report
