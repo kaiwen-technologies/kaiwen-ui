@@ -1,5 +1,5 @@
 // Builds the shadcn registry from the package sources: `tsx --conditions=source scripts/build-registry.ts <out>`.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { basename, relative, resolve } from "node:path"
 import { format } from "prettier"
 import { registryItemSchema, registrySchema } from "shadcn/schema"
@@ -115,6 +115,19 @@ function origin(file: SourceFile, name: string): SourceFile {
 }
 const spec = (path: string) => `${alias}/${place(path)[0].replace(/\.tsx?$/, "")}`
 
+/** The source file behind a package entry point such as `@kaiwen/ui/response`. */
+function entryOf(specifier: string) {
+  for (const dir of readdirSync("packages")) {
+    const { name, exports } = JSON.parse(readFileSync(`packages/${dir}/package.json`, "utf8")) as {
+      name: string
+      exports?: Record<string, { source?: string }>
+    }
+    if (specifier !== name && !specifier.startsWith(`${name}/`)) continue
+    const source = exports?.[`.${specifier.slice(name.length)}`]?.source
+    if (source) return resolve("packages", dir, source)
+  }
+  throw new Error(`No package has the entry point ${specifier}`)
+}
 function convert(file: SourceFile) {
   const path = rel(file.getFilePath())
   const registry = new Set<string>()
@@ -123,6 +136,8 @@ function convert(file: SourceFile) {
   const external = (s: string) => {
     const n = s.startsWith("@") ? s.split("/").slice(0, 2).join("/") : s.split("/")[0]!
     if (provided.has(n)) return
+    if (n.startsWith("@kaiwen/"))
+      throw new Error(`${path} keeps an import of ${s}, which a consumer does not have`)
     if (!versions[n]) throw new Error(`${path} imports ${n}, which no package declares`)
     npm.add(isNative(path) ? n : `${n}@${versions[n]}`)
   }
@@ -160,11 +175,14 @@ function convert(file: SourceFile) {
   }
   for (const m of file.getFullText().matchAll(/import\("([^"]+)"\)/g)) {
     const s = m[1]!
-    if (!s.startsWith(".")) {
+    const entry = s.startsWith("@kaiwen/") ? entryOf(s) : undefined
+    if (!s.startsWith(".") && !entry) {
       external(s)
       continue
     }
-    const target = project.getSourceFileOrThrow(resolve(file.getDirectoryPath(), s).replaceAll("\\", "/"))
+    const target = project.getSourceFileOrThrow(
+      (entry ?? resolve(file.getDirectoryPath(), s)).replaceAll("\\", "/"),
+    )
     edits.push([m.index + 7, m.index + m[0].length - 1, `"${link(target)}"`])
   }
   let content = file.getFullText()

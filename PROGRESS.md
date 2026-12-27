@@ -4,18 +4,18 @@ State of the first version, 27 December 2026. Branch `main`.
 
 ## Done
 
-| Work package | State |
-| --- | --- |
-| Tokens, themes, density, localization | Done |
+| Work package                                                                            | State                                           |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Tokens, themes, density, localization                                                   | Done                                            |
 | Web components from shadcn/ui and ElevenLabs UI, plus own AI, audio and data components | Done, see [coverage](docs/upstream/coverage.md) |
-| Desktop: windows, panels, trees, shortcuts, Tauri and Electron adapters | Done |
-| React Native components, layouts and screens | Done, not run on a device |
-| 71 blocks, 29 layouts, 178 web pages, 21 mobile screens | Done |
-| Semantic registry, actions, inspector | Done |
-| Design linter, CLI, MCP server, source registry, starters | Done |
-| Documentation site, Theme Studio, Performance Lab | Done |
-| Storybook for web and React Native | Done |
-| CI, release files | Written, not run on GitHub yet |
+| Desktop: windows, panels, trees, shortcuts, Tauri and Electron adapters                 | Done                                            |
+| React Native components, layouts and screens                                            | Done, not run on a device                       |
+| 71 blocks, 29 layouts, 178 web pages, 21 mobile screens                                 | Done                                            |
+| Semantic registry, actions, inspector                                                   | Done                                            |
+| Design linter, CLI, MCP server, source registry, starters                               | Done                                            |
+| Documentation site, Theme Studio, Performance Lab                                       | Done                                            |
+| Storybook for web and React Native                                                      | Done                                            |
+| CI, release files                                                                       | Written, not run on GitHub yet                  |
 
 ## Checks
 

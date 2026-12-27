@@ -33,6 +33,6 @@ export default defineConfig({
     { name: "site", testMatch: /(site|studio|lab)\.spec\.ts/ },
     { name: "catalog", testMatch: /catalog\.spec\.ts/ },
     { name: "storybook", testMatch: /storybook\.spec\.ts/, use: { trace: "off" } },
-    { name: "visual", testMatch: /visual\.spec\.ts/ },
+    { name: "visual", testMatch: /visual\.spec\.ts/, use: { trace: "off" } },
   ],
 })

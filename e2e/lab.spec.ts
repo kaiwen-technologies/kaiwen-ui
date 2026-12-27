@@ -10,9 +10,7 @@ test("every benchmark runs and cleans up", async ({ page }) => {
     const lab = (
       window as unknown as {
         kaiwenLab: {
-          run: (
-            o: object,
-          ) => Promise<{
+          run: (o: object) => Promise<{
             results: { id: string; median: number }[]
             frames: { motion: string; frames: number }[]
           }>

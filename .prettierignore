@@ -9,6 +9,7 @@ playwright-report
 test-results
 registry
 generated
+generated.ts
 llms.txt
 docs/upstream/coverage.md
 packages/*/THIRD_PARTY_NOTICES.md
