@@ -1,0 +1,39 @@
+{
+  "name": "@kaiwen/docs",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "vite build",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@kaiwen/ui": "workspace:^",
+    "@kaiwen/ui-cli": "workspace:^",
+    "@kaiwen/ui-core": "workspace:^",
+    "@kaiwen/ui-desktop": "workspace:^",
+    "@kaiwen/ui-examples": "workspace:^",
+    "@kaiwen/ui-inspector": "workspace:^",
+    "@kaiwen/ui-manifest": "workspace:^",
+    "@kaiwen/ui-semantic": "workspace:^",
+    "@kaiwen/ui-templates": "workspace:^",
+    "@kaiwen/ui-tokens": "workspace:^",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sonner": "^2.0.8",
+    "@tanstack/react-table": "^8.21.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -82,7 +82,7 @@ export function ShortcutRecorder({ value, onValueChange, validate, label, classN
       <Button
         variant="outline"
         aria-pressed={recording}
-        aria-label={`${label ?? t("shortcut.record")}${value ? `: ${value}` : ""}`}
+        aria-label={`${label ?? t("shortcut.record")}${value ? `: ${normalizeShortcut(value)}` : ""}`}
         className="min-w-32 justify-center"
         onClick={() => setRecording(true)}
         onBlur={() => setRecording(false)}

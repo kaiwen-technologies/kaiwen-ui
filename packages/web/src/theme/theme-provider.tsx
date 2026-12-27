@@ -120,7 +120,7 @@ export function ThemeProvider({
   const [state, setState] = React.useState(() =>
     readState(store, storageKey, { mode: defaultMode, density: defaultDensity, motion: defaultMotion, contrast: defaultContrast }),
   )
-  const update = React.useCallback((patch: Partial<ThemeState>) => setState((s) => ({ ...s, ...patch })), [])
+  const update = React.useCallback((patch: Partial<ThemeState>) => setState((s) => (Object.entries(patch).every(([k, v]) => s[k as keyof ThemeState] === v) ? s : { ...s, ...patch })), [])
   const first = React.useRef(true)
   React.useEffect(() => {
     if (first.current) first.current = false

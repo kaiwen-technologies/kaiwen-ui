@@ -1,0 +1,10 @@
+name: Idea
+description: Suggest a component, template or change
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: What are you trying to build }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What is missing or awkward today }
+    validations: { required: true }

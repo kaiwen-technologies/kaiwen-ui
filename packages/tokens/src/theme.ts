@@ -125,6 +125,7 @@ const textPairs: [ColorToken, ColorToken, number][] = [
   ["muted-foreground", "muted", 4.5],
   ["subtle-foreground", "background", 4.5],
   ["subtle-foreground", "toolbar", 4.5],
+  ["subtle-foreground", "surface-selected", 4.5],
   ["card-foreground", "card", 4.5],
   ["popover-foreground", "popover", 4.5],
   ["primary-foreground", "primary", 4.5],

@@ -1,6 +1,7 @@
 import { useText } from "@kaiwen/ui-core"
 import { AppHeader, IconButton, ListItem, SafeAreaContainer, SearchBar, SectionList, SegmentedControl, useTheme, type NativeThemeState } from "@kaiwen/ui-native"
 import { mobileTemplates, screens, type MobileTemplateId } from "@kaiwen/ui-native/templates"
+import type { ThemeConfig } from "@kaiwen/ui-tokens"
 import { StatusBar } from "expo-status-bar"
 import { XIcon } from "lucide-react-native"
 import * as React from "react"
@@ -45,5 +46,24 @@ function Catalog() {
 export default function App() {
   if (process.env.EXPO_PUBLIC_STORYBOOK === "true") { const Storybook = require("../.rnstorybook").default as React.ComponentType; return <Storybook /> }
   const id = params.get("screen")
-  return <Providers locale={pick("locale", ["en", "tr", "ar"])} mode={pick("mode", ["light", "dark", "system"])}><StatusBar style="auto" />{id ? <Open id={id} /> : <Catalog />}</Providers>
+  return <Page id={id} />
+}
+interface FrameSettings { theme?: ThemeConfig; mode?: NativeThemeState["mode"]; locale?: string }
+/** The documentation site embeds this app and sends its theme, mode and language. Only the same origin is heard. */
+function useFrameSettings() {
+  const [settings, setSettings] = React.useState<FrameSettings>({})
+  React.useEffect(() => {
+    if (Platform.OS !== "web" || window.parent === window) return
+    const listen = (e: MessageEvent<{ source?: string; type?: string; settings?: FrameSettings }>) => {
+      if (e.origin === window.location.origin && e.source === window.parent && e.data?.source === "kaiwen-docs" && e.data.type === "settings") setSettings(e.data.settings ?? {})
+    }
+    window.addEventListener("message", listen)
+    window.parent.postMessage({ source: "kaiwen-docs", type: "ready" }, window.location.origin)
+    return () => window.removeEventListener("message", listen)
+  }, [])
+  return settings
+}
+function Page({ id }: { id: string | null }) {
+  const frame = useFrameSettings()
+  return <Providers key={frame.locale} locale={frame.locale ?? pick("locale", ["en", "tr", "ar"])} mode={frame.mode ?? pick("mode", ["light", "dark", "system"])} theme={frame.theme}><StatusBar style="auto" />{id ? <Open id={id} /> : <Catalog />}</Providers>
 }

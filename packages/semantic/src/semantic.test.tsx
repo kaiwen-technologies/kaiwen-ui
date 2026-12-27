@@ -23,6 +23,15 @@ describe("nodes", () => {
     expect(store.getRuntimeTree().map((n) => n.id)).toEqual(["b"])
     expect(store.size).toBe(1)
   })
+  it("ignores the late cleanup of a replaced registration", () => {
+    const store = s.createSemanticStore()
+    const old = store.registerNode(node("a"))
+    const off = store.registerNode(node("a"))
+    old()
+    expect(store.size).toBe(1)
+    off()
+    expect(store.size).toBe(0)
+  })
   it("batches notifications, filters them and skips no-op updates", async () => {
     const store = s.createSemanticStore()
     const all = vi.fn()

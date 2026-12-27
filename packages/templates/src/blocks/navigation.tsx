@@ -131,7 +131,7 @@ export function AccountMenu({ account, onSelect, compact }: { account: Account; 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size={compact ? "icon-sm" : "sm"} aria-label={x(["Account menu", "Hesap menüsü"])} className={cn(!compact && "w-full justify-start")}>
+        <Button variant="ghost" size={compact ? "icon-sm" : "sm"} aria-label={compact ? x(["Account menu", "Hesap menüsü"]) : undefined} className={cn(!compact && "w-full justify-start")}>
           <Avatar className="size-5"><AvatarFallback className="text-2xs">{initials(account.name)}</AvatarFallback></Avatar>
           {!compact && <span className="truncate">{account.name}</span>}
         </Button>

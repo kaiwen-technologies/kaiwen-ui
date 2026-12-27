@@ -34,7 +34,7 @@ export function SearchHighlight({ text, query }: { text: string; query?: string 
   const parts: React.ReactNode[] = []
   let from = 0
   for (let at = hay.indexOf(needle); at >= 0; at = hay.indexOf(needle, from)) {
-    parts.push(text.slice(from, at), <mark key={at} className="bg-brand/25 rounded-xs text-inherit">{text.slice(at, at + needle.length)}</mark>)
+    parts.push(text.slice(from, at), <mark key={at} className="bg-brand/25 text-foreground rounded-xs">{text.slice(at, at + needle.length)}</mark>)
     from = at + needle.length
   }
   return <>{parts}{text.slice(from)}</>

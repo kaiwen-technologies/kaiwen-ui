@@ -23,7 +23,7 @@ A key missing in one language falls back to the base language, then to English. 
 
 ## Right to left
 
-`LocaleProvider` knows the direction. Set it on the document with `dir`, and pass it to `DirectionProvider` for menus and popovers. Components use logical classes such as `ms-2` and `start-0`. The `logical-direction` rule converts physical ones.
+`LocaleProvider` knows the direction. Put `DocumentLocale` inside it, around the app: it sets `lang` and `dir` on the document and gives menus and popovers the same direction. Use `DirectionProvider` for a part of the page only. Components use logical classes such as `ms-2` and `start-0`. The `logical-direction` rule converts physical ones.
 
 ## React Native
 

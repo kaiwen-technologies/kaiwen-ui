@@ -84,14 +84,18 @@ export function SidebarSection({ title, actions, defaultOpen = true, children, c
   )
 }
 export interface SidebarItemProps extends React.ComponentProps<"button"> {
+  /** Renders a link instead of a button. */
+  href?: string
   icon?: React.ReactNode
   active?: boolean
   trailing?: React.ReactNode
 }
-export function SidebarItem({ icon, active, trailing, className, children, ...props }: SidebarItemProps) {
+export function SidebarItem({ icon, active, trailing, href, className, children, ...props }: SidebarItemProps) {
+  // Both elements take the same attributes here; only the tag differs.
+  const Tag = (href === undefined ? "button" : "a") as "button"
   return (
-    <button
-      type="button"
+    <Tag
+      {...(href === undefined ? { type: "button" as const } : { href })}
       data-slot="sidebar-item"
       aria-current={active ? "page" : undefined}
       className={cn("hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-surface-selected aria-[current=page]:text-foreground focus-visible:ring-ring flex h-(--k-sidebar-row) w-full min-w-0 items-center gap-2 rounded-md px-2 text-start text-sm outline-none focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0", className)}
@@ -100,7 +104,7 @@ export function SidebarItem({ icon, active, trailing, className, children, ...pr
       {icon}
       <span className="min-w-0 flex-1 truncate">{children}</span>
       {trailing && <span className="text-subtle-foreground shrink-0 text-xs tabular-nums">{trailing}</span>}
-    </button>
+    </Tag>
   )
 }
 

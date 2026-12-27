@@ -1,9 +1,9 @@
 "use client"
 
-import { cn, IconButton, ResizableHandle, Sheet, SheetContent, SheetHeader, SheetTitle, SidebarInset, SidebarProvider, SidebarTrigger, Text, useIsMobile } from "@kaiwen/ui"
+import { cn, IconButton, ResizableHandle, ResizablePanelGroup, Sheet, SheetContent, SheetHeader, SheetTitle, SidebarInset, SidebarProvider, SidebarTrigger, Text, useIsMobile } from "@kaiwen/ui"
 import { useT, type PreferenceStorage } from "@kaiwen/ui-core"
 import {
-  ActivityBar, BottomPanel, DockPanel, ResizablePanel, SplitPane, StatusBar, useWorkspaceLayout, WindowControls, WindowFrame, WindowTitlebar, WorkspaceTabs,
+  ActivityBar, BottomPanel, DockPanel, ResizablePanel, StatusBar, useWorkspaceLayout, WindowControls, WindowFrame, WindowTitlebar, WorkspaceTabs,
   type ActivityItem, type WorkspaceTabsProps,
 } from "@kaiwen/ui-desktop"
 import { ArrowLeftIcon, PanelBottomIcon, PanelLeftIcon, PanelRightIcon } from "lucide-react"
@@ -106,14 +106,14 @@ export const TerminalWorkspace = (p: Preset<"bottom">) => <WorkspaceShell open={
 export function MultiPanelWorkspace({ panes, ...p }: Omit<WorkspaceShellProps, "children"> & { panes: { id: string; content: Slot; minSize?: string }[] }) {
   return (
     <WorkspaceShell {...p}>
-      <SplitPane>
+      <ResizablePanelGroup orientation="horizontal">
         {panes.map((pane, i) => (
           <React.Fragment key={pane.id}>
             {i > 0 && <ResizableHandle />}
             <ResizablePanel id={pane.id} minSize={pane.minSize ?? "15%"}><div className="size-full overflow-auto">{pane.content}</div></ResizablePanel>
           </React.Fragment>
         ))}
-      </SplitPane>
+      </ResizablePanelGroup>
     </WorkspaceShell>
   )
 }

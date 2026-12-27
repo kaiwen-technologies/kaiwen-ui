@@ -29,6 +29,7 @@ useSemanticAction({
 ## Rules
 
 - Ids are stable and yours: `document.save`, not a generated value. Several mounted copies may share an id; `instanceId` tells them apart.
+- Several React roots can share one store. Give each `createRoot` its own `identifierPrefix`, because React numbers instances per root.
 - Metadata is plain JSON. Keys that look private, such as `password`, `token` or `value`, are dropped. Field contents, message text and audio are never collected.
 - `getApplicationTree()` contains registered pages even when they are closed. `getRuntimeTree()` contains what is mounted now.
 

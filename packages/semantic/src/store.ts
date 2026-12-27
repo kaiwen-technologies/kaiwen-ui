@@ -131,8 +131,12 @@ export function createSemanticStore(options: SemanticStoreOptions = {}) {
     })
   }
 
+  /** Latest registration per instance, so a late cleanup cannot remove its successor. */
+  const owners = new Map<string, symbol>()
   function registerNode(input: SemanticNodeInput) {
     const node = build(input)
+    const owner = Symbol()
+    owners.set(node.instanceId, owner)
     const previous = nodes.get(node.instanceId)
     if (previous) {
       emit({ type: "duplicate", kind: "node", id: node.id })
@@ -141,12 +145,13 @@ export function createSemanticStore(options: SemanticStoreOptions = {}) {
     nodes.set(node.instanceId, node)
     indexNode(node, "add")
     emit({ type: "node.registered", nodeId: node.id, instanceId: node.instanceId })
-    return () => unregisterNode(node.instanceId)
+    return () => { if (owners.get(node.instanceId) === owner) unregisterNode(node.instanceId) }
   }
   function unregisterNode(instanceId: string) {
     const node = nodes.get(instanceId)
     if (!node) return
     nodes.delete(instanceId)
+    owners.delete(instanceId)
     indexNode(node, "remove")
     emit({ type: "node.removed", nodeId: node.id, instanceId })
     if (focused === instanceId) reportFocus(null)

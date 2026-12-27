@@ -43,10 +43,10 @@ export function AudioPlaybackPanel({ track, onPrevious, onNext, className }: { t
     <section aria-label={track.title} className={cn("rounded-lg border p-4", className)}>
       <div className="mb-3"><p className="truncate text-sm font-medium">{track.title}</p>{track.detail && <p className="text-muted-foreground truncate text-xs">{track.detail}</p>}</div>
       <WaveformPanel levels={track.levels} progress={p.time / track.duration} height={56} />
-      <AudioTimeline duration={track.duration} value={p.time} onValueChange={p.seek} className="mt-2" />
-      <div className="mt-2 flex flex-wrap items-center gap-2">
+      <AudioTimeline duration={track.duration} value={p.time} onValueChange={p.seek} className="mt-3" />
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <PlaybackControls playing={p.playing} onPlayingChange={p.setPlaying} onPrevious={onPrevious} onNext={onNext} />
-        <Button variant="ghost" size="sm" className="tabular-nums" aria-label={x(["Playback speed", "Oynatma hızı"])} onClick={() => p.setSpeed(p.speed >= 2 ? 0.75 : p.speed + 0.25)}>{p.speed}×</Button>
+        <Button variant="ghost" size="sm" className="tabular-nums" aria-label={x([`Playback speed ${p.speed}×`, `Oynatma hızı ${p.speed}×`])} onClick={() => p.setSpeed(p.speed >= 2 ? 0.75 : p.speed + 0.25)}>{p.speed}×</Button>
         <VolumeControl className="ms-auto" value={volume} onValueChange={setVolume} muted={muted} onMutedChange={setMuted} />
       </div>
     </section>

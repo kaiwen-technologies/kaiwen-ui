@@ -7629,6 +7629,7 @@
     "desktop"
    ],
    "dependencies": [
+    "@kaiwen/ui-core",
     "radix-ui"
    ],
    "file": "packages/web/src/ui/direction.tsx",
@@ -7640,6 +7641,7 @@
    "description": "Sets reading direction for primitives.",
    "exports": [
     "DirectionProvider",
+    "DocumentLocale",
     "useDirection"
    ],
    "props": [
@@ -7650,12 +7652,14 @@
     }
    ],
    "variants": {},
-   "uses": [],
+   "uses": [
+    "use-locale"
+   ],
    "tokens": [],
    "install": "pnpm add @kaiwen/ui",
    "usage": "import { DirectionProvider, Switch } from \"@kaiwen/ui\"\n\nexport const DirectionExample = () => (\n  <DirectionProvider dir=\"rtl\"><div dir=\"rtl\" className=\"flex items-center gap-2\"><Switch aria-label=\"إشعارات\" defaultChecked /><span className=\"text-sm\">إشعارات</span></div></DirectionProvider>\n)",
    "accessibility": [],
-   "localized": false,
+   "localized": true,
    "source": {
     "id": "shadcn",
     "component": "direction",
@@ -12860,7 +12864,6 @@
    "variants": {},
    "uses": [
     "resizable",
-    "split-pane",
     "workspace-shell"
    ],
    "tokens": [],
@@ -23090,6 +23093,7 @@
     "desktop"
    ],
    "dependencies": [
+    "@kaiwen/ui-core",
     "react-resizable-panels"
    ],
    "file": "packages/web/src/ui/resizable.tsx",
@@ -23118,7 +23122,8 @@
    ],
    "variants": {},
    "uses": [
-    "cn"
+    "cn",
+    "use-t"
    ],
    "tokens": [
     "border",
@@ -23127,7 +23132,7 @@
    "install": "pnpm add @kaiwen/ui",
    "usage": "import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from \"@kaiwen/ui\"\n\nexport const ResizableExample = () => (\n  <ResizablePanelGroup orientation=\"horizontal\" className=\"h-32 max-w-md rounded-md border\">\n    <ResizablePanel defaultSize=\"35%\" className=\"p-2 text-sm\">Files</ResizablePanel>\n    <ResizableHandle aria-label=\"Resize files\" />\n    <ResizablePanel className=\"p-2 text-sm\">Editor</ResizablePanel>\n  </ResizablePanelGroup>\n)",
    "accessibility": [],
-   "localized": false,
+   "localized": true,
    "source": {
     "id": "shadcn",
     "component": "resizable",
@@ -23874,7 +23879,8 @@
     "use-locale"
    ],
    "tokens": [
-    "brand"
+    "brand",
+    "foreground"
    ],
    "install": "pnpm add @kaiwen/ui-desktop",
    "usage": "import { SearchHighlight } from \"@kaiwen/ui-desktop\"\n\nexport const SearchHighlightExample = () => <p className=\"text-sm\"><SearchHighlight text=\"Release checklist\" query=\"check\" /></p>",
@@ -25530,6 +25536,7 @@
    "uses": [
     "button",
     "cn",
+    "normalize-shortcut",
     "shortcut",
     "shortcut-from-event",
     "use-t"
@@ -25854,6 +25861,12 @@
     "SidebarItem"
    ],
    "props": [
+    {
+     "name": "href",
+     "type": "string",
+     "optional": true,
+     "description": "Renders a link instead of a button."
+    },
     {
      "name": "icon",
      "type": "ReactNode",
@@ -26626,7 +26639,7 @@
    ],
    "tokens": [],
    "install": "pnpm add @kaiwen/ui-desktop",
-   "usage": "import { SplitPane } from \"@kaiwen/ui-desktop\"\nimport { ResizableHandle, ResizablePanel } from \"@kaiwen/ui\"\n\nexport const SplitPaneExample = () => <SplitPane className=\"h-32 rounded-md border\"><ResizablePanel className=\"p-3 text-sm\">Source</ResizablePanel><ResizableHandle aria-label=\"Resize source\" /><ResizablePanel className=\"p-3 text-sm\">Preview</ResizablePanel></SplitPane>",
+   "usage": "import { SplitPane } from \"@kaiwen/ui-desktop\"\n\nexport const SplitPaneExample = () => <SplitPane className=\"h-32 rounded-md border\"><p className=\"p-3 text-sm\">Source</p><p className=\"p-3 text-sm\">Preview</p></SplitPane>",
    "accessibility": [],
    "localized": false,
    "source": {
@@ -41183,7 +41196,8 @@
     "input",
     "muted",
     "radius-md",
-    "ring"
+    "ring",
+    "surface-selected"
    ],
    "install": "pnpm add @kaiwen/ui",
    "usage": "import { BoldIcon } from \"lucide-react\"\nimport { Toggle } from \"@kaiwen/ui\"\n\nexport const ToggleExample = () => <Toggle aria-label=\"Bold\"><BoldIcon /></Toggle>",

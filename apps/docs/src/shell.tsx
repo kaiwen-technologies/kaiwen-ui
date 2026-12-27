@@ -1,0 +1,101 @@
+import {
+  Button, DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger, IconButton, Sheet, SheetContent, SheetHeader, SheetTitle, useTheme,
+} from "@kaiwen/ui"
+import { useLocale, useText, type L } from "@kaiwen/ui-core"
+import { CommandPalette, Shortcut, SidebarItem, SidebarSection, type PaletteCommand } from "@kaiwen/ui-desktop"
+import { foundations } from "@kaiwen/ui-examples"
+import type { Density, ThemeModePreference } from "@kaiwen/ui-tokens"
+import { MenuIcon, SearchIcon, Settings2Icon } from "lucide-react"
+import * as React from "react"
+import { catalog, guides, pathOf, templates } from "./catalog.ts"
+import { href, navigate } from "./router.ts"
+
+const modes: [ThemeModePreference, L][] = [["light", ["Light", "Açık"]], ["dark", ["Dark", "Koyu"]], ["system", ["System", "Sistem"]]]
+const densities: [Density, L][] = [["compact", ["Compact", "Sıkışık"]], ["comfortable", ["Comfortable", "Rahat"]], ["touch", ["Touch", "Dokunmatik"]]]
+const locales = [["en", "English"], ["tr", "Türkçe"], ["ar", "العربية"]]
+
+function Navigation({ path }: { path: string }) {
+  const x = useText()
+  const item = (to: string, label: string) => <SidebarItem key={to} href={href(to)} active={path === to}>{label}</SidebarItem>
+  return (
+    <nav aria-label={x(["Documentation", "Belgeler"])} className="px-2 pb-6">
+      <div className="py-2">
+        {item("/studio", x(["Theme Studio", "Tema Stüdyosu"]))}
+        {item("/performance", x(["Performance Lab", "Performans Laboratuvarı"]))}
+        {item("/templates", x(["Templates", "Şablonlar"]))}
+        {item("/components", x(["All components", "Tüm bileşenler"]))}
+        {item("/api", x(["API reference", "API başvurusu"]))}
+      </div>
+      <SidebarSection title={x(["Guides", "Kılavuzlar"])}>{guides.map((g) => item(`/docs/${g.id}`, g.title))}</SidebarSection>
+      <SidebarSection title={x(["Foundations", "Temeller"])}>{foundations.map((f) => item(`/foundations/${f.id}`, x(f.title)))}</SidebarSection>
+      {catalog.map((g) => {
+        const open = g.items.some((i) => pathOf(i) === path)
+        // The key reopens the section when a search result leads into it.
+        return <SidebarSection key={`${g.id}${open}`} title={x(g.title)} defaultOpen={open}>{g.items.map((i) => item(pathOf(i), i.name))}</SidebarSection>
+      })}
+    </nav>
+  )
+}
+function DisplayMenu() {
+  const x = useText()
+  const theme = useTheme()
+  const { locale, setLocale } = useLocale()
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild><IconButton label={x(["Display settings", "Görünüm ayarları"])}><Settings2Icon /></IconButton></DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuLabel>{x(["Theme", "Tema"])}</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={theme.mode} onValueChange={(v) => theme.setMode(v as ThemeModePreference)}>{modes.map(([id, l]) => <DropdownMenuRadioItem key={id} value={id}>{x(l)}</DropdownMenuRadioItem>)}</DropdownMenuRadioGroup>
+        <DropdownMenuLabel>{x(["Density", "Yoğunluk"])}</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={theme.density} onValueChange={(v) => theme.setDensity(v as Density)}>{densities.map(([id, l]) => <DropdownMenuRadioItem key={id} value={id}>{x(l)}</DropdownMenuRadioItem>)}</DropdownMenuRadioGroup>
+        <DropdownMenuLabel>{x(["Language", "Dil"])}</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={locale} onValueChange={setLocale}>{locales.map(([id, l]) => <DropdownMenuRadioItem key={id} value={id}>{l}</DropdownMenuRadioItem>)}</DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+export function Shell({ path, children }: { path: string; children: React.ReactNode }) {
+  const x = useText()
+  const [search, setSearch] = React.useState(false)
+  const [menu, setMenu] = React.useState(false)
+  const main = React.useRef<HTMLElement>(null)
+  const [last, setLast] = React.useState(path)
+  if (last !== path) { setLast(path); setMenu(false) }
+  React.useEffect(() => { main.current?.scrollTo(0, 0) }, [path])
+  const commands = React.useMemo<PaletteCommand[]>(() => {
+    const to = (id: string, label: string, group: string, keywords: string[] = []): PaletteCommand => ({ id, label, group, keywords, run: () => navigate(id) })
+    return [
+      ...guides.map((g) => to(`/docs/${g.id}`, g.title, x(["Guides", "Kılavuzlar"]))),
+      ...foundations.map((f) => to(`/foundations/${f.id}`, x(f.title), x(["Foundations", "Temeller"]))),
+      to("/studio", x(["Theme Studio", "Tema Stüdyosu"]), x(["Tools", "Araçlar"])),
+      to("/performance", x(["Performance Lab", "Performans Laboratuvarı"]), x(["Tools", "Araçlar"])),
+      ...catalog.flatMap((g) => g.items.map((i) => to(pathOf(i), i.name, x(g.title), [i.id, ...i.exports]))),
+      ...templates.map((i) => to(pathOf(i), x([i.name, i.titleTr ?? i.name]), x(["Templates", "Şablonlar"]), [i.id])),
+    ]
+  }, [x])
+  const wide = path === "/studio"
+  return (
+    <div className="bg-background text-foreground flex h-full flex-col text-sm">
+      <a href="#content" className="bg-background focus-visible:ring-ring sr-only z-50 rounded-md px-3 py-1.5 focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus-visible:ring-2">{x(["Skip to content", "İçeriğe geç"])}</a>
+      <header className="bg-toolbar flex h-10 shrink-0 items-center gap-2 border-b px-2">
+        <IconButton label={x(["Open navigation", "Gezinmeyi aç"])} className={wide ? "" : "md:hidden"} onClick={() => setMenu(true)}><MenuIcon /></IconButton>
+        <a href={href("/")} className="focus-visible:ring-ring rounded-sm px-1.5 font-semibold outline-none focus-visible:ring-2">Kaiwen UI</a>
+        <Button variant="outline" size="sm" className="text-muted-foreground ms-auto w-9 justify-start px-2 font-normal sm:w-64" onClick={() => setSearch(true)} aria-label={x(["Search the documentation", "Belgelerde ara"])}>
+          <SearchIcon /><span className="hidden flex-1 text-start sm:inline">{x(["Search", "Ara"])}</span><Shortcut keys="mod+k" className="hidden sm:inline-flex" />
+        </Button>
+        <DisplayMenu />
+      </header>
+      <div className="flex min-h-0 flex-1">
+        {!wide && <aside className="bg-sidebar hidden w-60 shrink-0 overflow-y-auto border-e md:block"><Navigation path={path} /></aside>}
+        <main ref={main} id="content" tabIndex={0} className="focus-visible:ring-ring min-w-0 flex-1 overflow-auto outline-none focus-visible:ring-2 focus-visible:ring-inset">{children}</main>
+      </div>
+      <Sheet open={menu} onOpenChange={setMenu}>
+        <SheetContent side="left" className="w-72 gap-0 overflow-y-auto p-0" aria-describedby={undefined}>
+          <SheetHeader className="sr-only"><SheetTitle>{x(["Navigation", "Gezinme"])}</SheetTitle></SheetHeader>
+          <Navigation path={path} />
+        </SheetContent>
+      </Sheet>
+      <CommandPalette commands={commands} open={search} onOpenChange={setSearch} shortcut="mod+k" placeholder={x(["Search components, templates and guides", "Bileşen, şablon ve kılavuz ara"])} />
+    </div>
+  )
+}
