@@ -220,7 +220,10 @@ export function createSemanticStore(options: SemanticStoreOptions = {}) {
     if (stack.length) emit({ type: "duplicate", kind, id: item.id })
     map.set(item.id, [...stack, item])
     return () => {
-      const rest = (map.get(item.id) ?? []).filter((x) => x !== item)
+      const rest = [...(map.get(item.id) ?? [])]
+      // One entry only: the same object can be registered twice.
+      const at = rest.lastIndexOf(item)
+      if (at >= 0) rest.splice(at, 1)
       if (rest.length) map.set(item.id, rest)
       else map.delete(item.id)
     }
@@ -232,8 +235,11 @@ export function createSemanticStore(options: SemanticStoreOptions = {}) {
     return () => {
       if (done) return
       done = true
+      const before = pages.get(page.id)?.at(-1)
       off()
-      if (!pages.has(page.id)) emit({ type: "page.unregistered", pageId: page.id })
+      const after = pages.get(page.id)?.at(-1)
+      // An earlier registration that comes back into effect is a change too.
+      if (before !== after) emit({ type: after ? "page.registered" : "page.unregistered", pageId: page.id })
     }
   }
   function registerAction<P, R>(action: ActionRegistration<P, R>) {
@@ -243,8 +249,12 @@ export function createSemanticStore(options: SemanticStoreOptions = {}) {
     return () => {
       if (done) return
       done = true
+      const before = actions.get(action.id)?.at(-1)
       off()
-      if (!actions.has(action.id)) emit({ type: "action.unregistered", actionId: action.id })
+      const after = actions.get(action.id)?.at(-1)
+      // An earlier registration that comes back into effect is a change too.
+      if (before !== after)
+        emit({ type: after ? "action.registered" : "action.unregistered", actionId: action.id })
     }
   }
   /** Marks a page as mounted and current. Nested pages stack; the innermost is the active one. */
@@ -285,11 +295,14 @@ export function createSemanticStore(options: SemanticStoreOptions = {}) {
     for (const p of all) {
       let parent = p.parentId ? byId.get(p.parentId) : undefined
       // A cycle would make the page unreachable; show it at the root instead.
-      for (let a = parent; a; a = a.parentId ? byId.get(a.parentId) : undefined)
+      const seen = new Set<ApplicationTreeNode>()
+      for (let a = parent; a && !seen.has(a); a = a.parentId ? byId.get(a.parentId) : undefined) {
         if (a === p) {
           parent = undefined
           break
         }
+        seen.add(a)
+      }
       ;(parent?.children ?? tree).push(p)
     }
     const sort = (list: ApplicationTreeNode[]) => {

@@ -434,6 +434,42 @@ describe("react", () => {
     expect(store.getFocused()).toBeNull()
     off()
   })
+  it("builds the application tree when a page descends from a cycle", () => {
+    const store = s.createSemanticStore()
+    store.registerPage({ id: "x", title: "X", parentId: "y" })
+    store.registerPage({ id: "y", title: "Y", parentId: "x" })
+    store.registerPage({ id: "child", title: "Child", parentId: "x" })
+    const tree = store.getApplicationTree()
+    expect(tree.map((p) => p.id)).toEqual(["x", "y"])
+    expect(tree[0]!.children.map((p) => p.id)).toEqual(["child"])
+  })
+  it("reports the registration that comes back into effect", async () => {
+    const store = s.createSemanticStore()
+    const offPage = store.registerPage({ id: "home", title: "First" })
+    const offShadow = store.registerPage({ id: "home", title: "Second" })
+    const action = (label: string) => ({ id: "save", label, execute: () => {} })
+    store.registerAction(action("First"))
+    const offAction = store.registerAction(action("Second"))
+    expect(store.getApplicationTree()[0]!.title).toBe("Second")
+    const events: string[] = []
+    await Promise.resolve()
+    store.subscribe((batch) => events.push(...batch.map((e) => e.type)))
+    offShadow()
+    expect(store.getApplicationTree()[0]!.title).toBe("First")
+    offAction()
+    expect(store.findActions({})[0]!.label).toBe("First")
+    offPage()
+    await Promise.resolve()
+    expect(events).toEqual(["page.registered", "action.registered", "page.unregistered"])
+  })
+  it("keeps a page that was registered twice as the same object", () => {
+    const store = s.createSemanticStore()
+    const page = { id: "home", title: "Home" }
+    const off = store.registerPage(page)
+    store.registerPage(page)
+    off()
+    expect(store.getPage("home")).toBeDefined()
+  })
   it("follows native navigation state", () => {
     const store = s.createSemanticStore()
     let route = "home"

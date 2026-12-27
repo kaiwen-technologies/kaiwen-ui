@@ -90,6 +90,9 @@ function readState(storage: PreferenceStorage | undefined, key: string, defaults
   }
 }
 
+/** The variables written to each element, so that the app's own inline variables are left alone. */
+const applied = new WeakMap<HTMLElement, string[]>()
+
 /** Mirrors resolved settings onto an element. Exported so detached windows can reuse it for their document. */
 export function applyTheme(
   element: HTMLElement,
@@ -107,9 +110,9 @@ export function applyTheme(
   element.dataset.motion = settings.motion
   element.dataset.contrast = settings.contrast
   const vars = settings.theme === defaultTheme ? {} : themeVars(resolveTheme(settings.theme, settings))
-  for (const name of [...element.style])
-    if (name.startsWith("--") && !(name in vars)) element.style.removeProperty(name)
+  for (const name of applied.get(element) ?? []) if (!(name in vars)) element.style.removeProperty(name)
   for (const [k, v] of Object.entries(vars)) element.style.setProperty(k, v)
+  applied.set(element, Object.keys(vars))
 }
 
 export interface ThemeProviderProps {

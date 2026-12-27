@@ -62,6 +62,20 @@ describe("theme", () => {
     )
     screen.getByText("light")
   })
+  it("leaves the app's own inline variables alone", () => {
+    const root = document.documentElement
+    root.style.setProperty("--app-header", "40px")
+    const { rerender } = render(
+      <ui.ThemeProvider storage={null} theme={{ schemaVersion: 1, name: "x", radiusScale: 2 }}>
+        x
+      </ui.ThemeProvider>,
+    )
+    const themed = [...root.style].filter((n) => n.startsWith("--") && n !== "--app-header")
+    expect(themed.length).toBeGreaterThan(0)
+    rerender(<ui.ThemeProvider storage={null}>x</ui.ThemeProvider>)
+    expect([...root.style].filter((n) => n.startsWith("--"))).toEqual(["--app-header"])
+    root.style.removeProperty("--app-header")
+  })
   it("applies a custom theme and removes it again", () => {
     const { rerender } = render(
       <ui.ThemeProvider storage={null} theme={{ schemaVersion: 1, name: "x", radiusScale: 2 }}>
