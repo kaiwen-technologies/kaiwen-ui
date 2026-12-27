@@ -1,0 +1,45 @@
+{
+  "name": "@kaiwen/ui-design-lint",
+  "version": "0.1.0",
+  "description": "ESLint plugin and presets enforcing the Kaiwen UI design system.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaiwen-technologies/kaiwen-ui.git",
+    "directory": "packages/design-lint"
+  },
+  "keywords": [
+    "kaiwen-ui",
+    "design-system",
+    "react",
+    "components"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.*"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@types/node": "^22.16.0"
+  }
+}

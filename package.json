@@ -1,0 +1,44 @@
+{
+  "name": "kaiwen-ui",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:kaiwen-technologies/kaiwen-ui",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "turbo run build --filter=./packages/*",
+    "typecheck": "turbo run typecheck",
+    "test": "vitest run",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "catalog:",
+    "@testing-library/user-event": "catalog:",
+    "@types/node": "^22.20.8",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "axe-core": "catalog:",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "jsdom": "catalog:",
+    "prettier": "^3.10.3",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "shadcn": "^4.24.1",
+    "ts-morph": "^29.1.1",
+    "tsx": "^4.23.16",
+    "turbo": "^2.11.17",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "catalog:"
+  }
+}
