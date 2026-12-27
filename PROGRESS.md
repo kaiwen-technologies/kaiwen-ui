@@ -19,7 +19,24 @@ State of the first version, 27 December 2026. Branch `main`.
 
 ## Checks
 
-VALIDATION
+Run on Windows 11 with Node 22.16 on 27 December 2026, on the state this file was committed with.
+
+| Check                                                                                                      | Result                                     |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Types (16 projects), ESLint without warnings, Prettier, generated files                                    | Pass                                       |
+| Unit and component tests (Vitest)                                                                          | 728 of 728                                 |
+| React Native tests (Jest)                                                                                  | 35 of 35                                   |
+| Every web page and example, 21 mobile screens in Chromium: errors, axe in light and dark, width of a phone | 485 of 485                                 |
+| Site, Theme Studio, Performance Lab                                                                        | 26 of 26                                   |
+| Web Storybook: every item once, plus state and keyboard stories, with axe                                  | 581 of 581                                 |
+| React Native Storybook, web build                                                                          | 115 of 115 stories open                    |
+| Visual comparison of two drawings of the same state                                                        | 926 of 926 equal                           |
+| Starters from packed files: install, types, lint, doctor, build                                            | web, Tauri, Electron, Expo                 |
+| Source registry with the shadcn CLI in empty projects                                                      | web single, all page families, mobile      |
+| Bundle sizes                                                                                               | 367 imports, none past its limit           |
+| Upstream                                                                                                   | No differences, no item without a decision |
+
+The axe rule `label-content-name-mismatch` is experimental and turned off, and `aria-hidden-focus` is off in two stories with an open menu.
 
 ## Known gaps
 

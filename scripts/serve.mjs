@@ -25,6 +25,7 @@ createServer((req, res) => {
     if (extname(path)) return res.writeHead(404).end()
     file = join(root, "index.html")
   }
+  if (!existsSync(file)) return res.writeHead(404).end()
   res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" })
   createReadStream(file).pipe(res)
 }).listen(Number(port), "127.0.0.1", () => console.log(`Serving ${folder} on http://localhost:${port}`))
