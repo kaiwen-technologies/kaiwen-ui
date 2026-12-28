@@ -19,7 +19,7 @@
     "@kaiwen/ui-semantic": "workspace:^",
     "@kaiwen/ui-templates": "workspace:^",
     "@kaiwen/ui-tokens": "workspace:^",
-    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-table": "^9.3.7",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
