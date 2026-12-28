@@ -2,6 +2,7 @@
   "name": "@kaiwen-ui/core",
   "version": "0.1.0",
   "description": "Shared localization, formatting and platform-independent state for Kaiwen UI.",
+  "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",
   "type": "module",
   "repository": {

@@ -1,7 +1,8 @@
 {
   "name": "@kaiwen-ui/manifest",
   "version": "0.1.0",
-  "description": "Component Intelligence: the generated catalog of Kaiwen UI.",
+  "description": "The catalog of Kaiwen UI as data: components, props, examples and guides.",
+  "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",
   "type": "module",
   "repository": {

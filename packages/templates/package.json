@@ -2,6 +2,7 @@
   "name": "@kaiwen-ui/templates",
   "version": "0.1.0",
   "description": "Blocks, layouts and page templates composed from Kaiwen UI.",
+  "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",
   "type": "module",
   "repository": {
