@@ -14654,7 +14654,7 @@
      "name": "leading",
      "type": "ReactNode",
      "optional": true,
-     "description": "Attachment or voice controls placed before the input."
+     "description": "Attachment or voice controls, in a row under the text."
     },
     {
      "name": "placeholder",
@@ -20614,6 +20614,13 @@
      "name": "onError",
      "type": "((error: Error) => void)",
      "optional": true
+    },
+    {
+     "name": "variant",
+     "type": "\"outline\" | \"ghost\"",
+     "optional": true,
+     "default": "\"outline\"",
+     "description": "\"ghost\" fits next to other icon buttons, such as in a ChatComposer."
     }
    ],
    "variants": {},

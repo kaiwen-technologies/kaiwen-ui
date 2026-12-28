@@ -1,8 +1,8 @@
 # Release
 
-Nothing is published automatically. The first release needs an owner of the `@kaiwen` scope on npm.
+Nothing is published automatically. The packages are not on npm yet.
 
-> On 2026-12-28 the package names were free, but npm answered that the scope `@kaiwen` exists and has no public packages. If it does not belong to us, choose another scope before the first release. `@kaiwen-ui` and `@kaiwen-technologies` had no owner on that day.
+> The scope `@kaiwen` already exists on npm (checked on 2026-12-28). Unless it belongs to us, the packages need another scope before the first release.
 
 The first release is 0.1.0, the version the packages already have: skip steps 1 and 2.
 
@@ -11,10 +11,16 @@ The first release is 0.1.0, the version the packages already have: skip steps 1 
 3. `pnpm generate && pnpm registry`, then the checks in [CONTRIBUTING](../CONTRIBUTING.md).
 4. `pnpm pack:all` builds the packages and writes the exact files into `.packs`.
 5. `node scripts/test-starters.mjs` and `node scripts/test-registry.mjs` install those files in new projects.
-6. `pnpm -r publish --access public` after signing in to npm. It skips private packages.
+6. Start the **Release** workflow on `main` with "publish" checked. It runs the tests, builds the files and publishes the versions npm does not have yet. Without "publish" it only keeps the files as an artifact.
 7. Tag the commit `v<version>` and create a GitHub release.
 
-The **Release files** workflow runs step 4 on GitHub and keeps the tarballs as an artifact.
+### Set-up on npm, once
+
+The workflow uses npm trusted publishing: npm accepts it because of where it runs, and no token is stored in GitHub.
+
+1. npm lets you choose a trusted publisher only for a package that exists. Publish the first version by hand, signed in with two-factor authentication: `pnpm pack:all`, then `npm publish <file> --access public` for each file in `.packs`.
+2. For each package, add a trusted publisher on npmjs.com: GitHub Actions, `kaiwen-technologies/kaiwen-ui`, workflow `release.yml`, environment `npm`, and allow `npm publish`. `npm trust github` does the same from the terminal with npm 11.15 or later.
+3. Then choose "Require two-factor authentication and disallow tokens" in the publishing access of each package.
 
 ## The site
 
@@ -28,4 +34,3 @@ The **Release files** workflow runs step 4 on GitHub and keeps the tarballs as a
 ## Before the first release
 
 - The CLI, the starters and the documentation say that the packages are not on npm yet. Search for `not on npm` and remove those notes.
-- Decide whether to publish from GitHub with npm trusted publishing instead of a personal login.

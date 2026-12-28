@@ -120,7 +120,7 @@ export interface ChatComposerProps extends ViewProps {
   /** When set, the send button turns into a stop button. */
   onStop?: () => void
   running?: boolean
-  /** Attachment or voice controls placed before the input. */
+  /** Attachment or voice controls, in a row under the text. */
   leading?: React.ReactNode
   placeholder?: string
 }
@@ -138,40 +138,46 @@ export function ChatComposer({
   const t = useT()
   const text = value.trim()
   return (
-    <View
-      className={cn(
-        "flex-row items-end gap-1 border-t border-separator bg-background px-2 py-1.5",
-        className,
-      )}
-      {...props}
-    >
-      {leading}
-      <TextInput
-        multiline
-        value={value}
-        onChangeText={onValueChange}
-        placeholder={placeholder ?? t("chat.placeholder")}
-        aria-label={t("chat.message")}
-        className="max-h-36 min-h-(--k-control) flex-1 rounded-lg border border-input bg-background px-3 py-2.5 text-base text-foreground web:resize-none web:outline-none web:focus-visible:border-ring placeholder:text-muted-foreground"
-      />
-      {running && onStop ? (
-        <IconButton
-          icon={SquareIcon}
-          label={t("chat.stop")}
-          onPress={onStop}
-          className="bg-primary active:bg-primary/90"
-          iconClassName="text-primary-foreground"
+    <View className={cn("border-t border-separator bg-background p-2", className)} {...props}>
+      <View
+        className={cn(
+          "rounded-xl border border-input bg-background web:focus-within:border-ring",
+          !leading && "flex-row items-end",
+        )}
+      >
+        <TextInput
+          multiline
+          value={value}
+          onChangeText={onValueChange}
+          placeholder={placeholder ?? t("chat.placeholder")}
+          aria-label={t("chat.message")}
+          className={cn(
+            "max-h-36 min-h-(--k-control) px-3 pb-1 pt-2.5 text-base text-foreground web:resize-none web:outline-none placeholder:text-muted-foreground",
+            !leading && "flex-1 pb-2.5",
+          )}
         />
-      ) : (
-        <IconButton
-          icon={ArrowUpIcon}
-          label={t("chat.send")}
-          disabled={!text || running}
-          onPress={() => onSend(text)}
-          className="bg-primary active:bg-primary/90"
-          iconClassName="text-primary-foreground"
-        />
-      )}
+        <View className="flex-row items-center gap-1 p-1">
+          {leading && <View className="min-w-0 flex-1 flex-row items-center">{leading}</View>}
+          {running && onStop ? (
+            <IconButton
+              icon={SquareIcon}
+              label={t("chat.stop")}
+              onPress={onStop}
+              className="rounded-lg bg-primary active:bg-primary/90"
+              iconClassName="text-primary-foreground"
+            />
+          ) : (
+            <IconButton
+              icon={ArrowUpIcon}
+              label={t("chat.send")}
+              disabled={!text || running}
+              onPress={() => onSend(text)}
+              className="rounded-lg bg-primary active:bg-primary/90"
+              iconClassName="text-primary-foreground"
+            />
+          )}
+        </View>
+      </View>
     </View>
   )
 }

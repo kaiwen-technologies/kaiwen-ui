@@ -199,3 +199,12 @@ for (const [path, width, open] of [
     await expect(page.locator("[role=dialog], [role=listbox]").first()).toBeVisible()
     await expect.poll(() => layoutMistakes(page), { timeout: 3000 }).toEqual([])
   })
+
+test("a page scrolls inside the content only", async ({ page }) => {
+  for (const path of ["/", "/docs/getting-started"]) {
+    await page.goto(path)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+    await expect(page.getByRole("link", { name: "GitHub", exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0)
+  }
+})

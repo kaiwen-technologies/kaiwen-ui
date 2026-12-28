@@ -251,12 +251,15 @@ export function VoiceInput({
   adapter,
   onTranscript,
   onError,
+  variant = "outline",
   className,
   ...props
 }: {
   adapter: SpeechToTextAdapter
   onTranscript: (text: string) => void
   onError?: (error: Error) => void
+  /** "ghost" fits next to other icon buttons, such as in a ChatComposer. */
+  variant?: "outline" | "ghost"
 } & ViewProps) {
   const t = useT()
   const [state, setState] = React.useState<SpeechState>("idle")
@@ -316,11 +319,19 @@ export function VoiceInput({
         aria-pressed={busy}
         onPress={() => void (busy ? stop() : start())}
         className={cn(
-          "size-(--k-control) items-center justify-center rounded-full border border-border active:bg-accent",
-          busy && "border-audio-recording",
+          "size-(--k-control) items-center justify-center active:bg-accent",
+          variant === "outline" ? "rounded-full border border-border" : "rounded-md",
+          variant === "outline" && busy && "border-audio-recording",
         )}
       >
-        <Icon as={busy ? XIcon : MicIcon} className={cn("size-5", busy && "text-audio-recording")} />
+        <Icon
+          as={busy ? XIcon : MicIcon}
+          className={cn(
+            "size-5",
+            variant === "ghost" && "text-muted-foreground",
+            busy && "text-audio-recording",
+          )}
+        />
       </Pressable>
       {state !== "idle" && (
         <Text role="status" numberOfLines={2} className="min-w-0 flex-1 text-sm text-muted-foreground">

@@ -82,6 +82,8 @@ export function ChatScreen({ transport = demoTransport }: { transport?: AgentTra
                   onPick={(f) => setText(`${text}${f.map((i) => i.name).join(", ")} `)}
                 />
                 <VoiceInput
+                  variant="ghost"
+                  className="min-w-0 flex-1"
                   adapter={demoSpeech(x(["Summarize my notes", "Notlarımı özetle"]))}
                   onTranscript={(t) => setText(`${text}${t}`)}
                 />
