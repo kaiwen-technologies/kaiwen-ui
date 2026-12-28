@@ -1,4 +1,4 @@
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { ArrowLeftIcon, ArrowRightIcon, type LucideIcon } from "lucide-react-native"
 import * as React from "react"
 import { Pressable, ScrollView, View, type PressableProps, type ViewProps } from "react-native"

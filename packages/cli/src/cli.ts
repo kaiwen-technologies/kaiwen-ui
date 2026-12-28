@@ -12,8 +12,8 @@ import {
   type ItemKind,
   type ManifestItem,
   type Platform,
-} from "@kaiwen/ui-manifest"
-import { validateNode, type SemanticSnapshot } from "@kaiwen/ui-semantic/core"
+} from "@kaiwen-ui/manifest"
+import { validateNode, type SemanticSnapshot } from "@kaiwen-ui/semantic/core"
 import {
   contrastReport,
   defaultTheme,
@@ -28,7 +28,7 @@ import {
   tailwindTheme,
   lightColors,
   type ColorToken,
-} from "@kaiwen/ui-tokens"
+} from "@kaiwen-ui/tokens"
 import { compareReports, runCases, semanticCases, type BenchmarkReport } from "./bench/index.ts"
 import { create } from "./create.ts"
 import { doctor } from "./doctor.ts"
@@ -306,7 +306,7 @@ async function semantic(cwd: string, [action, ...rest]: string[], v: Values): Pr
   save(
     project.root,
     "src/semantic-provider.tsx",
-    `import { SemanticUIProvider } from "@kaiwen/ui-semantic"
+    `import { SemanticUIProvider } from "@kaiwen-ui/semantic"
 import type { ReactNode } from "react"
 
 /**
@@ -318,9 +318,9 @@ export function SemanticProvider({ children }: { children: ReactNode }) {
 }
 `,
   )
-  const needs = project.pkg.dependencies?.["@kaiwen/ui-semantic"]
+  const needs = project.pkg.dependencies?.["@kaiwen-ui/semantic"]
     ? []
-    : ["Add the package: npm install @kaiwen/ui-semantic"]
+    : ["Add the package: npm install @kaiwen-ui/semantic"]
   const next = [
     ...needs,
     "Wrap your app in <SemanticProvider> from src/semantic-provider.tsx",
@@ -416,7 +416,7 @@ function mcpInit(cwd: string, v: Values): Result {
   const [file, key] = clients[one("--client", v.client ?? "claude", ["claude", "cursor", "vscode"])]
   const path = join(findProject(cwd)?.root ?? cwd, file)
   const config = existsSync(path) ? readJson<Record<string, Record<string, unknown>>>(path) : {}
-  const entry = { command: "npx", args: ["-y", "@kaiwen/ui-mcp"] }
+  const entry = { command: "npx", args: ["-y", "@kaiwen-ui/mcp"] }
   const before = config[key]?.["kaiwen-ui"]
   if (before && JSON.stringify(before) !== JSON.stringify(entry))
     throw new CliError(`${path} already has a different "kaiwen-ui" server. Change it by hand.`)

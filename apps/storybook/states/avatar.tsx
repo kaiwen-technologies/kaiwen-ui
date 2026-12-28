@@ -1,4 +1,4 @@
-import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@kaiwen/ui"
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@kaiwen-ui/web"
 import { each, show } from "./_shared.tsx"
 
 export const Sizes = each(["sm", "default", "lg"], (size) => (

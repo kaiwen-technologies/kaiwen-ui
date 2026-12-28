@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-core",
+  "name": "@kaiwen-ui/core",
   "version": "0.1.0",
   "description": "Shared localization, formatting and platform-independent state for Kaiwen UI.",
   "license": "MIT",

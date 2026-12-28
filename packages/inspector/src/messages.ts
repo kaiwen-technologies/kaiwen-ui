@@ -1,4 +1,4 @@
-import type { Messages } from "@kaiwen/ui-core"
+import type { Messages } from "@kaiwen-ui/core"
 
 export const inspectorEn = {
   "inspector.title": "Inspector",

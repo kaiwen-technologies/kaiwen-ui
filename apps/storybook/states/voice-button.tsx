@@ -1,4 +1,4 @@
-import { VoiceButton } from "@kaiwen/ui/audio"
+import { VoiceButton } from "@kaiwen-ui/web/audio"
 import { each } from "./_shared.tsx"
 
 export const States = each(["idle", "recording", "processing", "success", "error"], (state) => (

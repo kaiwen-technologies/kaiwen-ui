@@ -119,7 +119,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 
 // Further examples of a component. The comment above each is its title: English | Türkçe.
 

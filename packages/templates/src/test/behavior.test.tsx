@@ -1,5 +1,5 @@
-import { TooltipProvider } from "@kaiwen/ui"
-import { LocaleProvider } from "@kaiwen/ui-core"
+import { TooltipProvider } from "@kaiwen-ui/web"
+import { LocaleProvider } from "@kaiwen-ui/core"
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { templates } from "../catalog.ts"

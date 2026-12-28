@@ -10,7 +10,7 @@ const run = (rule: RuleName, code: string, options?: unknown, fix = false) => {
   if (fix) return linter.verifyAndFix(code, config, { filename: "a.tsx" }).output
   return linter.verify(code, config, { filename: "a.tsx" }).map((m) => m.message)
 }
-const ui = 'import { Button } from "@kaiwen/ui";'
+const ui = 'import { Button } from "@kaiwen-ui/web";'
 /** rule, code that must pass, code that must be reported */
 const cases: [RuleName, string[], string[], unknown?][] = [
   [
@@ -96,16 +96,20 @@ const cases: [RuleName, string[], string[], unknown?][] = [
   ],
   [
     "no-deprecated",
-    ['import { New } from "@kaiwen/ui"'],
-    ['import { Old } from "@kaiwen/ui"'],
+    ['import { New } from "@kaiwen-ui/web"'],
+    ['import { Old } from "@kaiwen-ui/web"'],
     { names: { Old: "New" } },
   ],
   [
     "platform-imports",
     ['import x from "react"', 'import type { T } from "react-native"'],
-    ['import x from "react-native"', 'export { a } from "@kaiwen/ui-native"', 'const m = import("electron")'],
+    ['import x from "react-native"', 'export { a } from "@kaiwen-ui/native"', 'const m = import("electron")'],
   ],
-  ["public-imports", ['import x from "@kaiwen/ui/chart"'], ['import x from "@kaiwen/ui/dist/ui/chart.js"']],
+  [
+    "public-imports",
+    ['import x from "@kaiwen-ui/web/chart"'],
+    ['import x from "@kaiwen-ui/web/dist/ui/chart.js"'],
+  ],
   ["prefer-components", ["<Button />", '<input type="file" />'], ["<button>a</button>", "<select />"]],
   [
     "icon-button-name",

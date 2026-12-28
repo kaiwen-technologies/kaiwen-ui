@@ -1,4 +1,4 @@
-import type { PreferenceStorage } from "@kaiwen/ui-core"
+import type { PreferenceStorage } from "@kaiwen-ui/core"
 
 export const storage: PreferenceStorage = {
   get: (key) => window.localStorage.getItem(key),

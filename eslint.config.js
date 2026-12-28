@@ -1,4 +1,4 @@
-import { preset } from "@kaiwen/ui-design-lint"
+import { preset } from "@kaiwen-ui/design-lint"
 import prettier from "eslint-config-prettier"
 import hooks from "eslint-plugin-react-hooks"
 import globals from "globals"

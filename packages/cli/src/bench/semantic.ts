@@ -1,4 +1,4 @@
-import { createSemanticStore, type SemanticStore } from "@kaiwen/ui-semantic/core"
+import { createSemanticStore, type SemanticStore } from "@kaiwen-ui/semantic/core"
 import type { BenchmarkCase } from "./stats.ts"
 
 const node = (i: number) => ({

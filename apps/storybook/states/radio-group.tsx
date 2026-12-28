@@ -1,4 +1,4 @@
-import { Label, RadioGroup, RadioGroupItem } from "@kaiwen/ui"
+import { Label, RadioGroup, RadioGroupItem } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
 

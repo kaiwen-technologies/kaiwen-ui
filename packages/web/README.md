@@ -1,11 +1,11 @@
-# @kaiwen/ui
+# @kaiwen-ui/web
 
 React components for web and desktop apps, with AI, audio and chart components in separate entry points.
 
 ```tsx
-import { Button } from "@kaiwen/ui"
-import { PromptComposer } from "@kaiwen/ui/ai"
-import { Waveform } from "@kaiwen/ui/audio"
+import { Button } from "@kaiwen-ui/web"
+import { PromptComposer } from "@kaiwen-ui/web/ai"
+import { Waveform } from "@kaiwen-ui/web/audio"
 
 export const Save = () => <Button>Save changes</Button>
 ```

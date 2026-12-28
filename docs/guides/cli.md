@@ -5,10 +5,10 @@ description: Find components, create projects and check them.
 ---
 
 ```bash
-npx @kaiwen/ui-cli --help
+npx kaiwen-ui --help
 ```
 
-After installing `@kaiwen/ui-cli` in a project the command is `kaiwen`.
+After installing `kaiwen-ui` in a project the command is `kaiwen`.
 
 | Command                                     | Result                           |
 | ------------------------------------------- | -------------------------------- |

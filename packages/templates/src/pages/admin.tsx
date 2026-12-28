@@ -15,9 +15,9 @@ import {
   TableHeader,
   TableRow,
   Text,
-} from "@kaiwen/ui"
-import { useLocale } from "@kaiwen/ui-core"
-import { PropertyGrid } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web"
+import { useLocale } from "@kaiwen-ui/core"
+import { PropertyGrid } from "@kaiwen-ui/desktop"
 import { CheckIcon } from "lucide-react"
 import * as React from "react"
 import {

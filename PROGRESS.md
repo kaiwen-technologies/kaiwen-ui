@@ -40,19 +40,17 @@ The axe rule `label-content-name-mismatch` is experimental and turned off, and `
 
 ## Known gaps
 
-- **No npm release.** It needs the owner's approval, see [docs/release.md](docs/release.md).
 - **Mobile was not run on a phone or in an emulator.** Unit tests run in Jest, the web build of every screen and story runs in Chromium, and the Android bundle builds. Touch behavior, native fonts, VoiceOver and TalkBack are untested. iOS was not built, which needs macOS.
 - **Desktop was run on Windows only.** The Electron starter opened in a real window and the Tauri starter was built and started. Installers and signing were not tested.
 - **Chromium only.** Firefox and Safari were not tested.
 - **Accessibility was checked by rules and keyboard tests**, not by people who use assistive technology.
 - **Speech, AI and window services in the pages are simulated** and marked as example data. Each has an adapter interface for a real service.
 - **The Obsidian reference image was not available**, so the look follows the written description.
-- **Guides are in English only.** Interface text exists in English and Turkish.
+- **The changelog and the decision records are in English only.** The other pages of the site exist in English and Turkish.
 - The starters were tested with pnpm. npm, yarn and bun are offered but were not run.
 
 ## Next
 
-1. Set up the address of the site as described in [docs/release.md](docs/release.md). The organization blocks Pages now, so `pages.yml` fails and the README links do not work until then.
-2. Read the first CI run and fix what differs on Linux.
+1. Publish the first version and connect the packages to the Release workflow, as described in [docs/release.md](docs/release.md).
+2. Answer pages of the site with status 200. GitHub Pages serves them through `404.html` now, which search engines ignore.
 3. Run the Expo playground on an iOS and an Android device.
-4. Find out who owns the `@kaiwen` scope on npm, then decide on the first release.

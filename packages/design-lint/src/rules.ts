@@ -1,6 +1,6 @@
 import type { Rule } from "eslint"
-import { manifest } from "@kaiwen/ui-manifest"
-import { durations, fontSizes, iconSizes, radii, spacing } from "@kaiwen/ui-tokens"
+import { manifest } from "@kaiwen-ui/manifest"
+import { durations, fontSizes, iconSizes, radii, spacing } from "@kaiwen-ui/tokens"
 import { attribute, classRule, elements, hasSpread, hasText, literal, tagName, type Node } from "./util.ts"
 
 const palette =
@@ -225,10 +225,10 @@ const iconStroke = elementRule(
   "suggestion",
 )
 
-const kaiwen = (source: string) => /^@kaiwen\/ui(?:-|\/|$)|^@\/components\/ui\//.test(source)
+const kaiwen = (source: string) => /^@kaiwen-ui\/|^@\/components\/ui\//.test(source)
 const variantMap = new Map(
   manifest.items
-    .filter((i) => i.package === "@kaiwen/ui" && Object.keys(i.variants).length)
+    .filter((i) => i.package === "@kaiwen-ui/web" && Object.keys(i.variants).length)
     .flatMap((i) =>
       i.exports
         .filter((e) => e.toLowerCase() === i.id.replaceAll("-", ""))
@@ -305,17 +305,17 @@ const noDeprecated: Rule.RuleModule = {
 const forbidden: Record<string, [RegExp, string][]> = {
   web: [
     [
-      /^react-native(?:$|\/|-(?!web))|^@kaiwen\/ui-native|^expo(?:$|-)/,
+      /^react-native(?:$|\/|-(?!web))|^@kaiwen-ui\/native|^expo(?:$|-)/,
       "React Native modules do not run on the web.",
     ],
     [
       /^electron$|^@tauri-apps\//,
-      "Use a window adapter from @kaiwen/ui-desktop, so the page still runs in a browser.",
+      "Use a window adapter from @kaiwen-ui/desktop, so the page still runs in a browser.",
     ],
   ],
   desktop: [
     [
-      /^react-native(?:$|\/|-(?!web))|^@kaiwen\/ui-native|^expo(?:$|-)/,
+      /^react-native(?:$|\/|-(?!web))|^@kaiwen-ui\/native|^expo(?:$|-)/,
       "React Native modules do not run in a desktop webview.",
     ],
     [
@@ -325,8 +325,8 @@ const forbidden: Record<string, [RegExp, string][]> = {
   ],
   native: [
     [
-      /^react-dom|^@kaiwen\/ui(?:$|\/|-desktop|-templates|-inspector)|^@radix-ui\/|^radix-ui$|^lucide-react$/,
-      "This module needs the DOM. Use @kaiwen/ui-native or lucide-react-native.",
+      /^react-dom|^@kaiwen-ui\/(?:web|desktop|templates|inspector)(?:$|\/)|^@radix-ui\/|^radix-ui$|^lucide-react$/,
+      "This module needs the DOM. Use @kaiwen-ui/native or lucide-react-native.",
     ],
   ],
 }
@@ -364,7 +364,7 @@ const publicImports: Rule.RuleModule = {
   },
   create: (ctx) => ({
     ImportDeclaration(node: Node) {
-      if (/^@kaiwen\/[\w-]+\/(?:src|dist)\//.test(node.source.value))
+      if (/^@kaiwen-ui\/[\w-]+\/(?:src|dist)\//.test(node.source.value))
         ctx.report({
           node: node.source,
           message: "Import from the public entry point. Files under src and dist can move.",

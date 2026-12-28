@@ -47,7 +47,7 @@ const components = (css) => ({
     lib: "@/lib",
     hooks: "@/hooks",
   },
-  registries: { "@kaiwen": url },
+  registries: { "@kaiwen-ui": url },
 })
 const compiler = {
   target: "ES2022",
@@ -142,7 +142,7 @@ await Promise.all(
         // Marks the folder as its own project, so nothing is added to a parent workspace.
         writeFileSync(join(dir, "pnpm-workspace.yaml"), `packages: []\nstrictDepBuilds: false\n`)
         await sh("pnpm install", dir)
-        await sh(`${shadcn} add ${c.items.map((i) => `@kaiwen/${i}`).join(" ")} --yes --overwrite`, dir)
+        await sh(`${shadcn} add ${c.items.map((i) => `@kaiwen-ui/${i}`).join(" ")} --yes --overwrite`, dir)
         const checks = await Promise.allSettled([sh("pnpm tsc", dir), ...(c.build ? [sh(c.build, dir)] : [])])
         const problems = checks.flatMap((r) => (r.status === "rejected" ? [r.reason.message] : []))
         if (problems.length) throw new Error(problems.join("\n\n"))

@@ -1,4 +1,4 @@
-import { Toggle } from "@kaiwen/ui"
+import { Toggle } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { BoldIcon } from "lucide-react"
 import { expect, userEvent, within } from "storybook/test"

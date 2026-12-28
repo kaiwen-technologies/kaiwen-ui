@@ -30,10 +30,10 @@ import {
   ToggleGroupItem,
   Kbd,
   KbdGroup,
-} from "@kaiwen/ui"
-import { AgentTree, ApprovalRequest, PromptComposer } from "@kaiwen/ui/ai"
-import { Waveform } from "@kaiwen/ui/audio"
-import { useText, type AgentNode } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { AgentTree, ApprovalRequest, PromptComposer } from "@kaiwen-ui/web/ai"
+import { Waveform } from "@kaiwen-ui/web/audio"
+import { useText, type AgentNode } from "@kaiwen-ui/core"
 import {
   ArrowRightIcon,
   BellIcon,

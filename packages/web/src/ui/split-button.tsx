@@ -1,6 +1,6 @@
 "use client"
 
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { ChevronDownIcon } from "lucide-react"
 import * as React from "react"
 import { Button } from "./button.tsx"

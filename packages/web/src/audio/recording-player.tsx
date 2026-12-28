@@ -1,6 +1,6 @@
 "use client"
 
-import { formatDuration, useT } from "@kaiwen/ui-core"
+import { formatDuration, useT } from "@kaiwen-ui/core"
 import { PauseIcon, PlayIcon } from "lucide-react"
 import * as React from "react"
 import { IconButton } from "../ui/icon-button.tsx"

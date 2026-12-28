@@ -1,8 +1,8 @@
-import { Text } from "@kaiwen/ui"
-import { useText } from "@kaiwen/ui-core"
-import { foundations } from "@kaiwen/ui-examples"
-import { manifest } from "@kaiwen/ui-manifest"
-import { PageHeader } from "@kaiwen/ui-templates"
+import { Text } from "@kaiwen-ui/web"
+import { useText } from "@kaiwen-ui/core"
+import { foundations } from "@kaiwen-ui/examples"
+import { manifest } from "@kaiwen-ui/manifest"
+import { PageHeader } from "@kaiwen-ui/templates"
 import * as React from "react"
 import { guides, pathOf } from "./catalog.ts"
 import { headings, Markdown, slug } from "./markdown.tsx"
@@ -50,13 +50,15 @@ export function NotFound() {
   )
 }
 export function GuidePage({ id }: { id: string }) {
+  const x = useText()
   const guide = guides.find((g) => g.id === id)
   if (!guide) return <NotFound />
+  const body = x(guide.body)
   return (
-    <Column toc={headings(guide.body)}>
-      <PageHeader title={guide.title} description={guide.description} />
+    <Column toc={headings(body)}>
+      <PageHeader title={x(guide.title)} description={x(guide.description)} />
       <div className="mt-6">
-        <Markdown key={id} source={guide.body} />
+        <Markdown key={body} source={body} />
       </div>
     </Column>
   )

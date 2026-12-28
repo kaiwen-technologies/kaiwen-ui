@@ -21,8 +21,8 @@ import {
   TabsTrigger,
   Text,
   Textarea,
-} from "@kaiwen/ui"
-import { useLocale } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { useLocale } from "@kaiwen-ui/core"
 import {
   FileTree,
   PanelHeader,
@@ -31,7 +31,7 @@ import {
   SidebarSection,
   StatusBarItem,
   useWorkspaceTabs,
-} from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/desktop"
 import {
   CheckIcon,
   DatabaseIcon,

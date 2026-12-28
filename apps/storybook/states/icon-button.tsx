@@ -1,4 +1,4 @@
-import { IconButton } from "@kaiwen/ui"
+import { IconButton } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { StarIcon } from "lucide-react"
 import { each } from "./_shared.tsx"

@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from "@kaiwen/ui"
+import { Alert, AlertDescription, AlertTitle } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { CircleAlertIcon, InfoIcon } from "lucide-react"
 import { long, show, unbroken } from "./_shared.tsx"

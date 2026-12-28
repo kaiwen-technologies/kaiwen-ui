@@ -1,5 +1,5 @@
-import type { SemanticStore } from "@kaiwen/ui-semantic"
-import { fontSizes, iconSizes, radii } from "@kaiwen/ui-tokens"
+import type { SemanticStore } from "@kaiwen-ui/semantic"
+import { fontSizes, iconSizes, radii } from "@kaiwen-ui/tokens"
 
 export interface Finding {
   rule: string

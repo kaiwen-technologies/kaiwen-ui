@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale } from "@kaiwen/ui-core"
+import { useLocale } from "@kaiwen-ui/core"
 import { CalendarIcon } from "lucide-react"
 import * as React from "react"
 import { cn } from "../lib/utils.ts"

@@ -1,4 +1,4 @@
-import { Shortcut } from "@kaiwen/ui-desktop"
+import { Shortcut } from "@kaiwen-ui/desktop"
 import type { StoryObj } from "@storybook/react-vite"
 import { each } from "./_shared.tsx"
 

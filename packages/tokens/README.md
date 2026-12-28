@@ -1,9 +1,9 @@
-# @kaiwen/ui-tokens
+# @kaiwen-ui/tokens
 
 Design tokens, themes and exports to CSS, Tailwind and React Native.
 
 ```tsx
-import { defaultTheme, resolveTheme } from "@kaiwen/ui-tokens"
+import { defaultTheme, resolveTheme } from "@kaiwen-ui/tokens"
 
 const { colors } = resolveTheme(defaultTheme, { mode: "dark", density: "compact" })
 ```

@@ -11,7 +11,7 @@ kaiwen mcp init --client claude
 This writes the server to `.mcp.json`. `cursor` and `vscode` use their own files. By hand:
 
 ```json
-{ "mcpServers": { "kaiwen-ui": { "command": "npx", "args": ["-y", "@kaiwen/ui-mcp"] } } }
+{ "mcpServers": { "kaiwen-ui": { "command": "npx", "args": ["-y", "@kaiwen-ui/mcp"] } } }
 ```
 
 | Tool             | Returns                                                   |

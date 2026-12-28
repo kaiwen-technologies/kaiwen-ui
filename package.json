@@ -1,5 +1,5 @@
 {
-  "name": "kaiwen-ui",
+  "name": "kaiwen-ui-monorepo",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -12,7 +12,7 @@
     "build": "turbo run build --filter=./packages/*",
     "typecheck": "turbo run typecheck",
     "test": "vitest run",
-    "lint": "turbo run build --filter=@kaiwen/ui-design-lint && eslint . --max-warnings=0",
+    "lint": "turbo run build --filter=@kaiwen-ui/design-lint && eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "generate": "tsx scripts/build-tokens.ts && tsx --conditions=source scripts/build-manifest.ts",
@@ -21,17 +21,15 @@
     "registry": "tsx --conditions=source scripts/build-registry.ts registry",
     "pack:all": "turbo run build --filter=./packages/* && node scripts/pack.mjs",
     "bundle": "node scripts/bundle.mjs",
-    "site": "pnpm --filter @kaiwen/docs build",
+    "site": "pnpm --filter @kaiwen-ui/docs build",
     "benchmark": "tsx --conditions=source scripts/benchmark.ts",
     "test:e2e": "playwright test --project=site --project=catalog",
     "test:storybook": "playwright test --project=storybook",
-    "storybook": "pnpm --filter @kaiwen/storybook dev",
-    "test:visual": "playwright test --project=visual",
-    "changeset": "changeset"
+    "storybook": "pnpm --filter @kaiwen-ui/storybook dev",
+    "test:visual": "playwright test --project=visual"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.2.0",
-    "@kaiwen/ui-design-lint": "workspace:^",
+    "@kaiwen-ui/design-lint": "workspace:^",
     "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "catalog:",

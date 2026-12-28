@@ -8,8 +8,8 @@ const frames = [
   ...templates.filter((t) => !t.id.startsWith("native/")).map((t) => `page/${t.id.replace("template/", "")}`),
   ...exampleIds.map((id) => `example/${id}`),
 ]
-// These draw with WebGL or read the clock while they are open.
-const moving = new Set(["example/orb"])
+// These draw with WebGL, or change frames with a timer that a screenshot cannot stop.
+const moving = new Set(["example/orb", "example/matrix"])
 
 for (const frame of frames.filter((f) => !moving.has(f))) {
   for (const colorScheme of ["light", "dark"] as const) {

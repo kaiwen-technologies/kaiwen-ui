@@ -15,10 +15,10 @@ import {
   TabsList,
   TabsTrigger,
   Text,
-} from "@kaiwen/ui"
-import { useText, type L } from "@kaiwen/ui-core"
-import { compareReports, runCases, type BenchmarkReport, type BenchmarkResult } from "@kaiwen/ui-cli/bench"
-import { PageHeader } from "@kaiwen/ui-templates"
+} from "@kaiwen-ui/web"
+import { useText, type L } from "@kaiwen-ui/core"
+import { compareReports, runCases, type BenchmarkReport, type BenchmarkResult } from "kaiwen-ui/bench"
+import { PageHeader } from "@kaiwen-ui/templates"
 import type { ColumnDef } from "@tanstack/react-table"
 import { DownloadIcon, PlayIcon, SquareIcon, UploadIcon } from "lucide-react"
 import * as React from "react"
@@ -376,7 +376,7 @@ function Bundle() {
       cell: ({ row }) => <span className="tabular-nums">{kb(row.original[k])}</span>,
     })),
   ]
-  const all = bundle.results.find((r) => r.id === "@kaiwen/ui")
+  const all = bundle.results.find((r) => r.id === "@kaiwen-ui/web")
   const one = bundle.results.find((r) => r.id === "button")
   return (
     <div className="grid gap-3">

@@ -1,6 +1,6 @@
 "use client"
 
-import { useT, type ChatMessage as ChatMessageData, type RunStatus } from "@kaiwen/ui-core"
+import { useT, type ChatMessage as ChatMessageData, type RunStatus } from "@kaiwen-ui/core"
 import {
   ArrowUpIcon,
   ChevronLeftIcon,

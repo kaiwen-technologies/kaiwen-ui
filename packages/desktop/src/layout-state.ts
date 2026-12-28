@@ -1,6 +1,6 @@
 "use client"
 
-import type { PreferenceStorage } from "@kaiwen/ui-core"
+import type { PreferenceStorage } from "@kaiwen-ui/core"
 import * as React from "react"
 
 /** JSON state persisted through any PreferenceStorage. `validate` guards against stale or edited data. */

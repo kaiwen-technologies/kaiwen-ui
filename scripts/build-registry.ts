@@ -115,7 +115,7 @@ function origin(file: SourceFile, name: string): SourceFile {
 }
 const spec = (path: string) => `${alias}/${place(path)[0].replace(/\.tsx?$/, "")}`
 
-/** The source file behind a package entry point such as `@kaiwen/ui/response`. */
+/** The source file behind a package entry point such as `@kaiwen-ui/web/response`. */
 function entryOf(specifier: string) {
   for (const dir of readdirSync("packages")) {
     const { name, exports } = JSON.parse(readFileSync(`packages/${dir}/package.json`, "utf8")) as {
@@ -136,14 +136,14 @@ function convert(file: SourceFile) {
   const external = (s: string) => {
     const n = s.startsWith("@") ? s.split("/").slice(0, 2).join("/") : s.split("/")[0]!
     if (provided.has(n)) return
-    if (n.startsWith("@kaiwen/"))
+    if (n.startsWith("@kaiwen-ui/"))
       throw new Error(`${path} keeps an import of ${s}, which a consumer does not have`)
     if (!versions[n]) throw new Error(`${path} imports ${n}, which no package declares`)
     npm.add(isNative(path) ? n : `${n}@${versions[n]}`)
   }
   const link = (target: SourceFile) => {
     const t = rel(target.getFilePath())
-    if (nameOf(t) !== nameOf(path)) registry.add(`@kaiwen/${nameOf(t)}`)
+    if (nameOf(t) !== nameOf(path)) registry.add(`@kaiwen-ui/${nameOf(t)}`)
     return spec(t)
   }
   for (const d of [...file.getImportDeclarations(), ...file.getExportDeclarations()]) {
@@ -175,7 +175,7 @@ function convert(file: SourceFile) {
   }
   for (const m of file.getFullText().matchAll(/import\("([^"]+)"\)/g)) {
     const s = m[1]!
-    const entry = s.startsWith("@kaiwen/") ? entryOf(s) : undefined
+    const entry = s.startsWith("@kaiwen-ui/") ? entryOf(s) : undefined
     if (!s.startsWith(".") && !entry) {
       external(s)
       continue
@@ -213,7 +213,7 @@ const describe = (i: ManifestItem) => ({
   meta: { id: i.id, kind: i.kind, platforms: i.platforms, stability: i.stability },
   categories: [i.category],
 })
-const styles = (native: boolean) => (native ? "@kaiwen/native-styles" : "@kaiwen/styles")
+const styles = (native: boolean) => (native ? "@kaiwen-ui/native-styles" : "@kaiwen-ui/styles")
 for (const [name, files] of Object.entries(group)) {
   const parts = files!.map(convert)
   const path = rel(files![0]!.getFilePath())
@@ -237,7 +237,12 @@ for (const i of listItems()) {
   const name = registryName(i.id)
   if (items.has(name) || !i.registry) continue
   if (i.kind !== "template") {
-    add({ name, type: "registry:item", ...describe(i), registryDependencies: [`@kaiwen/${nameOf(i.file)}`] })
+    add({
+      name,
+      type: "registry:item",
+      ...describe(i),
+      registryDependencies: [`@kaiwen-ui/${nameOf(i.file)}`],
+    })
     continue
   }
   const id = i.id.split("/").at(-1)!
@@ -261,7 +266,7 @@ for (const i of listItems()) {
     name,
     type: "registry:component",
     ...describe(i),
-    registryDependencies: [`@kaiwen/${nameOf(i.file)}`],
+    registryDependencies: [`@kaiwen-ui/${nameOf(i.file)}`],
     files: [
       {
         path: `registry/default/components/${isNative(i.file) ? "app-screens" : "app-pages"}/${id}.tsx`,
@@ -315,7 +320,7 @@ mkdirSync(out, { recursive: true })
 let files = 0
 for (const item of items.values()) {
   for (const d of (item.registryDependencies as string[] | undefined) ?? [])
-    if (!items.has(d.replace("@kaiwen/", ""))) throw new Error(`${item.name} depends on missing ${d}`)
+    if (!items.has(d.replace("@kaiwen-ui/", ""))) throw new Error(`${item.name} depends on missing ${d}`)
   for (const f of (item.files as { path: string; content: string }[] | undefined) ?? []) {
     f.content = await format(f.content, {
       filepath: f.path,
@@ -346,4 +351,4 @@ const index = {
 }
 registrySchema.parse(index)
 writeFileSync(`${out}/registry.json`, JSON.stringify(index))
-console.log(`${items.size} registry items, ${files} files. Namespace: "@kaiwen": "${registryUrl}"`)
+console.log(`${items.size} registry items, ${files} files. Namespace: "@kaiwen-ui": "${registryUrl}"`)

@@ -12,7 +12,7 @@ Every component, block, layout and page is also available as source through the 
 ```json
 {
   "registries": {
-    "@kaiwen": "https://ui.kaiwen.com.tr/r/{name}.json"
+    "@kaiwen-ui": "https://ui.kaiwen.com.tr/r/{name}.json"
   }
 }
 ```
@@ -20,13 +20,11 @@ Every component, block, layout and page is also available as source through the 
 3. Add items:
 
 ```bash
-npx shadcn@latest add @kaiwen/button
-npx shadcn@latest add @kaiwen/audio-recorder
-npx shadcn@latest add @kaiwen/workspace-shell
-npx shadcn@latest add @kaiwen/page-ai-chat
+npx shadcn@latest add @kaiwen-ui/button
+npx shadcn@latest add @kaiwen-ui/audio-recorder
+npx shadcn@latest add @kaiwen-ui/workspace-shell
+npx shadcn@latest add @kaiwen-ui/page-ai-chat
 ```
-
-> The address works after the documentation site is deployed for the first time. Until then run `pnpm registry` in the repository and serve the `registry` folder.
 
 An item brings the files and npm packages it needs. The first one also adds `components/kaiwen/styles.css` with the tokens. Import it once after Tailwind, and remove the default shadcn `:root` and `.dark` colors:
 

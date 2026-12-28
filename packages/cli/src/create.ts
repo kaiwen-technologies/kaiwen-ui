@@ -11,7 +11,7 @@ import {
 } from "node:fs"
 import { basename, dirname, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import { getItem, manifest, starters, type StarterPlatform } from "@kaiwen/ui-manifest"
+import { getItem, manifest, starters, type StarterPlatform } from "@kaiwen-ui/manifest"
 import { CliError, presetFor, type PackageJson } from "./project.ts"
 
 const templates = fileURLToPath(new URL("../templates/", import.meta.url))
@@ -78,8 +78,8 @@ const list = (names: string[]) => [...new Set(names)].sort().join(", ")
 
 function pagesSource(ids: string[]) {
   const pages = ids.map((id) => ({ id, item: templateOf(`template/${id}`) }))
-  return `import type { useT } from "@kaiwen/ui-core"
-${pages.length ? 'import { getTemplate } from "@kaiwen/ui-templates"\n' : ""}import { ${list(["HouseIcon", "SettingsIcon", ...pages.map((p) => iconOf(p.id, p.item.category))])}, type LucideIcon } from "lucide-react"
+  return `import type { useT } from "@kaiwen-ui/core"
+${pages.length ? 'import { getTemplate } from "@kaiwen-ui/templates"\n' : ""}import { ${list(["HouseIcon", "SettingsIcon", ...pages.map((p) => iconOf(p.id, p.item.category))])}, type LucideIcon } from "lucide-react"
 import * as React from "react"
 
 export interface Page {
@@ -104,8 +104,8 @@ ${pages.map((p) => `  { id: "${p.id}", label: (t) => t("page.${p.id}"), icon: ${
 }
 function mobilePagesSource(ids: string[]) {
   const pages = ids.map((id) => ({ id, item: templateOf(`native/template/${id}`) }))
-  return `import type { useT } from "@kaiwen/ui-core"
-${pages.length ? 'import { screens } from "@kaiwen/ui-native/templates"\n' : ""}import { ${list(["HouseIcon", "SettingsIcon", ...pages.map((p) => iconOf(p.id, p.item.category))])}, type LucideIcon } from "lucide-react-native"
+  return `import type { useT } from "@kaiwen-ui/core"
+${pages.length ? 'import { screens } from "@kaiwen-ui/native/templates"\n' : ""}import { ${list(["HouseIcon", "SettingsIcon", ...pages.map((p) => iconOf(p.id, p.item.category))])}, type LucideIcon } from "lucide-react-native"
 import type * as React from "react"
 import { Home } from "./home"
 import { Settings } from "./settings"
@@ -251,7 +251,7 @@ export function create(options: CreateOptions): {
       "src/app.tsx",
       semantic
         ? get("src/app.tsx")
-            .replace("/*semantic-page-import*/", 'import { SemanticPage } from "@kaiwen/ui-semantic"')
+            .replace("/*semantic-page-import*/", 'import { SemanticPage } from "@kaiwen-ui/semantic"')
             .replace(
               "            <Embedded>",
               "            <SemanticPage id={`page.${page.id}`} title={page.label(t)}>\n            <Embedded>",
@@ -264,7 +264,7 @@ export function create(options: CreateOptions): {
         "src/styles.css",
         get("src/styles.css").replace(
           "\n\nhtml",
-          '\n@source "../node_modules/@kaiwen/ui-inspector/dist";\n\nhtml',
+          '\n@source "../node_modules/@kaiwen-ui/inspector/dist";\n\nhtml',
         ),
       )
   }
@@ -307,16 +307,16 @@ export function create(options: CreateOptions): {
   }
 }
 const allOwn = [
-  "@kaiwen/ui",
-  "@kaiwen/ui-core",
-  "@kaiwen/ui-tokens",
-  "@kaiwen/ui-desktop",
-  "@kaiwen/ui-templates",
-  "@kaiwen/ui-semantic",
-  "@kaiwen/ui-inspector",
-  "@kaiwen/ui-native",
-  "@kaiwen/ui-manifest",
-  "@kaiwen/ui-design-lint",
+  "@kaiwen-ui/web",
+  "@kaiwen-ui/core",
+  "@kaiwen-ui/tokens",
+  "@kaiwen-ui/desktop",
+  "@kaiwen-ui/templates",
+  "@kaiwen-ui/semantic",
+  "@kaiwen-ui/inspector",
+  "@kaiwen-ui/native",
+  "@kaiwen-ui/manifest",
+  "@kaiwen-ui/design-lint",
 ]
 
 function packageJson(
@@ -326,20 +326,20 @@ function packageJson(
 ): PackageJson {
   const native = platform === "expo"
   const names = native
-    ? ["@kaiwen/ui-core", "@kaiwen/ui-native", "@kaiwen/ui-tokens"]
+    ? ["@kaiwen-ui/core", "@kaiwen-ui/native", "@kaiwen-ui/tokens"]
     : [
-        "@kaiwen/ui",
-        "@kaiwen/ui-core",
-        "@kaiwen/ui-desktop",
-        "@kaiwen/ui-templates",
-        "@kaiwen/ui-tokens",
-        ...(semantic ? ["@kaiwen/ui-inspector", "@kaiwen/ui-semantic"] : []),
+        "@kaiwen-ui/web",
+        "@kaiwen-ui/core",
+        "@kaiwen-ui/desktop",
+        "@kaiwen-ui/templates",
+        "@kaiwen-ui/tokens",
+        ...(semantic ? ["@kaiwen-ui/inspector", "@kaiwen-ui/semantic"] : []),
       ]
   const base = { name, private: true, version: "0.1.0" }
   // Local tarballs depend on each other by version, so npm needs to be told where the others are.
   const local = packages ? { overrides: own(allOwn, packages, target) } : {}
   const quality = {
-    ...own(["@kaiwen/ui-design-lint"], packages, target),
+    ...own(["@kaiwen-ui/design-lint"], packages, target),
     eslint: "^10.17.0",
     typescript: "^6.0.3",
   }
@@ -487,6 +487,6 @@ ${notes[platform] ?? ""}
 | \`src/messages.ts\` | English and Turkish text |
 ${platform === "expo" ? "| `src/storage.ts` | Saved preferences |\n" : "| `src/platform.ts` | Window controls and default density |\n"}${semantic ? "| `src/semantic.tsx` | Semantic registry and inspector, development only |\n" : ""}
 Template pages show example data. Copy a page into your project before you connect it to real data:
-\`npx shadcn@latest add @kaiwen/page-<id>\`.
+\`npx shadcn@latest add @kaiwen-ui/page-<id>\`.
 `
 }

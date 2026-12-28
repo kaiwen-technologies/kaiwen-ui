@@ -28,7 +28,7 @@ A tree with 1,000 items and no virtualization needs 140 ms. Use `virtual` from a
 
 ## Bundle size
 
-`pnpm bundle` measures every entry point with esbuild, minified, without React. One button costs 12 kB gzip including styles logic; the full `@kaiwen/ui` entry is 305 kB if nothing is dropped. The orb loads three.js (253 kB) and `response` loads a Markdown renderer (192 kB): both are separate entry points and should be loaded on demand.
+`pnpm bundle` measures every entry point with esbuild, minified, without React. One button costs 12 kB gzip including styles logic; the full `@kaiwen-ui/web` entry is 305 kB if nothing is dropped. The orb loads three.js (253 kB) and `response` loads a Markdown renderer (192 kB): both are separate entry points and should be loaded on demand.
 
 ## Repeat it
 

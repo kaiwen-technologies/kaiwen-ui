@@ -1,7 +1,7 @@
 "use client"
 
-import { useLocale } from "@kaiwen/ui-core"
-import { cn, ContextMenu, ContextMenuContent, ContextMenuTrigger, useOptionalTheme } from "@kaiwen/ui"
+import { useLocale } from "@kaiwen-ui/core"
+import { cn, ContextMenu, ContextMenuContent, ContextMenuTrigger, useOptionalTheme } from "@kaiwen-ui/web"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { ChevronRightIcon, FileTextIcon, FolderIcon, FolderOpenIcon } from "lucide-react"
 import * as React from "react"

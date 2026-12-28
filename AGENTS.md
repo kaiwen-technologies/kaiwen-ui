@@ -2,7 +2,7 @@
 
 ## Using Kaiwen UI in an app
 
-1. Search before you write a component: `kaiwen search components "file tree"`, the `search` tool of `@kaiwen/ui-mcp`, or [llms.txt](llms.txt).
+1. Search before you write a component: `kaiwen search components "file tree"`, the `search` tool of `@kaiwen-ui/mcp`, or [llms.txt](llms.txt).
 2. Read the item: `kaiwen info <id>` has props, variants, a runnable example, accessibility notes and related items.
 3. Prefer the largest fitting piece: template, layout, block, component.
 4. Run `kaiwen lint` and `kaiwen doctor`.

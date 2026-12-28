@@ -1,6 +1,6 @@
-import { Button, Empty, EmptyDescription, EmptyHeader, EmptyTitle, IconButton, Input } from "@kaiwen/ui"
-import { useT } from "@kaiwen/ui-core"
-import { browserStorage } from "@kaiwen/ui/theme"
+import { Button, Empty, EmptyDescription, EmptyHeader, EmptyTitle, IconButton, Input } from "@kaiwen-ui/web"
+import { useT } from "@kaiwen-ui/core"
+import { browserStorage } from "@kaiwen-ui/web/theme"
 import { PlusIcon, Trash2Icon } from "lucide-react"
 import * as React from "react"
 

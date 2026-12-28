@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-templates",
+  "name": "@kaiwen-ui/templates",
   "version": "0.1.0",
   "description": "Blocks, layouts and page templates composed from Kaiwen UI.",
   "license": "MIT",
@@ -37,10 +37,10 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kaiwen/ui": "workspace:^",
-    "@kaiwen/ui-desktop": "workspace:^",
-    "@kaiwen/ui-core": "workspace:^",
-    "@kaiwen/ui-tokens": "workspace:^",
+    "@kaiwen-ui/web": "workspace:^",
+    "@kaiwen-ui/desktop": "workspace:^",
+    "@kaiwen-ui/core": "workspace:^",
+    "@kaiwen-ui/tokens": "workspace:^",
     "lucide-react": "catalog:"
   },
   "peerDependencies": {

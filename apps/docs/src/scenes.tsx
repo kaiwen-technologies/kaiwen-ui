@@ -1,7 +1,7 @@
-import type { L } from "@kaiwen/ui-core"
-import { Spinner } from "@kaiwen/ui"
-import { examples, Stage } from "@kaiwen/ui-examples"
-import { getItem } from "@kaiwen/ui-manifest"
+import type { L } from "@kaiwen-ui/core"
+import { Spinner } from "@kaiwen-ui/web"
+import { examples, Stage } from "@kaiwen-ui/examples"
+import { getItem } from "@kaiwen-ui/manifest"
 import * as React from "react"
 
 /** Previews for the Theme Studio. A scene lists catalog examples; a page or a mobile screen is shown as it is. */

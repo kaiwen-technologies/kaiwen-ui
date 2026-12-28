@@ -1,6 +1,6 @@
 import { join, relative } from "node:path"
 import { ESLint, type Linter } from "eslint"
-import { preset, presets, type PresetName } from "@kaiwen/ui-design-lint"
+import { preset, presets, type PresetName } from "@kaiwen-ui/design-lint"
 import { CliError, detectPlatform, findProject, presetFor, readConfig, readJson } from "./project.ts"
 
 export interface LintOptions {

@@ -15,7 +15,7 @@ import { NavigationDrawer } from "../mobile/overlays.tsx"
 import { ListItem } from "../mobile/lists.tsx"
 import { Text } from "../ui/text.tsx"
 import { MenuIcon } from "lucide-react-native"
-import { useText } from "@kaiwen/ui-core"
+import { useText } from "@kaiwen-ui/core"
 
 type Slot = React.ReactNode
 type Header = Pick<AppHeaderProps, "title" | "subtitle" | "actions">

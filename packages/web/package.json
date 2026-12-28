@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui",
+  "name": "@kaiwen-ui/web",
   "version": "0.1.0",
   "description": "Kaiwen UI components for React web and desktop webviews.",
   "license": "MIT",
@@ -89,8 +89,8 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kaiwen/ui-tokens": "workspace:^",
-    "@kaiwen/ui-core": "workspace:^",
+    "@kaiwen-ui/tokens": "workspace:^",
+    "@kaiwen-ui/core": "workspace:^",
     "@base-ui/react": "^1.10.0",
     "@shadcn/react": "^0.3.1",
     "class-variance-authority": "^0.7.1",

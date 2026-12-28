@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-semantic",
+  "name": "@kaiwen-ui/semantic",
   "version": "0.1.0",
   "description": "Optional semantic application tree, runtime tree and action registry.",
   "license": "MIT",

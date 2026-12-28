@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale } from "@kaiwen/ui-core"
+import { useLocale } from "@kaiwen-ui/core"
 import * as React from "react"
 import { cn } from "../lib/utils.ts"
 import { Progress } from "../ui/progress.tsx"

@@ -38,9 +38,9 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   type ColumnDef,
-} from "@kaiwen/ui"
-import { useLocale, useT } from "@kaiwen/ui-core"
-import { PropertyGrid } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web"
+import { useLocale, useT } from "@kaiwen-ui/core"
+import { PropertyGrid } from "@kaiwen-ui/desktop"
 import { EllipsisIcon, LayoutGridIcon, ListIcon, PlusIcon, TableIcon } from "lucide-react"
 import * as React from "react"
 import { EmptyStatePanel, FilterToolbar, StatisticsRow, type Metric } from "../blocks/data.tsx"

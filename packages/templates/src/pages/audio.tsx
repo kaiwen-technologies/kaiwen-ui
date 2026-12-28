@@ -1,6 +1,6 @@
 "use client"
 
-import { Button, cn, IconButton, Slider, Text, Textarea, ToggleGroup, ToggleGroupItem } from "@kaiwen/ui"
+import { Button, cn, IconButton, Slider, Text, Textarea, ToggleGroup, ToggleGroupItem } from "@kaiwen-ui/web"
 import {
   AudioTimeline,
   LiveCaptions,
@@ -8,9 +8,9 @@ import {
   SpeechStatus,
   TranscriptionView,
   useSpeechToText,
-} from "@kaiwen/ui/audio"
-import { formatDuration, useLocale, type TranscriptSegment } from "@kaiwen/ui-core"
-import { SidebarSection, StatusBarItem } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web/audio"
+import { formatDuration, useLocale, type TranscriptSegment } from "@kaiwen-ui/core"
+import { SidebarSection, StatusBarItem } from "@kaiwen-ui/desktop"
 import {
   DownloadIcon,
   MicIcon,

@@ -1,4 +1,4 @@
-import { AgentStatus } from "@kaiwen/ui/ai"
+import { AgentStatus } from "@kaiwen-ui/web/ai"
 import { each } from "./_shared.tsx"
 
 export const Statuses = each(

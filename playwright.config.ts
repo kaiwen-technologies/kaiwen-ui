@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test"
 
-// Tests run against the built site: pnpm --filter @kaiwen/docs build
+// Tests run against the built site: pnpm --filter @kaiwen-ui/docs build
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,

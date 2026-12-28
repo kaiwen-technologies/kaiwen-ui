@@ -1,6 +1,6 @@
-import type { ThemeConfig } from "@kaiwen/ui-tokens"
-import { defaultTheme } from "@kaiwen/ui-tokens"
-import { browserStorage } from "@kaiwen/ui/theme"
+import type { ThemeConfig } from "@kaiwen-ui/tokens"
+import { defaultTheme } from "@kaiwen-ui/tokens"
+import { browserStorage } from "@kaiwen-ui/web/theme"
 import { navigate } from "./router.ts"
 
 /** The themes of the Studio in this browser. */

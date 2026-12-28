@@ -53,7 +53,7 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 import {
   Form,
   FormControl,
@@ -62,7 +62,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@kaiwen/ui/form"
+} from "@kaiwen-ui/web/form"
 import { useForm } from "react-hook-form"
 
 export const ButtonExample = () => (
@@ -117,8 +117,8 @@ export const SplitButtonExample = () => (
 )
 export const CopyButtonExample = () => (
   <div className="flex items-center gap-2 rounded-md border px-2 py-1 font-mono text-xs">
-    pnpm add @kaiwen/ui
-    <CopyButton value="pnpm add @kaiwen/ui" />
+    pnpm add @kaiwen-ui/web
+    <CopyButton value="pnpm add @kaiwen-ui/web" />
   </div>
 )
 export const ToggleExample = () => (

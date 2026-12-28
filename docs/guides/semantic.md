@@ -7,7 +7,7 @@ description: Give tools a readable description of the running interface.
 The semantic registry is an optional, in-memory description of pages, controls and actions. Test tools, voice control, assistants and the inspector can use it instead of guessing from the DOM. It is off until you add the provider.
 
 ```tsx
-import { SemanticUIProvider, SemanticPage, useSemanticAction } from "@kaiwen/ui-semantic"
+import { SemanticUIProvider, SemanticPage, useSemanticAction } from "@kaiwen-ui/semantic"
 
 ;<SemanticUIProvider enabled={import.meta.env.DEV}>
   <SemanticPage id="page.document" title="Document">

@@ -1,5 +1,5 @@
-import { Badge, Button, Input, Text, ThemeScope, useTheme } from "@kaiwen/ui"
-import { useText } from "@kaiwen/ui-core"
+import { Badge, Button, Input, Text, ThemeScope, useTheme } from "@kaiwen-ui/web"
+import { useText } from "@kaiwen-ui/core"
 import {
   contrastReport,
   densities,
@@ -9,7 +9,7 @@ import {
   toHex,
   type ColorToken,
   type Density,
-} from "@kaiwen/ui-tokens"
+} from "@kaiwen-ui/tokens"
 import {
   ArchiveIcon,
   BellIcon,

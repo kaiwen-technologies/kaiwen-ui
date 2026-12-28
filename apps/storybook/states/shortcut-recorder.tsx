@@ -1,4 +1,4 @@
-import { ShortcutRecorder } from "@kaiwen/ui-desktop"
+import { ShortcutRecorder } from "@kaiwen-ui/desktop"
 import type { StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"

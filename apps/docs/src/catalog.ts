@@ -1,29 +1,72 @@
-import type { L } from "@kaiwen/ui-core"
-import { docs, manifest, type ManifestItem } from "@kaiwen/ui-manifest"
-import { getTemplate } from "@kaiwen/ui-templates"
+import type { L } from "@kaiwen-ui/core"
+import { docs, manifest, type ManifestItem } from "@kaiwen-ui/manifest"
+import { getTemplate } from "@kaiwen-ui/templates"
 import architecture from "../../../docs/architecture/overview.md?raw"
 import changelog from "../../../CHANGELOG.md?raw"
 import contributing from "../../../CONTRIBUTING.md?raw"
 import principles from "../../../DESIGN_PRINCIPLES.md?raw"
+import translations from "../../../packages/manifest/descriptions.tr.json"
+
+/** An English text of the catalog with its Turkish translation, for `useText`. */
+export const inBoth = (text = ""): L => [text, (translations as Record<string, string>)[text] ?? text]
+
+/** Turkish pages: the guides, and the longer documents of the repository. */
+const turkish = import.meta.glob<string>(["../../../docs/guides/tr/*.md", "../../../docs/tr/*.md"], {
+  eager: true,
+  query: "?raw",
+  import: "default",
+})
+const turkishBody = (id: string) => {
+  const path = Object.keys(turkish).find((p) => p.endsWith(`/${id}.md`))
+  return path ? turkish[path]!.replaceAll("\r\n", "\n") : undefined
+}
 
 export interface Guide {
   id: string
-  title: string
-  description: string
-  body: string
+  title: L
+  description: L
+  body: L
 }
-const page = (id: string, title: string, description: string, source: string): Guide => ({
-  id,
-  title,
-  description,
-  body: source.replace(/^# .+\n+/, ""),
-})
+const page = (id: string, title: L, description: L, source: string): Guide => {
+  const body = source.replace(/^# .+\n+/, "")
+  return { id, title, description, body: [body, turkishBody(id) ?? body] }
+}
+const guide = (d: (typeof docs)[number]): Guide => {
+  const [, title = d.title, description = d.description, body = d.body] =
+    /^---\ntitle: (.+)\ndescription: (.+)\n---\n+([\s\S]+)$/.exec(turkishBody(d.id) ?? "") ?? []
+  return {
+    id: d.id,
+    title: [d.title, title],
+    description: [d.description, description],
+    body: [d.body, body],
+  }
+}
 export const guides: Guide[] = [
-  ...docs,
-  page("design-principles", "Design principles", "What the design system optimizes for.", principles),
-  page("architecture", "Architecture", "How the packages fit together.", architecture),
-  page("contributing", "Contributing", "Set up the repository and propose a change.", contributing),
-  page("changelog", "Changelog", "Notable changes per version.", changelog),
+  ...docs.map(guide),
+  page(
+    "design-principles",
+    ["Design principles", "Tasarım ilkeleri"],
+    ["What the design system optimizes for.", "Tasarım sisteminin neye öncelik verdiği."],
+    principles,
+  ),
+  page(
+    "architecture",
+    ["Architecture", "Mimari"],
+    ["How the packages fit together.", "Paketler birbirine nasıl bağlanıyor."],
+    architecture,
+  ),
+  page(
+    "contributing",
+    ["Contributing", "Katkıda bulunma"],
+    ["Set up the repository and propose a change.", "Depoyu kurun ve değişiklik önerin."],
+    contributing,
+  ),
+  page(
+    "changelog",
+    ["Changelog", "Değişiklik günlüğü"],
+    ["Notable changes per version.", "Sürümlere göre önemli değişiklikler. Yalnızca İngilizce."],
+    changelog,
+  ),
 ]
 export const isNative = (i: ManifestItem) => i.id.startsWith("native/")
 export const pathOf = (i: ManifestItem) =>
@@ -56,7 +99,7 @@ export const groups: Group[] = [
   {
     id: "desktop",
     title: ["Desktop components", "Masaüstü bileşenleri"],
-    match: (i) => i.package === "@kaiwen/ui-desktop",
+    match: (i) => i.package === "@kaiwen-ui/desktop",
   },
   { id: "web", title: ["Web components", "Web bileşenleri"], match: () => true },
 ]

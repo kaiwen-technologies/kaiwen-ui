@@ -1,4 +1,4 @@
-import { useLocale, useT } from "@kaiwen/ui-core"
+import { useLocale, useT } from "@kaiwen-ui/core"
 import { ChevronLeftIcon, ChevronRightIcon, SearchIcon, XIcon, type LucideIcon } from "lucide-react-native"
 import * as React from "react"
 import {

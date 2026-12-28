@@ -13,8 +13,8 @@ import {
   Text,
   useIsMobile,
   SheetBar,
-} from "@kaiwen/ui"
-import { useT, type PreferenceStorage } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { useT, type PreferenceStorage } from "@kaiwen-ui/core"
 import {
   ActivityBar,
   BottomPanel,
@@ -28,7 +28,7 @@ import {
   WorkspaceTabs,
   type ActivityItem,
   type WorkspaceTabsProps,
-} from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/desktop"
 import { ArrowLeftIcon, PanelBottomIcon, PanelLeftIcon, PanelRightIcon } from "lucide-react"
 import * as React from "react"
 import { useText } from "./text.ts"

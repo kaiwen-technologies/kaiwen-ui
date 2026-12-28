@@ -2,7 +2,7 @@
 "use client"
 
 import * as React from "react"
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { CheckIcon, XIcon } from "lucide-react"
 
 import { cn } from "../lib/utils.ts"

@@ -11,6 +11,15 @@ updates:
       - dependency-name: react-native
       - dependency-name: "expo*"
       - dependency-name: "react-native-*"
+      # Expo and React Native work with Babel 7.
+      - dependency-name: "@babel/*"
+        update-types: ["version-update:semver-major"]
+      # Follows the oldest supported Node version.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Version 9 has a new API. DataTable has to be rewritten for it by hand.
+      - dependency-name: "@tanstack/react-table"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

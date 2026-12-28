@@ -1,5 +1,5 @@
-import { useT } from "@kaiwen/ui-core"
-import { LanguageSettings, ThemeSettings } from "@kaiwen/ui-templates"
+import { useT } from "@kaiwen-ui/core"
+import { LanguageSettings, ThemeSettings } from "@kaiwen-ui/templates"
 
 export default function Settings() {
   const t = useT()

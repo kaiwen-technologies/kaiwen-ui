@@ -1,6 +1,6 @@
 "use client"
 
-import type { PreferenceStorage } from "@kaiwen/ui-core"
+import type { PreferenceStorage } from "@kaiwen-ui/core"
 import {
   defaultTheme,
   resolveTheme,
@@ -11,7 +11,7 @@ import {
   type ThemeConfig,
   type ThemeMode,
   type ThemeModePreference,
-} from "@kaiwen/ui-tokens"
+} from "@kaiwen-ui/tokens"
 import * as React from "react"
 
 export interface ThemeState {

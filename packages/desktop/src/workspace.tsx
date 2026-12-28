@@ -1,6 +1,6 @@
 "use client"
 
-import { useT, type PreferenceStorage } from "@kaiwen/ui-core"
+import { useT, type PreferenceStorage } from "@kaiwen-ui/core"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -26,7 +26,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   IconButton,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 import { CheckIcon, ChevronRightIcon, ChevronsUpDownIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
 import * as React from "react"
 import { usePersistentState } from "./layout-state.ts"

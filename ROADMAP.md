@@ -4,11 +4,9 @@ What is planned, not promised. Current state and known gaps are in [PROGRESS.md]
 
 ## Before 1.0
 
-- First npm release.
 - Run the mobile components on iOS and Android devices with VoiceOver and TalkBack, and fix what that shows.
 - Run the browser tests in Firefox and WebKit.
 - Signed desktop builds of the Tauri and Electron starters on macOS and Linux.
-- Guides in Turkish. The site interface and all components already have it.
 - Review by designers and by people who use assistive technology.
 
 ## Later

@@ -1,7 +1,7 @@
-import { Button, ThemeScope, ToggleGroup, ToggleGroupItem, useTheme } from "@kaiwen/ui"
-import { useText, type L } from "@kaiwen/ui-core"
-import { manifest, upstreamCoverage } from "@kaiwen/ui-manifest"
-import { defaultTheme, readableOn, type ThemeConfig } from "@kaiwen/ui-tokens"
+import { Button, ThemeScope, ToggleGroup, ToggleGroupItem, useTheme } from "@kaiwen-ui/web"
+import { useText, type L } from "@kaiwen-ui/core"
+import { manifest, upstreamCoverage } from "@kaiwen-ui/manifest"
+import { defaultTheme, readableOn, type ThemeConfig } from "@kaiwen-ui/tokens"
 import { ArrowRightIcon, CheckIcon, PaletteIcon } from "lucide-react"
 import * as React from "react"
 import { templates } from "./catalog.ts"
@@ -200,8 +200,8 @@ export function HomePage() {
           <Heading
             title={x(["Use it your way", "İstediğiniz gibi kullanın"])}
             text={x([
-              "Not on npm yet. Until the first release, build the packages from the repository.",
-              "Henüz npm'de değil. İlk sürüme kadar paketleri depodan derleyin.",
+              "Install the packages, copy the source, or let a coding agent read the library.",
+              "Paketleri kurun, kaynak kodunu kopyalayın ya da kütüphaneyi kodlama ajanınıza okutun.",
             ])}
             to="/docs/getting-started"
             link={x(["Getting started", "Başlangıç"])}
@@ -209,12 +209,9 @@ export function HomePage() {
           <div className="grid gap-6 md:grid-cols-3">
             {(
               [
-                [
-                  x(["Start an app", "Uygulama başlatın"]),
-                  "npx @kaiwen/ui-cli create my-app --platform web --starter minimal",
-                ],
-                [x(["Copy a component", "Bileşen kopyalayın"]), "npx shadcn@latest add @kaiwen/voice-picker"],
-                [x(["Give it to your agent", "Ajanınıza verin"]), "npx -y @kaiwen/ui-mcp"],
+                [x(["Start an app", "Uygulama başlatın"]), "npx kaiwen-ui create my-app"],
+                [x(["Copy a component", "Bileşen kopyalayın"]), "npx shadcn@latest add @kaiwen-ui/button"],
+                [x(["Give it to your agent", "Ajanınıza verin"]), "npx -y @kaiwen-ui/mcp"],
               ] as const
             ).map(([title, code]) => (
               <div key={title} className="min-w-0">

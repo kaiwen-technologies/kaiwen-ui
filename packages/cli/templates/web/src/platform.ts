@@ -1,4 +1,4 @@
-import { createWebPreviewAdapter } from "@kaiwen/ui-desktop"
+import { createWebPreviewAdapter } from "@kaiwen-ui/desktop"
 
 export const windowAdapter = createWebPreviewAdapter()
 export const showTitlebar = false

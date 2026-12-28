@@ -31,7 +31,7 @@ const sh = (command, cwd) =>
 const spec = (f) => `file:${join(packs, f).replaceAll("\\", "/")}`
 const local = Object.fromEntries(
   readdirSync(packs).map((f) => [
-    f.replace(/-\d+\.\d+\.\d+.*$/, "").replace(/^kaiwen-/, "@kaiwen/"),
+    f.replace(/-\d+\.\d+\.\d+.*$/, "").replace(/^kaiwen-ui-/, "@kaiwen-ui/"),
     spec(f),
   ]),
 )
@@ -42,7 +42,7 @@ writeFileSync(
   join(tool, "package.json"),
   JSON.stringify({
     private: true,
-    dependencies: { "@kaiwen/ui-cli": local["@kaiwen/ui-cli"], "@kaiwen/ui-mcp": local["@kaiwen/ui-mcp"] },
+    dependencies: { "kaiwen-ui": local["kaiwen-ui"], "@kaiwen-ui/mcp": local["@kaiwen-ui/mcp"] },
   }),
 )
 writeFileSync(
@@ -52,7 +52,7 @@ writeFileSync(
     .join("")}`,
 )
 await sh("pnpm install", tool)
-const kaiwen = `node "${join(tool, "node_modules/@kaiwen/ui-cli/dist/index.js")}"`
+const kaiwen = `node "${join(tool, "node_modules/kaiwen-ui/dist/index.js")}"`
 console.log(`CLI ${(await sh(`${kaiwen} --version`, tool)).trim()} works from its package`)
 
 let failed = 0

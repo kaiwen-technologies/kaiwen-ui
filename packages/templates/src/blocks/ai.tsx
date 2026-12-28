@@ -16,7 +16,7 @@ import {
   Switch,
   Text,
   Textarea,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 import {
   AgentActivity,
   AgentTree,
@@ -33,7 +33,7 @@ import {
   type AgentEvent,
   type PlanStep,
   type ToolCallProps,
-} from "@kaiwen/ui/ai"
+} from "@kaiwen-ui/web/ai"
 import {
   useLocale,
   useT,
@@ -42,8 +42,8 @@ import {
   type ChatMessage,
   type RunStatus,
   type SelectorOption,
-} from "@kaiwen/ui-core"
-import { SidebarItem, SidebarSection } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/core"
+import { SidebarItem, SidebarSection } from "@kaiwen-ui/desktop"
 import { MessageSquareIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import * as React from "react"
 import { useText, type L } from "../text.ts"
@@ -161,7 +161,7 @@ export function ChatPanel({
   )
 }
 // Markdown rendering is large, so it arrives after the first paint. Until then the text is shown as it is.
-const Markdown = React.lazy(() => import("@kaiwen/ui/response").then((m) => ({ default: m.Response })))
+const Markdown = React.lazy(() => import("@kaiwen-ui/web/response").then((m) => ({ default: m.Response })))
 function DefaultMessage({ message, onRegenerate }: { message: ChatMessage; onRegenerate?: () => void }) {
   return (
     <MessageView

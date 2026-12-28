@@ -1,4 +1,4 @@
-import { useLocale, useText, type L } from "@kaiwen/ui-core"
+import { useLocale, useText, type L } from "@kaiwen-ui/core"
 import {
   ActivityIcon,
   BellIcon,

@@ -21,8 +21,8 @@ import {
   SidebarTrigger,
   Switch,
   IconButton,
-} from "@kaiwen/ui"
-import type { AgentNode } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import type { AgentNode } from "@kaiwen-ui/core"
 import {
   createDemoTransport,
   AccountMenu,
@@ -105,7 +105,7 @@ import {
   type NavGroup,
   type PermissionState,
   type SettingValue,
-} from "@kaiwen/ui-templates"
+} from "@kaiwen-ui/templates"
 
 const now = Date.UTC(2026, 2, 12, 13, 45)
 const levels = Array.from({ length: 96 }, (_, i) =>

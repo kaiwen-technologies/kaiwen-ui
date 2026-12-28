@@ -1,7 +1,7 @@
 // Imports the ElevenLabs UI components that have no shadcn/ui equivalent.
 // Usage: node scripts/upstream/import-elevenlabs.mjs <path-to-elevenlabs-ui-checkout> [--force]
 // Provider-coupled components (voice-picker, conversation-bar, mic-selector, speech-input, use-scribe) are
-// reimplemented against @kaiwen/ui-core contracts instead; see docs/decisions/0004-provider-independence.md.
+// reimplemented against @kaiwen-ui/core contracts instead; see docs/decisions/0004-provider-independence.md.
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { sources } from "./sources.mjs"
 

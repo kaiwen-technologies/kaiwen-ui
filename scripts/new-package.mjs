@@ -4,18 +4,18 @@ const R = "react"
 const peerReact = { react: ">=19" }
 const defs = {
   tokens: {
-    name: "@kaiwen/ui-tokens",
+    name: "@kaiwen-ui/tokens",
     d: "Platform-independent design tokens and theme engine.",
     node: true,
   },
   core: {
-    name: "@kaiwen/ui-core",
+    name: "@kaiwen-ui/core",
     d: "Shared localization, formatting and platform-independent state for Kaiwen UI.",
     deps: { "intl-messageformat": "^13.0.0" },
     peer: peerReact,
   },
   web: {
-    name: "@kaiwen/ui",
+    name: "@kaiwen-ui/web",
     d: "Kaiwen UI components for React web and desktop webviews.",
     ws: ["tokens", "core"],
     peer: { ...peerReact, "react-dom": ">=19" },
@@ -46,44 +46,44 @@ const defs = {
     },
   },
   desktop: {
-    name: "@kaiwen/ui-desktop",
+    name: "@kaiwen-ui/desktop",
     d: "Desktop workspace components and window adapters for Kaiwen UI.",
     ws: ["core", "web"],
     peer: { ...peerReact, "react-dom": ">=19" },
     deps: { "lucide-react": "catalog:", "@tanstack/react-virtual": "^3.15.4" },
   },
   semantic: {
-    name: "@kaiwen/ui-semantic",
+    name: "@kaiwen-ui/semantic",
     d: "Optional semantic application tree, runtime tree and action registry.",
     peer: peerReact,
   },
   inspector: {
-    name: "@kaiwen/ui-inspector",
+    name: "@kaiwen-ui/inspector",
     d: "Optional developer inspector for Kaiwen UI semantic applications.",
     ws: ["web", "semantic", "tokens", "manifest", "core"],
     peer: { ...peerReact, "react-dom": ">=19" },
     deps: { "lucide-react": "catalog:" },
   },
   manifest: {
-    name: "@kaiwen/ui-manifest",
+    name: "@kaiwen-ui/manifest",
     d: "Component Intelligence: the generated catalog of Kaiwen UI.",
     node: true,
   },
   "design-lint": {
-    name: "@kaiwen/ui-design-lint",
+    name: "@kaiwen-ui/design-lint",
     d: "ESLint plugin and presets enforcing the Kaiwen UI design system.",
     node: true,
     peer: { eslint: ">=9" },
   },
   cli: {
-    name: "@kaiwen/ui-cli",
+    name: "kaiwen-ui",
     d: "The kaiwen command line interface.",
     node: true,
     ws: ["manifest", "tokens", "semantic", "design-lint"],
     bin: { kaiwen: "./dist/index.js" },
   },
   mcp: {
-    name: "@kaiwen/ui-mcp",
+    name: "@kaiwen-ui/mcp",
     d: "Read-only MCP server for discovering Kaiwen UI.",
     node: true,
     ws: ["manifest", "tokens"],
@@ -91,7 +91,7 @@ const defs = {
     deps: { "@modelcontextprotocol/sdk": "^1.32.3", zod: "catalog:" },
   },
   templates: {
-    name: "@kaiwen/ui-templates",
+    name: "@kaiwen-ui/templates",
     d: "Blocks, layouts and page templates composed from Kaiwen UI.",
     ws: ["web", "desktop", "core", "tokens"],
     peer: { ...peerReact, "react-dom": ">=19" },

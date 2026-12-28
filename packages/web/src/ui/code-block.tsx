@@ -7,7 +7,7 @@ import { cn } from "../lib/utils.ts"
 
 import { Button } from "./button.tsx"
 import { CheckIcon, CopyIcon } from "lucide-react"
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 
 const codeBlockVariants = cva(
   "rounded-md text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-2 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/60 group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",

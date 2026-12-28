@@ -1,4 +1,4 @@
-import { useT, type AgentNode, type ChatMessage, type RunStatus } from "@kaiwen/ui-core"
+import { useT, type AgentNode, type ChatMessage, type RunStatus } from "@kaiwen-ui/core"
 import { ArrowUpIcon, SquareIcon } from "lucide-react-native"
 import * as React from "react"
 import { ActivityIndicator, FlatList, TextInput, View, type ViewProps } from "react-native"

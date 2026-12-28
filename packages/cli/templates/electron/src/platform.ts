@@ -1,4 +1,4 @@
-import { createElectronAdapter, createWebPreviewAdapter, type ElectronWindowBridge } from "@kaiwen/ui-desktop"
+import { createElectronAdapter, createWebPreviewAdapter, type ElectronWindowBridge } from "@kaiwen-ui/desktop"
 
 declare global {
   interface Window {

@@ -1,7 +1,7 @@
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { manifest, starters } from "@kaiwen/ui-manifest"
+import { manifest, starters } from "@kaiwen-ui/manifest"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { compareReports, runCases, semanticCases, summarize, type BenchmarkReport } from "./bench/index.ts"
 import { run } from "./cli.ts"
@@ -34,7 +34,7 @@ describe("library commands", () => {
     ])
     const info = await run(["info", "button", "--format", "json"])
     expect(info).toMatchObject({ code: 0, json: true, data: { id: "button", registry: "button" } })
-    expect(info.text).toContain("npx shadcn@latest add @kaiwen/button")
+    expect(info.text).toContain("npx shadcn@latest add @kaiwen-ui/button")
   })
   it("explains mistakes", async () => {
     await expect(run(["info", "buton-group"])).rejects.toThrow('There is no "buton-group"')
@@ -125,7 +125,7 @@ it("adds the MCP server next to existing ones", async () => {
   ])
 })
 it("doctor reports missing packages", async () => {
-  const root = project("doctor", { "package.json": '{"dependencies":{"@kaiwen/ui":"1"}}' })
+  const root = project("doctor", { "package.json": '{"dependencies":{"@kaiwen-ui/web":"1"}}' })
   expect(await run(["doctor"], root)).toMatchObject({ code: 1 })
 })
 describe("create", () => {

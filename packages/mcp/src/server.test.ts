@@ -23,7 +23,7 @@ it("finds and describes items", async () => {
   expect(JSON.parse((await call("search", { query: "audio recorder" })).text)[0].id).toBe("audio-recorder")
   expect(JSON.parse((await call("get_item", { id: "button" })).text)).toMatchObject({
     id: "button",
-    install: { source: "npx shadcn@latest add @kaiwen/button" },
+    install: { source: "npx shadcn@latest add @kaiwen-ui/button" },
   })
   expect(await call("get_item", { id: "nothing-like-this" })).toMatchObject({ isError: true })
   expect(JSON.parse((await call("list", { kind: "template", platform: "web" })).text).total).toBe(178)

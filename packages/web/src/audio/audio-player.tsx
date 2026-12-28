@@ -17,7 +17,7 @@ import {
 import { Slider as SliderPrimitive } from "radix-ui"
 import { Check, PauseIcon, PlayIcon, Settings } from "lucide-react"
 
-import { formatDuration, useT } from "@kaiwen/ui-core"
+import { formatDuration, useT } from "@kaiwen-ui/core"
 import { Spinner } from "../ui/spinner.tsx"
 import { cn } from "../lib/utils.ts"
 import { Button } from "../ui/button.tsx"

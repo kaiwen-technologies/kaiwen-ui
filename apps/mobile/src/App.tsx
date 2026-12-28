@@ -1,4 +1,4 @@
-import { useText } from "@kaiwen/ui-core"
+import { useText } from "@kaiwen-ui/core"
 import {
   AppHeader,
   IconButton,
@@ -9,9 +9,9 @@ import {
   SegmentedControl,
   useTheme,
   type NativeThemeState,
-} from "@kaiwen/ui-native"
-import { mobileTemplates, screens, type MobileTemplateId } from "@kaiwen/ui-native/templates"
-import type { ThemeConfig } from "@kaiwen/ui-tokens"
+} from "@kaiwen-ui/native"
+import { mobileTemplates, screens, type MobileTemplateId } from "@kaiwen-ui/native/templates"
+import type { ThemeConfig } from "@kaiwen-ui/tokens"
 import { StatusBar } from "expo-status-bar"
 import { XIcon } from "lucide-react-native"
 import * as React from "react"

@@ -1,5 +1,5 @@
-import { useT } from "@kaiwen/ui-core"
-import { Button, Text } from "@kaiwen/ui-native"
+import { useT } from "@kaiwen-ui/core"
+import { Button, Text } from "@kaiwen-ui/native"
 import * as React from "react"
 import { View } from "react-native"
 

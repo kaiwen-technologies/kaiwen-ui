@@ -1,8 +1,8 @@
 "use client"
 
-import { Alert, AlertDescription, Button } from "@kaiwen/ui"
-import { useLocale, type PreferenceStorage } from "@kaiwen/ui-core"
-import { usePersistentState } from "@kaiwen/ui-desktop"
+import { Alert, AlertDescription, Button } from "@kaiwen-ui/web"
+import { useLocale, type PreferenceStorage } from "@kaiwen-ui/core"
+import { usePersistentState } from "@kaiwen-ui/desktop"
 import {
   AccessibilityIcon,
   ArchiveIcon,

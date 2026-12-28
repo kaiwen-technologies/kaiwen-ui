@@ -41,7 +41,7 @@ const project = new Project({
 const packages: { dir: string; name: string; platforms: Platform[]; entries: string[] }[] = [
   {
     dir: "web",
-    name: "@kaiwen/ui",
+    name: "@kaiwen-ui/web",
     platforms: ["web", "desktop"],
     entries: [
       "index.ts",
@@ -53,27 +53,27 @@ const packages: { dir: string; name: string; platforms: Platform[]; entries: str
       "ui/form.tsx",
     ],
   },
-  { dir: "desktop", name: "@kaiwen/ui-desktop", platforms: ["desktop", "web"], entries: ["index.ts"] },
+  { dir: "desktop", name: "@kaiwen-ui/desktop", platforms: ["desktop", "web"], entries: ["index.ts"] },
   {
     dir: "native",
-    name: "@kaiwen/ui-native",
+    name: "@kaiwen-ui/native",
     platforms: ["ios", "android"],
     entries: [
       "index.ts",
       ...(existsSync("packages/native/src/templates/index.ts") ? ["templates/index.ts"] : []),
     ],
   },
-  { dir: "templates", name: "@kaiwen/ui-templates", platforms: ["web", "desktop"], entries: ["index.ts"] },
+  { dir: "templates", name: "@kaiwen-ui/templates", platforms: ["web", "desktop"], entries: ["index.ts"] },
   {
     dir: "semantic",
-    name: "@kaiwen/ui-semantic",
+    name: "@kaiwen-ui/semantic",
     platforms: ["web", "desktop", "ios", "android"],
     entries: ["index.ts"],
   },
-  { dir: "inspector", name: "@kaiwen/ui-inspector", platforms: ["web", "desktop"], entries: ["index.ts"] },
+  { dir: "inspector", name: "@kaiwen-ui/inspector", platforms: ["web", "desktop"], entries: ["index.ts"] },
   {
     dir: "core",
-    name: "@kaiwen/ui-core",
+    name: "@kaiwen-ui/core",
     platforms: ["web", "desktop", "ios", "android"],
     entries: ["index.ts"],
   },
@@ -492,8 +492,8 @@ for (const t of templates) {
     name: t.title[0],
     titleTr: t.title[1],
     kind: "template",
-    package: "@kaiwen/ui-templates",
-    import: "@kaiwen/ui-templates",
+    package: "@kaiwen-ui/templates",
+    import: "@kaiwen-ui/templates",
     exports: [],
     category: t.category,
     description: t.description[0],
@@ -507,7 +507,7 @@ for (const t of templates) {
     related: [],
     tokens: tokensOf(text),
     file: path,
-    install: "pnpm add @kaiwen/ui-templates",
+    install: "pnpm add @kaiwen-ui/templates",
     usage: `const Page = React.lazy(getTemplate("${t.id}")!.load)`,
     accessibility: [],
     localized: true,
@@ -537,8 +537,8 @@ if (existsSync("packages/native/src/templates/catalog.ts")) {
       name: t.title[0],
       titleTr: t.title[1],
       kind: "template",
-      package: "@kaiwen/ui-native",
-      import: "@kaiwen/ui-native/templates",
+      package: "@kaiwen-ui/native",
+      import: "@kaiwen-ui/native/templates",
       exports: [],
       category: "mobile",
       description: t.description[0],
@@ -552,7 +552,7 @@ if (existsSync("packages/native/src/templates/catalog.ts")) {
       related: [],
       tokens: tokensOf(file.getFullText()),
       file: path,
-      install: "npx expo install @kaiwen/ui-native",
+      install: "npx expo install @kaiwen-ui/native",
       usage: `const Screen = screens["${t.id}"]`,
       accessibility: [],
       localized: true,
@@ -645,7 +645,7 @@ items.sort((a, b) => a.id.localeCompare(b.id))
   const templates = items.filter((i) => i.id.startsWith("native/template/"))
   files.push([
     "Templates",
-    `import { screens } from "@kaiwen/ui-native/templates"\n\nexport default { title: "Templates", parameters: { fullscreen: true } } satisfies Meta\n${templates
+    `import { screens } from "@kaiwen-ui/native/templates"\n\nexport default { title: "Templates", parameters: { fullscreen: true } } satisfies Meta\n${templates
       .map((t) => {
         const id = t.id.slice(16)
         const name = id.replace(/(^|-)(\w)/g, (_, _d, c: string) => c.toUpperCase())
@@ -699,7 +699,7 @@ const llms = `# Kaiwen UI
 
 > A compact, content-first design system for web, desktop (Tauri, Electron) and mobile (React Native) apps. MIT licensed. React 19, Tailwind CSS 4.
 
-Search here before writing a component. Full metadata with props, variants, examples and dependencies is in \`@kaiwen/ui-manifest\`. The MCP server \`@kaiwen/ui-mcp\` and \`kaiwen search\` read the same data. The packages are not on npm yet.
+Search here before writing a component. Full metadata with props, variants, examples and dependencies is in \`@kaiwen-ui/manifest\`. The MCP server \`@kaiwen-ui/mcp\` and \`kaiwen search\` read the same data. The packages are not on npm yet.
 
 ## Guides
 

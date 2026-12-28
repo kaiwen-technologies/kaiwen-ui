@@ -1,5 +1,5 @@
-import { Bar, BarChart, ChartContainer, ChartTooltip, ChartTooltipContent, XAxis } from "@kaiwen/ui/chart"
-import { useLocale, useText } from "@kaiwen/ui-core"
+import { Bar, BarChart, ChartContainer, ChartTooltip, ChartTooltipContent, XAxis } from "@kaiwen-ui/web/chart"
+import { useLocale, useText } from "@kaiwen-ui/core"
 
 const hours = [3.5, 5, 4.2, 6.4, 5.8, 2, 1.2]
 export default function WeekChart() {

@@ -1,4 +1,4 @@
-import { TreeView, type TreeNode } from "@kaiwen/ui-desktop"
+import { TreeView, type TreeNode } from "@kaiwen-ui/desktop"
 import type { StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { long } from "./_shared.tsx"

@@ -11,9 +11,9 @@ import {
   TabsTrigger,
   Text,
   ThemeScope,
-} from "@kaiwen/ui"
-import { useLocale } from "@kaiwen/ui-core"
-import { PropertyGrid } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web"
+import { useLocale } from "@kaiwen-ui/core"
+import { PropertyGrid } from "@kaiwen-ui/desktop"
 import { PuzzleIcon, StarIcon } from "lucide-react"
 import * as React from "react"
 import { FileUploadForm, SchemaForm, SearchForm } from "../blocks/forms.tsx"

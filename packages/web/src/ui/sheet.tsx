@@ -7,7 +7,7 @@ import { Dialog as SheetPrimitive } from "radix-ui"
 
 import { Button } from "./button.tsx"
 import { XIcon } from "lucide-react"
-import { Msg } from "@kaiwen/ui-core"
+import { Msg } from "@kaiwen-ui/core"
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />

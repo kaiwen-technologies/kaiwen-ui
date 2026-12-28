@@ -7,7 +7,7 @@ description: Tokens, modes, density, contrast and exports.
 A theme is a JSON object. Everything except the name is optional.
 
 ```ts
-import { defineTheme } from "@kaiwen/ui-tokens"
+import { defineTheme } from "@kaiwen-ui/tokens"
 
 export const theme = defineTheme({
   name: "Forest",

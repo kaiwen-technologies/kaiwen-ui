@@ -63,7 +63,7 @@ for (const file of readdirSync(from).filter((f) => f.endsWith(".tsx"))) {
   if (s.includes(">Close<"))
     s = s
       .replace(">Close<", '><Msg id="common.close" /><')
-      .replace(/^/, "import { Msg } from '@kaiwen/ui-core';\n")
+      .replace(/^/, "import { Msg } from '@kaiwen-ui/core';\n")
   writeFileSync(target, s)
   report.push(`wrote ${file}`)
 }

@@ -5,7 +5,7 @@ A pnpm workspace. Packages are published separately and share one version.
 ## Packages
 
 ```text
-tokens ── core ── web (@kaiwen/ui) ── desktop ── templates
+tokens ── core ── web (@kaiwen-ui/web) ── desktop ── templates
    │        └──── native
    └── semantic ── inspector
 manifest ── cli, mcp          design-lint

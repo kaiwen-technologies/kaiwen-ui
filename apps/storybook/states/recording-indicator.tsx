@@ -1,4 +1,4 @@
-import { RecordingIndicator } from "@kaiwen/ui/audio"
+import { RecordingIndicator } from "@kaiwen-ui/web/audio"
 import type { StoryObj } from "@storybook/react-vite"
 import { show } from "./_shared.tsx"
 

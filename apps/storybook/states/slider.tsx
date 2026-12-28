@@ -1,4 +1,4 @@
-import { Slider } from "@kaiwen/ui"
+import { Slider } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
 import { show } from "./_shared.tsx"

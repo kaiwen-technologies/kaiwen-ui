@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
-import { validateTheme } from "@kaiwen/ui-tokens"
+import { validateTheme } from "@kaiwen-ui/tokens"
 import {
   allDependencies,
   CliError,
@@ -60,14 +60,16 @@ export function doctor(cwd: string): Check[] {
     need("uniwind", 1)
   }
   const own = Object.keys(deps)
-    .filter((d) => d.startsWith("@kaiwen/ui"))
+    .filter((d) => d.startsWith("@kaiwen-ui/"))
     .map((d) => [d, installed(root, d)] as const)
   const registry = existsSync(join(root, "components.json"))
   if (!own.length)
     add(
       "Kaiwen UI",
       registry ? "ok" : "warning",
-      registry ? "Source components through components.json" : "No @kaiwen/ui package and no components.json",
+      registry
+        ? "Source components through components.json"
+        : "No @kaiwen-ui/web package and no components.json",
     )
   else {
     const versions = new Set(own.map(([, v]) => v))
@@ -82,7 +84,7 @@ export function doctor(cwd: string): Check[] {
           : `Mixed versions: ${own.map(([d, v]) => `${d}@${v}`).join(", ")}`,
       )
     const css = [...styles(root)].map((f) => readFileSync(f, "utf8"))
-    const entry = platform === "expo" ? "@kaiwen/ui-native/styles.css" : "@kaiwen/ui/styles.css"
+    const entry = platform === "expo" ? "@kaiwen-ui/native/styles.css" : "@kaiwen-ui/web/styles.css"
     add(
       "Styles",
       css.some((c) => c.includes(entry)) ? "ok" : "error",
@@ -92,7 +94,7 @@ export function doctor(cwd: string): Check[] {
     )
     for (const [d] of own)
       if (
-        ["@kaiwen/ui-desktop", "@kaiwen/ui-templates", "@kaiwen/ui-inspector"].includes(d) &&
+        ["@kaiwen-ui/desktop", "@kaiwen-ui/templates", "@kaiwen-ui/inspector"].includes(d) &&
         !css.some((c) => new RegExp(`@source[^;]+${d}/`).test(c))
       )
         add("Tailwind sources", "warning", `Add @source for ${d}, or its classes are not generated`)

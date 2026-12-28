@@ -1,4 +1,4 @@
-import { ToolCall } from "@kaiwen/ui/ai"
+import { ToolCall } from "@kaiwen-ui/web/ai"
 import type { StoryObj } from "@storybook/react-vite"
 import { each, long } from "./_shared.tsx"
 

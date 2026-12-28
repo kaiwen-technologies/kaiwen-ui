@@ -9,7 +9,7 @@ You need Node 22.12 or newer and pnpm 11.
 ```bash
 pnpm install
 pnpm generate
-pnpm --filter @kaiwen/docs dev
+pnpm --filter @kaiwen-ui/docs dev
 ```
 
 The site runs on http://localhost:5180 and reads the package sources, so edits appear at once.
@@ -24,12 +24,12 @@ pnpm build
 pnpm test:e2e
 ```
 
-Mobile components have their own tests: `pnpm --filter @kaiwen/ui-native test`. CI runs all of these.
+Mobile components have their own tests: `pnpm --filter @kaiwen-ui/native test`. CI runs all of these.
 
 ## Add or change a component
 
 1. Write it in the package for its platform and export it from the index.
-2. Add its description to `packages/manifest/meta.ts`.
+2. Add its description to `packages/manifest/meta.ts`, and the Turkish one to `packages/manifest/descriptions.tr.json`.
 3. Add an example to `packages/examples` (or `apps/mobile/src/examples`). Tests, the site and Storybook use the same example.
 4. Put user-visible text in the message catalog in English and Turkish.
 5. Run `pnpm generate` and commit the generated files.
@@ -42,6 +42,6 @@ Only code with a compatible license can be added. Keep the source comment in the
 
 ## Pull requests
 
-Keep one topic per pull request. Add a changeset with `pnpm changeset` when a published package changes. Describe what you tested, and include a screenshot for visual changes.
+Keep one topic per pull request. Add a line under "Unreleased" in the [changelog](CHANGELOG.md) when a published package changes. Describe what you tested, and include a screenshot for visual changes.
 
 By contributing you agree that your work is released under the MIT license.

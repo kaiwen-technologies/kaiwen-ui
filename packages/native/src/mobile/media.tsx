@@ -4,7 +4,7 @@ import {
   type SpeechSession,
   type SpeechState,
   type SpeechToTextAdapter,
-} from "@kaiwen/ui-core"
+} from "@kaiwen-ui/core"
 import {
   CameraIcon,
   FileIcon,
@@ -130,7 +130,7 @@ export function AudioLevels({
   )
 }
 
-/** Recording engine contract. `createExpoRecorder` in "@kaiwen/ui-native/expo" implements it. */
+/** Recording engine contract. `createExpoRecorder` in "@kaiwen-ui/native/expo" implements it. */
 export interface RecorderAdapter {
   /** Must ask for permission itself; reject when it is refused. */
   start(onLevel: (level: number) => void): Promise<void>

@@ -1,4 +1,4 @@
-import type { AgentNode, ChatMessage, L, SpeechState, SpeechToTextAdapter, TextFn } from "@kaiwen/ui-core"
+import type { AgentNode, ChatMessage, L, SpeechState, SpeechToTextAdapter, TextFn } from "@kaiwen-ui/core"
 import type { RecorderAdapter } from "../mobile/media.tsx"
 
 /** Fixed clock so previews and screenshots do not change from day to day. */

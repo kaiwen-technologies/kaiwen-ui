@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 // Runs the built Storybook: every item once, and every story with states, keyboard steps or an accessibility result.
 const file = "apps/storybook/dist/index.json"
-if (!existsSync(file)) throw new Error("Build Storybook first: pnpm --filter @kaiwen/storybook build")
+if (!existsSync(file)) throw new Error("Build Storybook first: pnpm --filter @kaiwen-ui/storybook build")
 const settings = new Set(["Light", "Dark", "Compact", "Touch", "Turkish", "Right To Left", "Phone"])
 const stories = Object.values(
   (

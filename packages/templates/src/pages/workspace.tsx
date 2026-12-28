@@ -1,8 +1,18 @@
 "use client"
 
-import { Button, cn, IconButton, Input, Kbd, Text, Textarea, ToggleGroup, ToggleGroupItem } from "@kaiwen/ui"
-import { Response } from "@kaiwen/ui/response"
-import { useLocale } from "@kaiwen/ui-core"
+import {
+  Button,
+  cn,
+  IconButton,
+  Input,
+  Kbd,
+  Text,
+  Textarea,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@kaiwen-ui/web"
+import { Response } from "@kaiwen-ui/web/response"
+import { useLocale } from "@kaiwen-ui/core"
 import {
   CommandPalette,
   FileTree,
@@ -16,7 +26,7 @@ import {
   useWorkspaceTabs,
   type PaletteCommand,
   type TreeNode,
-} from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/desktop"
 import {
   BookOpenIcon,
   BotIcon,

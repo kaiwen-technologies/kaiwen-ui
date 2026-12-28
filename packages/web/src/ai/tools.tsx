@@ -1,6 +1,6 @@
 "use client"
 
-import { useT, type RunStatus } from "@kaiwen/ui-core"
+import { useT, type RunStatus } from "@kaiwen-ui/core"
 import { BrainIcon, ShieldAlertIcon, WrenchIcon } from "lucide-react"
 import * as React from "react"
 import { cn } from "../lib/utils.ts"

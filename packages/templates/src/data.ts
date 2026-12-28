@@ -1,5 +1,5 @@
 /** Mock data shared by templates. Fictional people use example domains. */
-import type { AgentNode, RunStatus, SelectorOption, TranscriptSegment, VoiceOption } from "@kaiwen/ui-core"
+import type { AgentNode, RunStatus, SelectorOption, TranscriptSegment, VoiceOption } from "@kaiwen-ui/core"
 import type { L } from "./text.ts"
 
 /** Fixed clock, so previews, tests and screenshots stay stable. */

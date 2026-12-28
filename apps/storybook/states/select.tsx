@@ -1,4 +1,4 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@kaiwen/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 import { each, long, show } from "./_shared.tsx"

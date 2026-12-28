@@ -1,9 +1,9 @@
-# @kaiwen/ui-templates
+# @kaiwen-ui/templates
 
 Complete pages, blocks and layouts that load on demand.
 
 ```tsx
-import { getTemplate } from "@kaiwen/ui-templates"
+import { getTemplate } from "@kaiwen-ui/templates"
 
 const Page = React.lazy(getTemplate("ai-chat")!.load)
 ```

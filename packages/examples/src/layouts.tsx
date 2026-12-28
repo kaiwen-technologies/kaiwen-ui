@@ -29,7 +29,7 @@ import {
   Switch,
   Text,
   Textarea,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 import {
   FileTree,
   OutlineTree,
@@ -42,7 +42,7 @@ import {
   StatusBarItem,
   type TreeNode,
   type WorkspaceTab,
-} from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/desktop"
 import {
   ActivityBarLayout,
   ActivityFeed,
@@ -86,7 +86,7 @@ import {
   WorkspaceShell,
   type Metric,
   type NavGroup,
-} from "@kaiwen/ui-templates"
+} from "@kaiwen-ui/templates"
 
 const now = Date.UTC(2026, 2, 12, 13, 45)
 const files: TreeNode[] = [

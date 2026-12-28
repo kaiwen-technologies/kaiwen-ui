@@ -1,6 +1,6 @@
 "use client"
 
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import {
   cn,
   IconButton,
@@ -11,7 +11,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 import { XIcon } from "lucide-react"
 import * as React from "react"
 

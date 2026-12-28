@@ -1,8 +1,8 @@
 "use client"
 
-import { Button, Checkbox, Spinner, Text } from "@kaiwen/ui"
-import { useLocale } from "@kaiwen/ui-core"
-import { PropertyGrid } from "@kaiwen/ui-desktop"
+import { Button, Checkbox, Spinner, Text } from "@kaiwen-ui/web"
+import { useLocale } from "@kaiwen-ui/core"
+import { PropertyGrid } from "@kaiwen-ui/desktop"
 import {
   BugIcon,
   CloudOffIcon,

@@ -31,9 +31,9 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   useTheme,
-} from "@kaiwen/ui"
-import { useHistory, useText, type L, type TextFn } from "@kaiwen/ui-core"
-import { SidebarSection } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web"
+import { useHistory, useText, type L, type TextFn } from "@kaiwen-ui/core"
+import { SidebarSection } from "@kaiwen-ui/desktop"
 import {
   contrastReport,
   defaultTheme,
@@ -54,8 +54,8 @@ import {
   type SizeToken,
   type ThemeConfig,
   type ThemeMode,
-} from "@kaiwen/ui-tokens"
-import { browserStorage } from "@kaiwen/ui/theme"
+} from "@kaiwen-ui/tokens"
+import { browserStorage } from "@kaiwen-ui/web/theme"
 import {
   ChevronDownIcon,
   CopyPlusIcon,

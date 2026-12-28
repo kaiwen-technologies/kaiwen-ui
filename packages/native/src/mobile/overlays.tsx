@@ -1,4 +1,4 @@
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import type { LucideIcon } from "lucide-react-native"
 import * as React from "react"
 import { AccessibilityInfo, Modal, Pressable, ScrollView, useWindowDimensions, View } from "react-native"

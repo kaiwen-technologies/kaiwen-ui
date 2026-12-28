@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
+import { resolve } from "node:path"
 import { describe, expect, it } from "vitest"
 import {
   docs,
@@ -61,6 +62,25 @@ it("names registry items without slashes", () =>
   expect(
     ["button", "native/button", "template/ai-chat", "native/template/mobile-chat"].map(registryName),
   ).toEqual(["button", "rn-button", "page-ai-chat", "rn-page-mobile-chat"]))
+it("has a Turkish text for everything the site shows", () => {
+  const read = (path: string) =>
+    readFileSync(resolve(import.meta.dirname, "../../..", path), "utf8").replaceAll("\r\n", "\n")
+  const code = (body: string) => body.match(/^```[\s\S]*?^```$/gm)
+  const turkish = JSON.parse(read("packages/manifest/descriptions.tr.json")) as Record<string, string>
+  const shown = manifest.items.flatMap((i) => [
+    i.kind === "template" ? "" : i.description,
+    ...i.accessibility,
+    ...i.props.map((p) => p.description ?? ""),
+  ])
+  expect([...new Set(shown)].filter((text) => text && !turkish[text])).toEqual([])
+  expect(Object.keys(turkish).filter((text) => !shown.includes(text))).toEqual([])
+  for (const d of docs) {
+    const body = read(`docs/guides/tr/${d.id}.md`)
+    expect(body).toMatch(/^---\ntitle: .+\ndescription: .+\n---\n/)
+    expect(code(body), d.id).toEqual(code(d.body))
+    expect(body.match(/^## /gm)?.length, d.id).toBe(d.body.match(/^## /gm)?.length)
+  }
+})
 it("links guides and starters", () => {
   expect(docs.length).toBeGreaterThan(10)
   for (const s of starters) expect(s.platforms.length).toBeGreaterThan(0)

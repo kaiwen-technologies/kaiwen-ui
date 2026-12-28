@@ -65,7 +65,7 @@ function localize(file) {
   }
   for (const name of needT) file.getFunctionOrThrow(name).insertStatements(0, "const t = useT()")
   const named = [msg && "Msg", needT.size && "useT"].filter(Boolean)
-  if (named.length) file.addImportDeclaration({ moduleSpecifier: "@kaiwen/ui-core", namedImports: named })
+  if (named.length) file.addImportDeclaration({ moduleSpecifier: "@kaiwen-ui/core", namedImports: named })
 }
 
 function icons(file) {

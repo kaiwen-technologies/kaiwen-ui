@@ -106,7 +106,7 @@ export type NativeTheme = ReturnType<typeof themeToNative>
 
 export function themeToTypeScript(config: ThemeConfig): string {
   const { schemaVersion: _, ...rest } = config
-  return `import { defineTheme } from "@kaiwen/ui-tokens"\n\nexport const theme = defineTheme(${JSON.stringify(rest, null, 2)})\n`
+  return `import { defineTheme } from "@kaiwen-ui/tokens"\n\nexport const theme = defineTheme(${JSON.stringify(rest, null, 2)})\n`
 }
 export function themeToNativeSource(config: ThemeConfig): string {
   const both = {

@@ -1,14 +1,22 @@
 import * as React from "react"
-import { Button, Text, ThemeProvider, ThemeScope, useTheme, ToggleGroup, ToggleGroupItem } from "@kaiwen/ui"
-import { createMemoryStorage, LocaleProvider, Msg, useLocale } from "@kaiwen/ui-core"
-import { Inspector } from "@kaiwen/ui-inspector"
+import {
+  Button,
+  Text,
+  ThemeProvider,
+  ThemeScope,
+  useTheme,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@kaiwen-ui/web"
+import { createMemoryStorage, LocaleProvider, Msg, useLocale } from "@kaiwen-ui/core"
+import { Inspector } from "@kaiwen-ui/inspector"
 import {
   SemanticBoundary,
   SemanticPage,
   SemanticRegion,
   SemanticScope,
   SemanticUIProvider,
-} from "@kaiwen/ui-semantic"
+} from "@kaiwen-ui/semantic"
 
 const storage = createMemoryStorage()
 const Described = ({ path, children }: { path: string; children: React.ReactNode }) => (

@@ -1,4 +1,4 @@
-import { Msg } from "@kaiwen/ui-core"
+import { Msg } from "@kaiwen-ui/core"
 import { Icon } from "./icon.tsx"
 import { NativeOnlyAnimatedView } from "./native-only-animated-view.tsx"
 import { cn } from "../lib/utils.ts"

@@ -1,4 +1,4 @@
-/* Entry point: `@import "tailwindcss"; @import "uniwind"; @import "@kaiwen/ui-native/styles.css";` */
+/* Entry point: `@import "tailwindcss"; @import "uniwind"; @import "@kaiwen-ui/native/styles.css";` */
 @import "./tokens.generated.css";
 @source "..";
 

@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "../lib/utils.ts"
 import { Slot } from "radix-ui"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
-import { Msg, useT } from "@kaiwen/ui-core"
+import { Msg, useT } from "@kaiwen-ui/core"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   const t = useT()

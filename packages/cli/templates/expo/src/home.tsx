@@ -1,5 +1,5 @@
-import { useT } from "@kaiwen/ui-core"
-import { AppHeader, Button, IconButton, Input, SafeAreaContainer, Text } from "@kaiwen/ui-native"
+import { useT } from "@kaiwen-ui/core"
+import { AppHeader, Button, IconButton, Input, SafeAreaContainer, Text } from "@kaiwen-ui/native"
 import { Trash2Icon } from "lucide-react-native"
 import * as React from "react"
 import { FlatList, View } from "react-native"

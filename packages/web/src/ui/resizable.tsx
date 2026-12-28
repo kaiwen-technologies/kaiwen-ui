@@ -1,7 +1,7 @@
 // Adapted from shadcn/ui (MIT): https://ui.shadcn.com/docs/components/resizable
 "use client"
 
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { cn } from "../lib/utils.ts"
 import * as ResizablePrimitive from "react-resizable-panels"
 

@@ -40,10 +40,10 @@ import {
   VolumeControl,
   Waveform,
   wave,
-} from "@kaiwen/ui/audio"
-import { Orb } from "@kaiwen/ui/orb"
-import { Button, ToggleGroup, ToggleGroupItem } from "@kaiwen/ui"
-import { createDemoSpeechToText } from "@kaiwen/ui-templates"
+} from "@kaiwen-ui/web/audio"
+import { Orb } from "@kaiwen-ui/web/orb"
+import { Button, ToggleGroup, ToggleGroupItem } from "@kaiwen-ui/web"
+import { createDemoSpeechToText } from "@kaiwen-ui/templates"
 import { silence } from "./silence.ts"
 
 const levels = Array.from({ length: 96 }, (_, i) =>

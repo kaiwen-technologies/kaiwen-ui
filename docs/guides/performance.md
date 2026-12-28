@@ -17,9 +17,9 @@ A case counts as slower only when the median passes the threshold and the differ
 
 ## Bundle size
 
-- Import from the entry you need. `@kaiwen/ui` does not pull in charts, syntax highlighting, forms or 3D.
-- Import the parts of a chart, such as `BarChart` and `XAxis`, from `@kaiwen/ui/chart` and not from `recharts`. A second installed copy of `recharts` does not learn the size of the container, and the chart stays empty.
-- Load `@kaiwen/ui/orb`, `/highlight`, `/chart` and `/response` lazily.
+- Import from the entry you need. `@kaiwen-ui/web` does not pull in charts, syntax highlighting, forms or 3D.
+- Import the parts of a chart, such as `BarChart` and `XAxis`, from `@kaiwen-ui/web/chart` and not from `recharts`. A second installed copy of `recharts` does not learn the size of the container, and the chart stays empty.
+- Load `@kaiwen-ui/web/orb`, `/highlight`, `/chart` and `/response` lazily.
 - `getTemplate(id).load` loads one page family at a time.
 - `pnpm bundle` in the repository measures raw, minified and compressed sizes per component.
 
