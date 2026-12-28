@@ -51,6 +51,4 @@ The axe rule `label-content-name-mismatch` is experimental and turned off, and `
 
 ## Next
 
-1. Publish the first version and connect the packages to the Release workflow, as described in [docs/release.md](docs/release.md).
-2. Answer pages of the site with status 200. GitHub Pages serves them through `404.html` now, which search engines ignore.
-3. Run the Expo playground on an iOS and an Android device.
+1. Run the Expo playground on an iOS and an Android device.
