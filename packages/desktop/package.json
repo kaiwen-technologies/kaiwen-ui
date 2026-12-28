@@ -2,6 +2,7 @@
   "name": "@kaiwen-ui/desktop",
   "version": "0.1.0",
   "description": "Desktop workspace components and window adapters for Kaiwen UI.",
+  "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",
   "type": "module",
   "repository": {

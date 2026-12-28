@@ -2,6 +2,16 @@
 
 All packages share one version. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- Every package has a full README on npm: installation, examples and links
+
+### Fixed
+
+- The README of `@kaiwen-ui/desktop` imported from an entry point that does not exist
+
 ## 0.1.0 (2026-12-28)
 
 First public version.

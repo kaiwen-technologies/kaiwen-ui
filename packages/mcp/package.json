@@ -1,7 +1,8 @@
 {
   "name": "@kaiwen-ui/mcp",
   "version": "0.1.0",
-  "description": "Read-only MCP server for discovering Kaiwen UI.",
+  "description": "MCP server that lets coding assistants read Kaiwen UI.",
+  "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",
   "type": "module",
   "repository": {

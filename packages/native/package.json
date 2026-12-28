@@ -2,6 +2,7 @@
   "name": "@kaiwen-ui/native",
   "version": "0.1.0",
   "description": "Kaiwen UI components for React Native and Expo.",
+  "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",
   "type": "module",
   "repository": {

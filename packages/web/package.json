@@ -1,7 +1,8 @@
 {
   "name": "@kaiwen-ui/web",
   "version": "0.1.0",
-  "description": "Kaiwen UI components for React web and desktop webviews.",
+  "description": "React components for web and desktop apps: forms, data, AI chat, voice and charts.",
+  "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",
   "type": "module",
   "repository": {
