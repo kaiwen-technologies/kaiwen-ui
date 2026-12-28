@@ -9,19 +9,28 @@ import {
   SearchIcon,
   SettingsIcon,
   UserIcon,
+  ItalicIcon,
+  UnderlineIcon,
 } from "lucide-react"
-import { Button } from "@kaiwen/ui"
+import {
+  Button,
+  Sidebar,
+  SidebarContent,
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+  Switch,
+  IconButton,
+} from "@kaiwen/ui"
 import type { AgentNode } from "@kaiwen/ui-core"
 import {
   createDemoTransport,
   AccountMenu,
-  ActivityBarLayout,
   ActivityFeed,
   AgentActivityPanel,
   AgentConfigurationPanel,
   ApiKeyForm,
   ApplicationHeader,
-  ApplicationShell,
   ApplicationSidebar,
   ArtifactPanel,
   AttachmentPreview,
@@ -29,50 +38,34 @@ import {
   AudioPlaybackPanel,
   AudioSettings,
   AuditLog,
-  AuthenticationLayout,
   BreadcrumbNavigation,
-  CenteredFormLayout,
   ChartPanel,
   ChatComposer,
   ChatHistory,
   ChatPanel,
   CodeSnippet,
   CollapsibleSidebar,
-  CompactUtilityWindow,
   ConnectionPanel,
   ConversationList,
   createDemoSpeechToText,
-  DashboardLayout,
   demoTextToSpeech,
-  DesktopAppShell,
   DesktopToolbar,
   DeviceSelectionPanel,
   DiagnosticsPanel,
-  DocumentationLayout,
   DownloadQueue,
-  DualSidebarLayout,
-  EditorWorkspace,
-  Embedded,
   EmptyStatePanel,
   ErrorRecoveryPanel,
   FileUploadForm,
   FilterForm,
   FilterToolbar,
-  FloatingWindowLayout,
-  FullscreenWorkspace,
   IconSidebar,
-  InspectorWorkspace,
-  KnowledgeWorkspace,
   LanguageSettings,
   LoginForm,
-  Main,
   ManagedItem,
-  MasterDetailLayout,
   MetricGroup,
   MobileHeader,
   ModelConfigurationPanel,
   MultiLevelNavigation,
-  MultiPanelWorkspace,
   NotificationCenter,
   NotificationSettings,
   OtpForm,
@@ -85,7 +78,6 @@ import {
   PromptEditor,
   RecordingPanel,
   RegistrationForm,
-  ResponsivePanels,
   SchemaForm,
   SearchForm,
   SearchResults,
@@ -97,26 +89,18 @@ import {
   SettingsRow,
   SettingsSearch,
   SettingsSection,
-  SettingsWindowLayout,
   ShortcutSettings,
   SidebarApplicationLayout,
-  SingleSidebarLayout,
-  SplitScreenLayout,
   StatisticsRow,
-  TabbedWorkspace,
-  TerminalWorkspace,
   ThemeSettings,
   ToolExecutionPanel,
   TopNavigation,
-  TopNavigationLayout,
   TranscriptionPanel,
-  TrayPopupLayout,
   UpdatePanel,
   useChat,
   VoiceSelectionPanel,
   WaveformPanel,
   WorkspaceMenu,
-  WorkspaceShell,
   type AppNotification,
   type NavGroup,
   type PermissionState,
@@ -153,24 +137,10 @@ const groups: NavGroup[] = [
     ],
   },
 ]
-const activities = [
-  { id: "files", label: "Files", icon: <FolderIcon /> },
-  { id: "search", label: "Search", icon: <SearchIcon /> },
-]
-const tabs = {
-  tabs: [
-    { id: "a", title: "roadmap.md" },
-    { id: "b", title: "notes.md" },
-  ],
-  value: "a",
-  onValueChange: () => {},
-}
 const transport = createDemoTransport((prompt) => `You wrote: ${prompt}`)
 
 export const AccountMenuExample = () => (
-  <div className="w-56">
-    <AccountMenu account={{ id: "1", name: "Ada Aksoy", email: "ada@example.com" }} />
-  </div>
+  <AccountMenu account={{ id: "1", name: "Ada Aksoy", email: "ada@example.com" }} />
 )
 export const ActivityFeedExample = () => (
   <ActivityFeed
@@ -182,6 +152,9 @@ export const ActivityFeedExample = () => (
         text: ["changed the roadmap", "yol haritasını değiştirdi"],
         at: now - 300_000,
       },
+      { id: "2", actor: "Deniz", text: ["invited two people", "iki kişi davet etti"], at: now - 3_600_000 },
+      { id: "3", actor: "Mert", text: ["closed 4 issues", "4 kayıt kapattı"], at: now - 9_000_000 },
+      { id: "4", actor: "Ada", text: ["uploaded report.pdf", "report.pdf yükledi"], at: now - 90_000_000 },
     ]}
   />
 )
@@ -216,17 +189,26 @@ export function AgentConfigurationPanelExample() {
 export const ApiKeyFormExample = () => (
   <ApiKeyForm providers={[{ value: "local", label: "Local" }]} onSubmit={() => {}} />
 )
-export const ApplicationHeaderExample = () => (
-  <ApplicationHeader brand={<strong>Atlas</strong>} actions={<Button size="sm">New note</Button>} />
-)
+export function ApplicationHeaderExample() {
+  const [value, setValue] = React.useState("home")
+  return (
+    <ApplicationHeader
+      className="bg-toolbar rounded-lg border px-3 py-1.5"
+      brand={<strong>Atlas</strong>}
+      actions={<Button size="sm">New note</Button>}
+    >
+      <TopNavigation items={groups[0]!.items} value={value} onNavigate={setValue} />
+    </ApplicationHeader>
+  )
+}
 export function ApplicationSidebarExample() {
   const [value, setValue] = React.useState("home")
   return (
     <SidebarApplicationLayout
-      className="h-72 min-h-0"
+      className="h-80 overflow-hidden rounded-lg border"
       sidebar={<ApplicationSidebar collapsible="none" groups={groups} value={value} onNavigate={setValue} />}
     >
-      <p className="p-4 text-sm">{value}</p>
+      <PageHeader className="p-5" title="Atlas" description="Choose a page on the left." />
     </SidebarApplicationLayout>
   )
 }
@@ -287,14 +269,19 @@ export const BreadcrumbNavigationExample = () => (
 export const ChartPanelExample = () => (
   <ChartPanel
     title={["Runs", "Çalıştırma"]}
+    description={["Last seven days", "Son yedi gün"]}
     index="day"
     data={[
-      { day: "Mon", runs: 18 },
-      { day: "Tue", runs: 31 },
-      { day: "Wed", runs: 24 },
+      { day: "Mon", runs: 162 },
+      { day: "Tue", runs: 201 },
+      { day: "Wed", runs: 184 },
+      { day: "Thu", runs: 246 },
+      { day: "Fri", runs: 228 },
+      { day: "Sat", runs: 121 },
+      { day: "Sun", runs: 142 },
     ]}
     series={[{ key: "runs", label: ["Runs", "Çalıştırma"] }]}
-    height={180}
+    height={220}
   />
 )
 export const ChatComposerExample = () => <ChatComposer onSubmit={() => {}} onAttach={() => {}} />
@@ -321,12 +308,16 @@ export const CodeSnippetExample = () => (
 export function CollapsibleSidebarExample() {
   const [value, setValue] = React.useState("home")
   return (
-    <SidebarApplicationLayout
-      className="h-72 min-h-0"
-      sidebar={<CollapsibleSidebar groups={groups} value={value} onNavigate={setValue} />}
-    >
-      <p className="p-4 text-sm">{value}</p>
-    </SidebarApplicationLayout>
+    <SidebarProvider className="relative h-80 min-h-0 overflow-hidden rounded-lg border [&_[data-slot=sidebar-container]]:absolute [&_[data-slot=sidebar-container]]:h-full">
+      <CollapsibleSidebar groups={groups} value={value} onNavigate={setValue} />
+      <SidebarInset className="min-h-0">
+        <header className="flex h-(--k-toolbar) items-center gap-2 border-b px-2 text-sm">
+          <SidebarTrigger />
+          Atlas
+        </header>
+        <p className="text-muted-foreground p-4 text-sm">The button folds the sidebar into icons.</p>
+      </SidebarInset>
+    </SidebarProvider>
   )
 }
 export const ConnectionPanelExample = () => (
@@ -354,12 +345,27 @@ export function ConversationListExample() {
   )
 }
 export const DesktopToolbarExample = () => (
-  <DesktopToolbar
-    groups={[
-      [{ id: "bold", label: ["Bold", "Kalın"], icon: <BoldIcon />, onSelect: () => {} }],
-      [{ id: "copy", label: ["Copy", "Kopyala"], icon: <CopyIcon />, onSelect: () => {} }],
-    ]}
-  />
+  <div className="overflow-hidden rounded-lg border">
+    <DesktopToolbar
+      groups={[
+        [
+          { id: "bold", label: ["Bold", "Kalın"], icon: <BoldIcon />, onSelect: () => {} },
+          { id: "italic", label: ["Italic", "İtalik"], icon: <ItalicIcon />, onSelect: () => {} },
+          {
+            id: "underline",
+            label: ["Underline", "Altı çizili"],
+            icon: <UnderlineIcon />,
+            onSelect: () => {},
+          },
+        ],
+        [
+          { id: "copy", label: ["Copy", "Kopyala"], icon: <CopyIcon />, onSelect: () => {} },
+          { id: "search", label: ["Search", "Ara"], icon: <SearchIcon />, onSelect: () => {} },
+        ],
+      ]}
+    />
+    <p className="p-4 text-sm">We ship on Thursday.</p>
+  </div>
 )
 export function DeviceSelectionPanelExample() {
   const [value, setValue] = React.useState({ input: "", output: "" })
@@ -413,7 +419,7 @@ export const FileUploadFormExample = () => (
   <FileUploadForm accept="image/*" maxBytes={5e6} multiple onFiles={() => {}} />
 )
 export function FilterFormExample() {
-  const [value, setValue] = React.useState({} as Record<string, string>)
+  const [value, setValue] = React.useState({ status: "open" } as Record<string, string>)
   return (
     <FilterForm
       value={value}
@@ -427,27 +433,45 @@ export function FilterFormExample() {
             { value: "done", label: "Done" },
           ],
         },
+        {
+          id: "owner",
+          label: ["Owner", "Sahibi"],
+          options: [
+            { value: "ada", label: "Ada" },
+            { value: "deniz", label: "Deniz" },
+          ],
+        },
       ]}
     />
   )
 }
 export function FilterToolbarExample() {
+  const [query, setQuery] = React.useState("")
   const [value, setValue] = React.useState({} as Record<string, string>)
   return (
     <FilterToolbar
-      query=""
-      onQueryChange={() => {}}
+      query={query}
+      onQueryChange={setQuery}
       value={value}
       onValueChange={setValue}
-      filters={[{ id: "status", label: ["Status", "Durum"], options: [{ value: "open", label: "Open" }] }]}
-      actions={<Button size="sm">New</Button>}
+      filters={[
+        {
+          id: "status",
+          label: ["Status", "Durum"],
+          options: [
+            { value: "open", label: "Open" },
+            { value: "done", label: "Done" },
+          ],
+        },
+      ]}
+      actions={<Button>New project</Button>}
     />
   )
 }
 export function IconSidebarExample() {
   const [value, setValue] = React.useState("home")
   return (
-    <div className="flex h-56">
+    <div className="flex h-56 w-fit">
       <IconSidebar items={groups[0]!.items} value={value} onNavigate={setValue} />
     </div>
   )
@@ -472,12 +496,31 @@ export const ManagedItemExample = () => (
 export const MetricGroupExample = () => (
   <MetricGroup
     title={["This week", "Bu hafta"]}
-    metrics={[{ id: "runs", label: ["Runs", "Çalıştırma"], value: "1,284", change: 0.12, upIsGood: true }]}
+    metrics={[
+      { id: "runs", label: ["Runs", "Çalıştırma"], value: "1,284", change: 0.12, upIsGood: true },
+      { id: "errors", label: ["Errors", "Hata"], value: "12", change: -0.3, upIsGood: false },
+      { id: "cost", label: ["Cost", "Maliyet"], value: "$18.20", change: 0.04, upIsGood: false },
+    ]}
   />
 )
 export function MobileHeaderExample() {
   const [value, setValue] = React.useState("home")
-  return <MobileHeader title="Atlas" groups={groups} value={value} onNavigate={setValue} />
+  return (
+    <div className="mx-auto h-72 max-w-sm overflow-hidden rounded-lg border">
+      <MobileHeader
+        title="Atlas"
+        groups={groups}
+        value={value}
+        onNavigate={setValue}
+        actions={
+          <IconButton size="md" label="Search">
+            <SearchIcon />
+          </IconButton>
+        }
+      />
+      <p className="text-muted-foreground p-4 text-sm">The button opens the navigation from the side.</p>
+    </div>
+  )
 }
 export function ModelConfigurationPanelExample() {
   const [value, setValue] = React.useState({
@@ -498,28 +541,48 @@ export function ModelConfigurationPanelExample() {
   )
 }
 export function MultiLevelNavigationExample() {
-  const [value, setValue] = React.useState("home")
+  const [value, setValue] = React.useState("general")
   return (
-    <SidebarApplicationLayout
-      className="h-72 min-h-0"
-      sidebar={
-        <div className="w-56">
+    <SidebarProvider className="h-80 min-h-0 overflow-hidden rounded-lg border">
+      <Sidebar collapsible="none">
+        <SidebarContent>
           <MultiLevelNavigation groups={groups} value={value} onNavigate={setValue} />
-        </div>
-      }
-    >
-      <p className="p-4 text-sm">{value}</p>
-    </SidebarApplicationLayout>
+        </SidebarContent>
+      </Sidebar>
+      <PageHeader className="flex-1 p-5" title="Atlas" description="Branches open to show their pages." />
+    </SidebarProvider>
   )
 }
 export function NotificationCenterExample() {
-  const [value, setValue] = React.useState([
-    { id: "1", title: ["Build finished", "Derleme bitti"], at: now },
-  ] as AppNotification[])
+  const [value, setValue] = React.useState<AppNotification[]>([
+    {
+      id: "1",
+      title: ["Build finished", "Derleme bitti"],
+      body: ["All 128 tests passed.", "128 testin tamamı geçti."],
+      at: now - 120_000,
+    },
+    {
+      id: "2",
+      title: ["Storage is almost full", "Depolama dolmak üzere"],
+      body: ["48 of 50 GB used.", "50 GB'ın 48'i dolu."],
+      at: now - 5_400_000,
+      tone: "warning",
+    },
+    {
+      id: "3",
+      title: ["Deniz shared a note", "Deniz bir not paylaştı"],
+      at: now - 90_000_000,
+      read: true,
+    },
+  ])
   return <NotificationCenter now={now} items={value} onItemsChange={setValue} />
 }
 export function NotificationSettingsExample() {
-  const [value, setValue] = React.useState({ "builds.email": true } as Record<string, boolean>)
+  const [value, setValue] = React.useState<Record<string, boolean>>({
+    "builds.email": true,
+    "builds.push": true,
+    "mentions.push": true,
+  })
   return (
     <NotificationSettings
       value={value}
@@ -528,18 +591,23 @@ export function NotificationSettingsExample() {
         { id: "email", label: ["Email", "E-posta"] },
         { id: "push", label: ["Push", "Anlık"] },
       ]}
-      topics={[{ id: "builds", label: ["Builds", "Derlemeler"] }]}
+      topics={[
+        {
+          id: "builds",
+          label: ["Builds", "Derlemeler"],
+          description: ["When a build fails or recovers", "Derleme bozulunca ya da düzelince"],
+        },
+        {
+          id: "mentions",
+          label: ["Mentions", "Bahsetmeler"],
+          description: ["When someone writes your name", "Biri adınızı yazınca"],
+        },
+        { id: "digest", label: ["Weekly summary", "Haftalık özet"] },
+      ]}
     />
   )
 }
 export const OtpFormExample = () => <OtpForm onSubmit={() => {}} />
-export const PageHeaderExample = () => (
-  <PageHeader
-    title="Projects"
-    description="Everything shared with your team."
-    actions={<Button size="sm">New project</Button>}
-  />
-)
 export const PasswordFormExample = () => (
   <div className="w-full max-w-72">
     <PasswordForm onSubmit={() => {}} />
@@ -555,16 +623,22 @@ export const PermissionPromptExample = () => (
   />
 )
 export function PermissionSettingsExample() {
-  const [value, setValue] = React.useState("ask" as PermissionState)
+  const [value, setValue] = React.useState<Record<string, PermissionState>>({ files: "ask", mic: "granted" })
   return (
     <PermissionSettings
-      onChange={(_, state) => setValue(state)}
+      onChange={(id, state) => setValue({ ...value, [id]: state })}
       permissions={[
         {
           id: "files",
           label: ["Files", "Dosyalar"],
           description: ["Read files in this folder", "Bu klasördeki dosyaları okur"],
-          state: value,
+          state: value.files!,
+        },
+        {
+          id: "mic",
+          label: ["Microphone", "Mikrofon"],
+          description: ["Only while you dictate", "Yalnızca dikte ederken"],
+          state: value.mic!,
         },
       ]}
     />
@@ -605,6 +679,13 @@ export const SearchResultsExample = () => (
     onOpen={() => {}}
     hits={[
       { id: "1", title: "Release checklist", excerpt: "Check the release notes with Ada.", path: "Notes" },
+      {
+        id: "2",
+        title: "Interview notes",
+        excerpt: "The last release was easier to install.",
+        path: "Research",
+      },
+      { id: "3", title: "release.yml", excerpt: "name: release", path: "Atlas / workflows" },
     ]}
   />
 )
@@ -631,7 +712,10 @@ export function SettingControlExample() {
 export const SettingsFormExample = () => (
   <SettingsForm
     onSubmit={() => {}}
-    fields={[{ name: "proxy", label: ["Proxy", "Vekil sunucu"], type: "url" }]}
+    fields={[
+      { name: "name", label: ["Workspace name", "Çalışma alanı adı"], required: true },
+      { name: "proxy", label: ["Proxy", "Vekil sunucu"], type: "url" },
+    ]}
   />
 )
 export const SettingsGroupExample = () => (
@@ -641,15 +725,33 @@ export const SettingsGroupExample = () => (
         14 px
       </Button>
     </SettingsRow>
+    <SettingsRow label="Wrap long lines">
+      <Switch aria-label="Wrap long lines" defaultChecked />
+    </SettingsRow>
+    <SettingsRow label="Show line numbers">
+      <Switch aria-label="Show line numbers" />
+    </SettingsRow>
   </SettingsGroup>
 )
 export function SettingsListExample() {
-  const [value, setValue] = React.useState({ spell: true } as Record<string, SettingValue>)
+  const [value, setValue] = React.useState<Record<string, SettingValue>>({ spell: true, density: "compact" })
   return (
     <SettingsList
       values={value}
       onChange={(id, v) => setValue({ ...value, [id]: v })}
-      settings={[{ id: "spell", label: ["Check spelling", "Yazım denetimi"], type: "switch", value: true }]}
+      settings={[
+        { id: "spell", label: ["Check spelling", "Yazım denetimi"], type: "switch", value: true },
+        {
+          id: "density",
+          label: ["Density", "Yoğunluk"],
+          type: "segments",
+          value: "compact",
+          options: [
+            { value: "compact", label: "Compact" },
+            { value: "comfortable", label: "Comfortable" },
+          ],
+        },
+      ]}
     />
   )
 }
@@ -686,6 +788,9 @@ export const SettingsSectionExample = () => (
         English
       </Button>
     </SettingsRow>
+    <SettingsRow label="Open at login">
+      <Switch aria-label="Open at login" defaultChecked />
+    </SettingsRow>
   </SettingsSection>
 )
 export function ShortcutSettingsExample() {
@@ -704,7 +809,9 @@ export const StatisticsRowExample = () => (
   <StatisticsRow
     metrics={[
       { id: "runs", label: ["Runs", "Çalıştırma"], value: "1,284", change: 0.12, upIsGood: true },
-      { id: "errors", label: ["Errors", "Hata"], value: "12", change: -0.3 },
+      { id: "errors", label: ["Errors", "Hata"], value: "12", change: -0.3, upIsGood: false },
+      { id: "time", label: ["Median time", "Ortanca süre"], value: "42 s", change: -0.08, upIsGood: false },
+      { id: "cost", label: ["Cost", "Maliyet"], value: "$18.20" },
     ]}
   />
 )
@@ -767,203 +874,3 @@ export function WorkspaceMenuExample() {
     </div>
   )
 }
-export const WorkspaceShellExample = () => (
-  <WorkspaceShell title="Atlas" primary={<p className="p-3 text-sm">Files</p>} open={{ primary: true }}>
-    <p className="p-4 text-sm">Document</p>
-  </WorkspaceShell>
-)
-export function ActivityBarLayoutExample() {
-  const [value, setValue] = React.useState("files")
-  return (
-    <ActivityBarLayout
-      title="Atlas"
-      activity={{ items: activities, value, onValueChange: setValue }}
-      primary={<p className="p-3 text-sm">{value}</p>}
-    >
-      <p className="p-4 text-sm">Document</p>
-    </ActivityBarLayout>
-  )
-}
-export const ApplicationShellExample = () => (
-  <ApplicationShell header={<ApplicationHeader brand="Atlas" />}>
-    <p className="p-4 text-sm">Page</p>
-  </ApplicationShell>
-)
-export const AuthenticationLayoutExample = () => (
-  <AuthenticationLayout brand="Atlas">
-    <LoginForm onSubmit={() => {}} />
-  </AuthenticationLayout>
-)
-export const CenteredFormLayoutExample = () => (
-  <CenteredFormLayout>
-    <OtpForm onSubmit={() => {}} />
-  </CenteredFormLayout>
-)
-export const CompactUtilityWindowExample = () => (
-  <CompactUtilityWindow title="Quick note" footer={<Button size="sm">Save</Button>}>
-    <p className="p-3 text-sm">Write something down.</p>
-  </CompactUtilityWindow>
-)
-export const DashboardLayoutExample = () => (
-  <DashboardLayout title="Overview" description="Last 7 days">
-    <StatisticsRow metrics={[{ id: "runs", label: ["Runs", "Çalıştırma"], value: "1,284" }]} />
-  </DashboardLayout>
-)
-export const DesktopAppShellExample = () => (
-  <DesktopAppShell title="Atlas">
-    <p className="p-4 text-sm">Document</p>
-  </DesktopAppShell>
-)
-export const DocumentationLayoutExample = () => (
-  <DocumentationLayout
-    header={<ApplicationHeader brand="Docs" />}
-    navigation={<p className="p-3 text-sm">Pages</p>}
-    toc={<p className="p-3 text-sm">On this page</p>}
-  >
-    <p className="text-sm">Article</p>
-  </DocumentationLayout>
-)
-export const DualSidebarLayoutExample = () => (
-  <DualSidebarLayout
-    title="Atlas"
-    primary={<p className="p-3 text-sm">Files</p>}
-    secondary={<p className="p-3 text-sm">Outline</p>}
-  >
-    <p className="p-4 text-sm">Document</p>
-  </DualSidebarLayout>
-)
-export const EditorWorkspaceExample = () => (
-  <EditorWorkspace title="Atlas" primary={<p className="p-3 text-sm">Files</p>} tabs={tabs}>
-    <p className="p-4 font-mono text-xs">export default 1</p>
-  </EditorWorkspace>
-)
-export const EmbeddedExample = () => (
-  <Embedded>
-    <Main className="p-4 text-sm">Rendered as a plain element inside another page.</Main>
-  </Embedded>
-)
-export const FloatingWindowLayoutExample = () => (
-  <FloatingWindowLayout title="Now playing">
-    <p className="p-3 text-sm">Standup recording</p>
-  </FloatingWindowLayout>
-)
-export const FullscreenWorkspaceExample = () => (
-  <FullscreenWorkspace
-    toolbar={
-      <Button size="sm" variant="ghost">
-        Exit
-      </Button>
-    }
-  >
-    <p className="p-4 text-sm">Canvas</p>
-  </FullscreenWorkspace>
-)
-export const InspectorWorkspaceExample = () => (
-  <InspectorWorkspace title="Atlas" secondary={<p className="p-3 text-sm">Properties</p>}>
-    <p className="p-4 text-sm">Canvas</p>
-  </InspectorWorkspace>
-)
-export const KnowledgeWorkspaceExample = () => (
-  <KnowledgeWorkspace
-    title="Atlas"
-    activity={{ items: activities, value: "files" }}
-    primary={<p className="p-3 text-sm">Notes</p>}
-    tabs={tabs}
-  >
-    <p className="p-4 text-sm">Note</p>
-  </KnowledgeWorkspace>
-)
-export const MainExample = () => <Main className="p-4 text-sm">Page content</Main>
-export function MasterDetailLayoutExample() {
-  const [value, setValue] = React.useState(false)
-  return (
-    <MasterDetailLayout
-      className="h-64"
-      listLabel="Messages"
-      showDetail={value}
-      onBack={() => setValue(false)}
-      list={
-        <Button variant="ghost" onClick={() => setValue(true)}>
-          Release plan
-        </Button>
-      }
-      detail={<p className="p-4 text-sm">Message</p>}
-    />
-  )
-}
-export const MultiPanelWorkspaceExample = () => (
-  <MultiPanelWorkspace
-    title="Atlas"
-    panes={[
-      { id: "a", content: <p className="p-4 text-sm">Source</p> },
-      { id: "b", content: <p className="p-4 text-sm">Preview</p> },
-    ]}
-  />
-)
-export const ResponsivePanelsExample = () => (
-  <ResponsivePanels
-    panels={[
-      { id: "a", content: <p className="p-4 text-sm">Runs</p>, wide: true },
-      { id: "b", content: <p className="p-4 text-sm">Errors</p> },
-    ]}
-  />
-)
-export const SettingsWindowLayoutExample = () => (
-  <SettingsWindowLayout title="Settings" navigation={<p className="p-3 text-sm">General</p>}>
-    <p className="p-4 text-sm">Options</p>
-  </SettingsWindowLayout>
-)
-export function SidebarApplicationLayoutExample() {
-  const [value, setValue] = React.useState("home")
-  return (
-    <SidebarApplicationLayout
-      className="h-72 min-h-0"
-      sidebar={<ApplicationSidebar groups={groups} value={value} onNavigate={setValue} />}
-    >
-      <p className="p-4 text-sm">{value}</p>
-    </SidebarApplicationLayout>
-  )
-}
-export const SingleSidebarLayoutExample = () => (
-  <SingleSidebarLayout title="Atlas" primary={<p className="p-3 text-sm">Files</p>}>
-    <p className="p-4 text-sm">Document</p>
-  </SingleSidebarLayout>
-)
-export const SplitScreenLayoutExample = () => (
-  <SplitScreenLayout aside={<p className="p-6 text-sm">Work without waiting.</p>}>
-    <LoginForm onSubmit={() => {}} />
-  </SplitScreenLayout>
-)
-export const TabbedWorkspaceExample = () => (
-  <TabbedWorkspace title="Atlas" tabs={tabs}>
-    <p className="p-4 text-sm">Document</p>
-  </TabbedWorkspace>
-)
-export const TerminalWorkspaceExample = () => (
-  <TerminalWorkspace title="Atlas" bottom={<p className="p-3 font-mono text-xs">$ pnpm test</p>}>
-    <p className="p-4 text-sm">Editor</p>
-  </TerminalWorkspace>
-)
-export function TopNavigationLayoutExample() {
-  const [value, setValue] = React.useState("home")
-  return (
-    <TopNavigationLayout
-      brand="Atlas"
-      navigation={<TopNavigation items={groups[0]!.items} value={value} onNavigate={setValue} />}
-    >
-      <p className="p-4 text-sm">{value}</p>
-    </TopNavigationLayout>
-  )
-}
-export const TrayPopupLayoutExample = () => (
-  <TrayPopupLayout
-    header="Sync"
-    footer={
-      <Button size="sm" variant="ghost">
-        Open app
-      </Button>
-    }
-  >
-    <p className="p-3 text-sm">Up to date</p>
-  </TrayPopupLayout>
-)

@@ -1,8 +1,21 @@
-import { Badge, Checkbox, cn, Field, FieldLabel, Input, Text } from "@kaiwen/ui"
+import {
+  Badge,
+  Button,
+  Checkbox,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Field,
+  FieldLabel,
+  Input,
+  Text,
+  Spinner,
+} from "@kaiwen/ui"
 import { useText, type L } from "@kaiwen/ui-core"
-import { examples } from "@kaiwen/ui-examples"
+import { examples, Stage, stageOf, variants, type Variant } from "@kaiwen/ui-examples"
 import { getItem, searchItems, type ManifestItem, type Platform } from "@kaiwen/ui-manifest"
 import { PageHeader } from "@kaiwen/ui-templates"
+import { CodeIcon } from "lucide-react"
 import * as React from "react"
 import { catalog, isNative, pathOf } from "./catalog.ts"
 import { Column, NotFound } from "./guides-page.tsx"
@@ -101,50 +114,95 @@ class PreviewBoundary extends React.Component<
     )
   }
 }
-const lazy = new Map<string, React.ComponentType>()
-function Example({ id }: { id: string }) {
+const lazy = new Map<Variant["load"], React.ComponentType>()
+function Example({ load }: { load: Variant["load"] }) {
   const x = useText()
-  if (!lazy.has(id)) lazy.set(id, React.lazy(examples[id]))
-  const Component = lazy.get(id)!
+  if (!lazy.has(load)) lazy.set(load, React.lazy(load))
+  const Component = lazy.get(load)!
   return (
     <PreviewBoundary
       message={x(["The preview failed. Reload the page.", "Önizleme açılamadı. Sayfayı yenileyin."])}
     >
-      <React.Suspense fallback={null}>
+      <React.Suspense fallback={<Spinner className="text-muted-foreground mx-auto" />}>
         <Component />
       </React.Suspense>
     </PreviewBoundary>
   )
 }
+/** Popups may leave the box, so nothing here clips them vertically. */
+const InPage = ({ id, load }: { id: string; load: Variant["load"] }) => (
+  <div className="flex min-h-48 flex-col justify-center overflow-x-clip px-4 py-8 sm:px-8">
+    <Stage id={id}>
+      <Example load={load} />
+    </Stage>
+  </div>
+)
+function ShowCode({ code, label }: { code: string; label: string }) {
+  const x = useText()
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Collapsible open={open} onOpenChange={setOpen} className="border-t">
+      <CollapsibleTrigger asChild>
+        <Button variant="ghost" size="sm" className="text-muted-foreground m-1">
+          <CodeIcon />
+          {x(open ? ["Hide code", "Kodu gizle"] : ["View code", "Kodu göster"])}
+        </Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent className="px-2 pb-2">
+        <Code code={code} label={label} />
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+/** Examples that fill a window are drawn in one, so their breakpoints and scroll areas are real. */
 function Preview({ item }: { item: ManifestItem }) {
   const x = useText()
   const native = isNative(item)
-  const [viewport, setViewport] = React.useState<Viewport>("desktop")
+  const [viewport, setViewport] = React.useState<Viewport>(native ? "mobile" : "desktop")
   const src = native ? item.id.slice(7) : `example/${item.id}`
-  if (!native && !examples[item.id]) return null
+  const load = examples[item.id]
+  if (native ? !item.usage : !load) return null
+  const fills = stageOf(item.id) === "fill"
   return (
-    <section aria-label={x(["Preview", "Önizleme"])} className="mt-6 overflow-hidden rounded-lg border">
-      <div className="bg-toolbar flex h-9 items-center justify-end gap-1 border-b px-1.5">
-        {!native && <ViewportToggle value={viewport} onValueChange={setViewport} />}
+    <section aria-label={x(["Preview", "Önizleme"])} className="mt-6 rounded-lg border">
+      <div className="bg-toolbar flex h-[calc(var(--k-control-sm)+0.75rem)] items-center justify-end gap-1 rounded-t-lg border-b px-1.5">
+        <ViewportToggle value={viewport} onValueChange={setViewport} native={native} />
         <OpenFrame src={src} native={native} />
       </div>
-      {native || viewport !== "desktop" ? (
+      {native || fills || viewport !== "desktop" ? (
         <PreviewFrame
           src={src}
           native={native}
           title={item.name}
-          viewport={native ? "mobile" : viewport}
-          className="max-h-[36rem]"
+          viewport={viewport}
+          minWidth={fills ? 1040 : undefined}
+          className={viewport === "desktop" ? "h-[28rem]" : undefined}
         />
       ) : (
-        <div className="flex min-h-40 items-center justify-center overflow-x-auto p-6">
-          <div className={cn("flex w-full min-w-0 justify-center [&>*]:min-w-0")}>
-            <Example id={item.id} />
-          </div>
-        </div>
+        <InPage id={item.id} load={load!} />
+      )}
+      {item.usage && (
+        <ShowCode code={item.usage} label={x([`${item.name} example`, `${item.name} örneği`])} />
       )}
     </section>
   )
+}
+function Variants({ item }: { item: ManifestItem }) {
+  const x = useText()
+  return variants[item.id]?.map((v) => {
+    const code = item.examples?.find((e) => e.name === v.name)?.code
+    return (
+      <section key={v.name} aria-labelledby={`example-${v.name}`} className="mt-6">
+        <h3 id={`example-${v.name}`} className="mb-2 font-medium">
+          {x(v.title)}
+        </h3>
+        <div className="rounded-lg border">
+          <InPage id={item.id} load={v.load} />
+          {code && <ShowCode code={code} label={x([`${v.title[0]} example`, `${v.title[1]} örneği`])} />}
+        </div>
+      </section>
+    )
+  })
 }
 const Section = ({ title, children }: { title: L; children: React.ReactNode }) => {
   const x = useText()
@@ -214,8 +272,13 @@ export function ComponentPage({ id }: { id: string }) {
         </div>
       </Section>
       <Section title={["Usage", "Kullanım"]}>
-        <Code code={item.usage ?? `import { ${item.exports.join(", ")} } from "${item.import}"`} />
+        <Code code={`import { ${item.exports.join(", ")} } from "${item.import}"`} />
       </Section>
+      {!!variants[item.id] && (
+        <Section title={["Examples", "Örnekler"]}>
+          <Variants item={item} />
+        </Section>
+      )}
       {!!item.props.length && (
         <Section title={["Props", "Özellikler"]}>
           <div

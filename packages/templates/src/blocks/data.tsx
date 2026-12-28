@@ -20,12 +20,24 @@ import {
   TableRow,
   Text,
 } from "@kaiwen/ui"
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@kaiwen/ui/chart"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Line,
+  LineChart,
+  XAxis,
+  YAxis,
+} from "@kaiwen/ui/chart"
 import { useLocale } from "@kaiwen/ui-core"
 import { SearchHighlight } from "@kaiwen/ui-desktop"
 import { ArrowDownRightIcon, ArrowUpRightIcon, InboxIcon } from "lucide-react"
 import * as React from "react"
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 import { useText, type L } from "../text.ts"
 import { FilterForm, SearchForm, type FilterSpec } from "./forms.tsx"
 
@@ -74,14 +86,15 @@ export function StatisticsRow({ metrics, className }: { metrics: Metric[]; class
   return (
     <dl
       className={cn(
-        "bg-border grid grid-cols-2 gap-px overflow-hidden rounded-lg border lg:grid-cols-4",
+        // Cells draw their own lines, so a row that is not full leaves no gray gap.
+        "grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] overflow-hidden rounded-lg border",
         className,
       )}
     >
       {metrics.map((m) => {
         const good = m.change !== undefined && m.change >= 0 === (m.upIsGood ?? true)
         return (
-          <div key={m.id} className="bg-background flex flex-col gap-0.5 p-3.5">
+          <div key={m.id} className="-ms-px -mt-px flex flex-col gap-0.5 border-s border-t p-3.5">
             <dt className="text-muted-foreground text-xs">{x(m.label)}</dt>
             <dd className="flex items-baseline gap-2">
               <span className="text-xl font-medium tabular-nums">{m.value}</span>

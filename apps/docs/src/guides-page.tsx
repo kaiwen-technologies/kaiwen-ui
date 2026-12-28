@@ -1,4 +1,4 @@
-import { Text } from "@kaiwen/ui"
+import { KaiwenLogo, Text } from "@kaiwen/ui"
 import { useText } from "@kaiwen/ui-core"
 import { foundations } from "@kaiwen/ui-examples"
 import { manifest, upstreamCoverage } from "@kaiwen/ui-manifest"
@@ -89,6 +89,7 @@ export function HomePage() {
   ]
   return (
     <Column>
+      <KaiwenLogo aria-hidden className="mb-4 h-10" />
       <Text variant="heading" as="h1" className="text-2xl">
         Kaiwen UI
       </Text>
@@ -117,14 +118,15 @@ export function HomePage() {
       <PreviewFrame
         src="page/notes-workspace"
         title={x(["Notes workspace", "Not çalışma alanı"])}
-        className="mt-8 h-[30rem] rounded-lg border"
+        minWidth={1120}
+        className="mt-8 h-[34rem] rounded-lg border"
       />
       <ul className="mt-8 divide-y border-y">
         {rows.map(([label, n, to]) => (
           <li key={label}>
             <a
               href={href(to)}
-              className="hover:bg-surface-hover focus-visible:ring-ring flex h-9 items-center justify-between px-2 outline-none focus-visible:ring-2"
+              className="hover:bg-surface-hover focus-visible:ring-ring flex h-(--k-table-row) items-center justify-between px-2 outline-none focus-visible:ring-2"
             >
               {label}
               <span className="text-muted-foreground tabular-nums">{n}</span>
@@ -137,7 +139,7 @@ export function HomePage() {
       </Text>
       <ul className="mt-2 divide-y border-y">
         {upstreamCoverage().map((c) => (
-          <li key={c.source} className="flex h-9 items-center justify-between px-2">
+          <li key={c.source} className="flex h-(--k-table-row) items-center justify-between px-2">
             <span>
               {{ shadcn: "shadcn/ui", elevenlabs: "ElevenLabs UI", rnr: "React Native Reusables" }[
                 c.source

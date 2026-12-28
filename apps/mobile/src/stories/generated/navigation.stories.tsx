@@ -5,11 +5,11 @@ import * as components from "../../examples/components.tsx"
 export default { title: "Navigation" } satisfies Meta
 export const Menubar = { render: () => <components.MenubarExample /> }
 export const Tabs = { render: () => <components.TabsExample /> }
-export const BottomTabBar = { render: () => <components.BottomTabBarExample /> }
-export const TopTabs = { render: () => <components.TopTabsExample /> }
-export const SafeAreaContainer = { render: () => <components.SafeAreaContainerExample /> }
+export const BottomTabBar = { render: () => <components.BottomTabBarExample />, parameters: { fullscreen: true } }
+export const TopTabs = { render: () => <components.TopTabsExample />, parameters: { fullscreen: true } }
+export const SafeAreaContainer = { render: () => <components.SafeAreaContainerExample />, parameters: { fullscreen: true } }
 export const IconButton = { render: () => <components.IconButtonExample /> }
-export const AppHeader = { render: () => <components.AppHeaderExample /> }
-export const NavigationHeader = { render: () => <components.NavigationHeaderExample /> }
-export const Toolbar = { render: () => <components.ToolbarExample /> }
-export const FloatingActionButton = { render: () => <components.FloatingActionButtonExample /> }
+export const AppHeader = { render: () => <components.AppHeaderExample />, parameters: { fullscreen: true } }
+export const NavigationHeader = { render: () => <components.NavigationHeaderExample />, parameters: { fullscreen: true } }
+export const Toolbar = { render: () => <components.ToolbarExample />, parameters: { fullscreen: true } }
+export const FloatingActionButton = { render: () => <components.FloatingActionButtonExample />, parameters: { fullscreen: true } }

@@ -808,6 +808,8 @@ export function Studio() {
       native={!!scene.screen}
       title={`${x(scene.title)}, ${m}`}
       viewport={scene.screen ? "mobile" : viewport}
+      minWidth={960}
+      contain
       theme={config}
       mode={m}
       density={config.density ?? (scene.screen ? "touch" : "comfortable")}
@@ -954,7 +956,7 @@ export function Studio() {
             )}
           </div>
           <Tabs defaultValue="check" className="order-3 w-full shrink-0 gap-0 border-s lg:w-72 lg:min-h-0">
-            <TabsList variant="line" className="h-9 w-full border-b">
+            <TabsList variant="line" className="h-[calc(var(--k-control-sm)+0.75rem)] w-full border-b">
               <TabsTrigger value="check">
                 {x(["Check", "Denetim"])}
                 {problems > 0 && <span className="tabular-nums">{problems}</span>}

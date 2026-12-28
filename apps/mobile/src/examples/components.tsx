@@ -121,10 +121,12 @@ import { demoRecorder, demoSpeech, levels } from "@kaiwen/ui-native/templates"
 import {
   BellIcon,
   BoldIcon,
+  CircleAlertIcon,
   FileTextIcon,
   HomeIcon,
   InfoIcon,
   ItalicIcon,
+  MessageCircleIcon,
   MicIcon,
   PlusIcon,
   SearchIcon,
@@ -135,6 +137,12 @@ import * as React from "react"
 import { View } from "react-native"
 import { FadeIn } from "react-native-reanimated"
 
+const notes = [
+  { title: "Release plan", text: "Changed 5 minutes ago" },
+  { title: "Interview notes", text: "Changed today at 09:20" },
+  { title: "Roadmap", text: "Changed yesterday" },
+  { title: "Ideas", text: "Changed on 2 March" },
+]
 function SaveButton() {
   const toast = useToast()
   return (
@@ -145,21 +153,33 @@ function SaveButton() {
 }
 export const AccordionExample = () => (
   <Accordion type="single" collapsible defaultValue="a">
-    <AccordionItem value="a">
-      <AccordionTrigger>
-        <Text>Can I work offline?</Text>
-      </AccordionTrigger>
-      <AccordionContent>
-        <Text>Yes. Changes sync when you reconnect.</Text>
-      </AccordionContent>
-    </AccordionItem>
+    {[
+      ["a", "Can I work offline?", "Yes. Changes sync when you reconnect."],
+      ["b", "Can I export my notes?", "Notes export as Markdown files."],
+      ["c", "Who can see a shared note?", "Only people in the workspace."],
+    ].map(([id, title, text]) => (
+      <AccordionItem key={id} value={id!}>
+        <AccordionTrigger>
+          <Text>{title}</Text>
+        </AccordionTrigger>
+        <AccordionContent>
+          <Text>{text}</Text>
+        </AccordionContent>
+      </AccordionItem>
+    ))}
   </Accordion>
 )
 export const AlertExample = () => (
-  <Alert icon={InfoIcon}>
-    <AlertTitle>You are offline</AlertTitle>
-    <AlertDescription>Changes are saved on this device.</AlertDescription>
-  </Alert>
+  <View className="gap-3">
+    <Alert icon={InfoIcon}>
+      <AlertTitle>You are offline</AlertTitle>
+      <AlertDescription>Changes are saved on this device.</AlertDescription>
+    </Alert>
+    <Alert icon={CircleAlertIcon} variant="destructive">
+      <AlertTitle>The payment did not go through</AlertTitle>
+      <AlertDescription>Check the card number and try again.</AlertDescription>
+    </Alert>
+  </View>
 )
 export const AlertDialogExample = () => (
   <AlertDialog>
@@ -190,11 +210,24 @@ export const AspectRatioExample = () => (
   </AspectRatio>
 )
 export const AvatarExample = () => (
-  <Avatar alt="Ada Aksoy">
-    <AvatarFallback>
-      <Text>AA</Text>
-    </AvatarFallback>
-  </Avatar>
+  <View className="gap-3">
+    {[
+      ["AA", "Ada Aksoy", "Owner"],
+      ["DK", "Deniz Kaya", "Editor"],
+    ].map(([short, name, role]) => (
+      <View key={name} className="flex-row items-center gap-3">
+        <Avatar alt={name!}>
+          <AvatarFallback>
+            <Text>{short}</Text>
+          </AvatarFallback>
+        </Avatar>
+        <View>
+          <Text className="font-medium">{name}</Text>
+          <Text className="text-sm text-muted-foreground">{role}</Text>
+        </View>
+      </View>
+    ))}
+  </View>
 )
 export const BadgeExample = () => (
   <View className="flex-row gap-2">
@@ -234,13 +267,21 @@ export const CardExample = () => (
   </Card>
 )
 export function CheckboxExample() {
-  const [v, setV] = React.useState(true)
+  const [on, setOn] = React.useState<string[]>(["updates"])
+  const toggle = (id: string) => setOn(on.includes(id) ? on.filter((v) => v !== id) : [...on, id])
   return (
-    <View className="flex-row items-center gap-3">
-      <Checkbox aria-labelledby="updates" checked={v} onCheckedChange={setV} />
-      <Label nativeID="updates" onPress={() => setV(!v)}>
-        Install updates automatically
-      </Label>
+    <View className="gap-4">
+      {[
+        ["updates", "Install updates automatically"],
+        ["beta", "Include beta versions"],
+      ].map(([id, label]) => (
+        <View key={id} className="flex-row items-center gap-3">
+          <Checkbox aria-labelledby={id} checked={on.includes(id!)} onCheckedChange={() => toggle(id!)} />
+          <Label nativeID={id} onPress={() => toggle(id!)}>
+            {label}
+          </Label>
+        </View>
+      ))}
     </View>
   )
 }
@@ -317,9 +358,11 @@ export const HoverCardExample = () => (
   </HoverCard>
 )
 export const IconExample = () => (
-  <View className="flex-row gap-3">
-    <Icon as={InfoIcon} className="size-5" />
-    <Icon as={MicIcon} className="size-5 text-brand" />
+  <View className="flex-row justify-center gap-5">
+    <Icon as={InfoIcon} className="size-6" />
+    <Icon as={MicIcon} className="size-6 text-brand" />
+    <Icon as={BellIcon} className="size-6 text-muted-foreground" />
+    <Icon as={TrashIcon} className="size-6 text-destructive" />
   </View>
 )
 export const InputExample = () => (
@@ -370,7 +413,15 @@ export const PopoverExample = () => (
     </PopoverContent>
   </Popover>
 )
-export const ProgressExample = () => <Progress value={62} aria-label="Upload" />
+export const ProgressExample = () => (
+  <View className="gap-2">
+    <View className="flex-row justify-between">
+      <Text>Uploading report.pdf</Text>
+      <Text className="text-muted-foreground">62%</Text>
+    </View>
+    <Progress value={62} aria-label="Upload" />
+  </View>
+)
 export function RadioGroupExample() {
   const [v, setV] = React.useState("system")
   return (
@@ -399,20 +450,36 @@ export const SelectExample = () => (
 )
 export const SeparatorExample = () => (
   <View className="gap-3">
-    <Text>Edit</Text>
+    <Text className="font-medium">Atlas</Text>
+    <Text className="text-sm text-muted-foreground">Design system for web, desktop and mobile.</Text>
     <Separator />
-    <Text>Preview</Text>
+    <View className="h-5 flex-row items-center gap-3">
+      <Text>Edit</Text>
+      <Separator orientation="vertical" />
+      <Text>Preview</Text>
+      <Separator orientation="vertical" />
+      <Text>History</Text>
+    </View>
   </View>
 )
 export const SkeletonExample = () => (
-  <View aria-hidden className="gap-2">
-    <Skeleton className="h-4 w-2/3" />
-    <Skeleton className="h-4 w-full" />
+  <View aria-hidden className="flex-row gap-3">
+    <Skeleton className="size-10 rounded-full" />
+    <View className="flex-1 gap-2">
+      <Skeleton className="h-4 w-2/3" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-4/5" />
+    </View>
   </View>
 )
 export function SwitchExample() {
   const [v, setV] = React.useState(true)
-  return <Switch aria-label="Check spelling" checked={v} onCheckedChange={setV} />
+  return (
+    <View className="flex-row items-center justify-between">
+      <Text>Check spelling</Text>
+      <Switch aria-label="Check spelling" checked={v} onCheckedChange={setV} />
+    </View>
+  )
 }
 export function TabsExample() {
   const [v, setV] = React.useState("preview")
@@ -443,24 +510,43 @@ export const TextExample = () => (
 )
 export const TextareaExample = () => <Textarea aria-label="Description" placeholder="Describe the change" />
 export function ToggleExample() {
-  const [v, setV] = React.useState(false)
+  const [on, setOn] = React.useState(["bold"])
   return (
-    <Toggle aria-label="Bold" pressed={v} onPressedChange={setV}>
-      <Icon as={BoldIcon} className="size-4" />
-    </Toggle>
+    <View className="flex-row justify-center gap-2">
+      {(
+        [
+          ["bold", "Bold", BoldIcon],
+          ["italic", "Italic", ItalicIcon],
+        ] as const
+      ).map(([id, label, icon]) => (
+        <Toggle
+          key={id}
+          aria-label={label}
+          pressed={on.includes(id)}
+          onPressedChange={(v) => setOn(v ? [...on, id] : on.filter((o) => o !== id))}
+        >
+          <Icon as={icon} className="size-4" />
+        </Toggle>
+      ))}
+    </View>
   )
 }
 export function ToggleGroupExample() {
   const [v, setV] = React.useState(["bold"])
   return (
-    <ToggleGroup type="multiple" value={v} onValueChange={setV}>
-      <ToggleGroupItem value="bold" aria-label="Bold" isFirst>
-        <Icon as={BoldIcon} className="size-4" />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Italic" isLast>
-        <Icon as={ItalicIcon} className="size-4" />
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <View className="items-center">
+      <ToggleGroup type="multiple" variant="outline" value={v} onValueChange={setV}>
+        <ToggleGroupItem value="bold" aria-label="Bold" isFirst>
+          <Icon as={BoldIcon} className="size-4" />
+        </ToggleGroupItem>
+        <ToggleGroupItem value="italic" aria-label="Italic">
+          <Icon as={ItalicIcon} className="size-4" />
+        </ToggleGroupItem>
+        <ToggleGroupItem value="search" aria-label="Highlight" isLast>
+          <Icon as={SearchIcon} className="size-4" />
+        </ToggleGroupItem>
+      </ToggleGroup>
+    </View>
   )
 }
 export const TooltipExample = () => (
@@ -476,68 +562,136 @@ export const TooltipExample = () => (
   </Tooltip>
 )
 export const SafeAreaContainerExample = () => (
-  <SafeAreaContainer edges={["top"]} className="flex-none">
-    <Text className="p-4">Content clears the notch and home indicator.</Text>
+  <SafeAreaContainer>
+    <View className="flex-1 items-center justify-center gap-1 p-6">
+      <Text className="font-medium">Safe area</Text>
+      <Text className="text-center text-sm text-muted-foreground">
+        Content stays clear of the notch and the home indicator.
+      </Text>
+    </View>
   </SafeAreaContainer>
 )
-export const IconButtonExample = () => <IconButton icon={SearchIcon} label="Search" onPress={() => {}} />
+export const IconButtonExample = () => (
+  <View className="flex-row justify-center gap-2">
+    <IconButton icon={SearchIcon} label="Search" onPress={() => {}} />
+    <IconButton icon={ShareIcon} label="Share" onPress={() => {}} />
+    <IconButton icon={PlusIcon} label="New note" onPress={() => {}} />
+  </View>
+)
 export const AppHeaderExample = () => (
-  <AppHeader
-    title="Notes"
-    subtitle="24 notes"
-    safeArea={false}
-    actions={<IconButton icon={SearchIcon} label="Search" onPress={() => {}} />}
-  />
+  <View className="flex-1">
+    <AppHeader
+      title="Notes"
+      subtitle="4 notes"
+      actions={
+        <>
+          <IconButton icon={SearchIcon} label="Search" onPress={() => {}} />
+          <IconButton icon={PlusIcon} label="New note" onPress={() => {}} />
+        </>
+      }
+    />
+    {notes.map((n) => (
+      <ListItem key={n.title} title={n.title} description={n.text} icon={FileTextIcon} onPress={() => {}} />
+    ))}
+  </View>
 )
 export const NavigationHeaderExample = () => (
-  <NavigationHeader title="Release checklist" safeArea={false} onBack={() => {}} />
+  <View className="flex-1">
+    <NavigationHeader
+      title="Release checklist"
+      onBack={() => {}}
+      actions={<IconButton icon={ShareIcon} label="Share" onPress={() => {}} />}
+    />
+    <View className="gap-3 p-4">
+      {["Freeze the branch", "Read the notes with Deniz", "Publish on Thursday"].map((t) => (
+        <Text key={t}>{t}</Text>
+      ))}
+    </View>
+  </View>
 )
 export function BottomTabBarExample() {
   const [v, setV] = React.useState("home")
+  const items = [
+    { id: "home", label: "Home", icon: HomeIcon },
+    { id: "chat", label: "Chat", icon: MessageCircleIcon, badge: 2 },
+    { id: "record", label: "Record", icon: MicIcon },
+    { id: "alerts", label: "Alerts", icon: BellIcon },
+  ]
   return (
-    <BottomTabBar
-      value={v}
-      onValueChange={setV}
-      items={[
-        { id: "home", label: "Home", icon: HomeIcon },
-        { id: "chat", label: "Chat", icon: MicIcon, badge: 2 },
-      ]}
-    />
+    <View className="flex-1">
+      <View className="flex-1 items-center justify-center">
+        <Text className="text-lg font-medium">{items.find((i) => i.id === v)?.label}</Text>
+      </View>
+      <BottomTabBar value={v} onValueChange={setV} items={items} />
+    </View>
   )
 }
 export function TopTabsExample() {
   const [v, setV] = React.useState("all")
   return (
-    <TopTabs
-      value={v}
-      onValueChange={setV}
-      items={[
-        { id: "all", label: "All" },
-        { id: "unread", label: "Unread" },
-      ]}
-    />
+    <View className="flex-1">
+      <AppHeader title="Notes" />
+      <TopTabs
+        value={v}
+        onValueChange={setV}
+        items={[
+          { id: "all", label: "All" },
+          { id: "shared", label: "Shared" },
+          { id: "archive", label: "Archive" },
+        ]}
+      />
+      {notes.slice(0, { all: 4, shared: 2, archive: 1 }[v]).map((n) => (
+        <ListItem key={n.title} title={n.title} description={n.text} />
+      ))}
+    </View>
   )
 }
 export const ToolbarExample = () => (
-  <Toolbar>
-    <IconButton icon={BoldIcon} label="Bold" onPress={() => {}} />
-    <IconButton icon={ItalicIcon} label="Italic" onPress={() => {}} />
-  </Toolbar>
+  <View className="flex-1">
+    <Text className="flex-1 p-4 leading-6">
+      We ship on Thursday. The notes go out in the morning, the build follows after the last check.
+    </Text>
+    <Toolbar>
+      <IconButton icon={BoldIcon} label="Bold" onPress={() => {}} />
+      <IconButton icon={ItalicIcon} label="Italic" onPress={() => {}} />
+      <IconButton icon={MicIcon} label="Dictate" onPress={() => {}} />
+      <IconButton icon={ShareIcon} label="Share" onPress={() => {}} />
+    </Toolbar>
+  </View>
 )
 export const FloatingActionButtonExample = () => (
-  <View className="h-24">
+  <View className="flex-1">
+    <AppHeader title="Notes" />
+    {notes.map((n) => (
+      <ListItem key={n.title} title={n.title} description={n.text} />
+    ))}
     <FloatingActionButton icon={PlusIcon} label="New note" onPress={() => {}} />
   </View>
 )
 export function BottomSheetExample() {
-  const [v, setV] = React.useState(false)
+  const [open, setOpen] = React.useState(false)
+  const [kind, setKind] = React.useState("all")
   return (
     <>
-      <Button variant="outline" onPress={() => setV(true)}>
+      <Button variant="outline" onPress={() => setOpen(true)}>
         <Text>Filters</Text>
       </Button>
-      <BottomSheet open={v} onOpenChange={setV} title="Filters">
-        <Text className="p-4">Choose what to show.</Text>
+      <BottomSheet open={open} onOpenChange={setOpen} title="Filters">
+        <View className="gap-4 p-4">
+          <SegmentedControl
+            label="Kind"
+            value={kind}
+            onValueChange={setKind}
+            options={[
+              { value: "all", label: "All" },
+              { value: "notes", label: "Notes" },
+              { value: "audio", label: "Audio" },
+            ]}
+          />
+          <Button onPress={() => setOpen(false)}>
+            <Text>Show results</Text>
+          </Button>
+        </View>
       </BottomSheet>
     </>
   )
@@ -547,10 +701,12 @@ export function NavigationDrawerExample() {
   return (
     <>
       <Button variant="outline" onPress={() => setV(true)}>
-        <Text>Menu</Text>
+        <Text>Open menu</Text>
       </Button>
       <NavigationDrawer open={v} onOpenChange={setV} label="Navigation">
-        <ListItem title="Notes" onPress={() => setV(false)} />
+        <ListItem title="Home" icon={HomeIcon} onPress={() => setV(false)} />
+        <ListItem title="Notes" icon={FileTextIcon} onPress={() => setV(false)} />
+        <ListItem title="Alerts" icon={BellIcon} onPress={() => setV(false)} />
       </NavigationDrawer>
     </>
   )
@@ -580,57 +736,96 @@ export const ToastProviderExample = () => (
   </ToastProvider>
 )
 export const ListItemExample = () => (
-  <ListItem
-    title="roadmap.md"
-    description="Changed 5 minutes ago"
-    icon={FileTextIcon}
-    disclosure
-    onPress={() => {}}
-  />
+  <View className="overflow-hidden rounded-lg border border-border">
+    {notes.slice(0, 3).map((n) => (
+      <ListItem
+        key={n.title}
+        title={n.title}
+        description={n.text}
+        icon={FileTextIcon}
+        disclosure
+        onPress={() => {}}
+      />
+    ))}
+  </View>
 )
 export function SettingsRowExample() {
-  const [v, setV] = React.useState(true)
-  return <SettingsRow type="switch" title="Notifications" icon={BellIcon} value={v} onValueChange={setV} />
+  const [alerts, setAlerts] = React.useState(true)
+  const [sync, setSync] = React.useState(false)
+  return (
+    <View className="overflow-hidden rounded-lg border border-border">
+      <SettingsRow
+        type="switch"
+        title="Notifications"
+        icon={BellIcon}
+        value={alerts}
+        onValueChange={setAlerts}
+      />
+      <SettingsRow type="switch" title="Sync over mobile data" value={sync} onValueChange={setSync} />
+    </View>
+  )
 }
 export const SectionListExample = () => (
   <SectionList
     sections={[
-      { title: "Today", data: ["Standup"] },
-      { title: "Earlier", data: ["Interview"] },
+      { title: "Today", data: ["Standup", "Release plan"] },
+      { title: "Yesterday", data: ["Interview", "Ideas"] },
+      { title: "Earlier", data: ["Roadmap", "Budget", "Hiring"] },
     ]}
     keyExtractor={(i) => i}
-    renderItem={({ item }) => <ListItem title={item} />}
+    renderItem={({ item }) => <ListItem title={item} icon={FileTextIcon} />}
   />
 )
-export const PullToRefreshExample = () => (
-  <PullToRefresh
-    data={["Standup", "Interview"]}
-    keyExtractor={(i) => i}
-    onRefresh={async () => {}}
-    renderItem={({ item }) => <ListItem title={item} />}
-  />
-)
-export const SwipeableRowExample = () => (
-  <SwipeableRow
-    actions={[{ id: "delete", label: "Delete", icon: TrashIcon, destructive: true, onPress: () => {} }]}
-  >
-    <ListItem title="Swipe to delete" />
-  </SwipeableRow>
-)
+export function PullToRefreshExample() {
+  const [items, setItems] = React.useState(["Standup", "Interview", "Release plan"])
+  return (
+    <PullToRefresh
+      data={items}
+      keyExtractor={(i) => i}
+      onRefresh={async () => {
+        await new Promise((r) => setTimeout(r, 800))
+        setItems([`New note ${items.length - 2}`, ...items])
+      }}
+      renderItem={({ item }) => <ListItem title={item} icon={FileTextIcon} />}
+    />
+  )
+}
+export function SwipeableRowExample() {
+  const [items, setItems] = React.useState(["Standup", "Interview", "Release plan"])
+  return (
+    <View className="flex-1">
+      <Text className="p-4 text-sm text-muted-foreground">Swipe a row to delete it.</Text>
+      {items.map((title) => (
+        <SwipeableRow
+          key={title}
+          actions={[
+            {
+              id: "delete",
+              label: "Delete",
+              icon: TrashIcon,
+              destructive: true,
+              onPress: () => setItems(items.filter((i) => i !== title)),
+            },
+          ]}
+        >
+          <ListItem title={title} icon={FileTextIcon} />
+        </SwipeableRow>
+      ))}
+    </View>
+  )
+}
 export function SearchBarExample() {
   const [v, setV] = React.useState("")
   return <SearchBar value={v} onValueChange={setV} onCancel={() => setV("")} placeholder="Search notes" />
 }
 export const SearchScreenExample = () => (
-  <View className="h-64">
-    <SearchScreen
-      items={["Ankara", "Berlin", "Istanbul"]}
-      getText={(i) => i}
-      keyExtractor={(i) => i}
-      onCancel={() => {}}
-      renderItem={(i) => <ListItem title={i} />}
-    />
-  </View>
+  <SearchScreen
+    items={["Ankara", "Berlin", "Istanbul", "Izmir", "London", "Seoul", "Tokyo"]}
+    getText={(i) => i}
+    keyExtractor={(i) => i}
+    onCancel={() => {}}
+    renderItem={(i) => <ListItem title={i} />}
+  />
 )
 export function SegmentedControlExample() {
   const [v, setV] = React.useState("week")
@@ -661,18 +856,30 @@ export function PickerExample() {
   )
 }
 export const KeyboardAwareFormExample = () => (
-  <View className="h-48">
-    <KeyboardAwareForm contentContainerClassName="p-4">
-      <FormField label="Email">
-        <Input keyboardType="email-address" />
-      </FormField>
-    </KeyboardAwareForm>
-  </View>
+  <KeyboardAwareForm contentContainerClassName="gap-4 p-4">
+    <FormField label="Name">
+      <Input defaultValue="Ada Aksoy" />
+    </FormField>
+    <FormField label="Email">
+      <Input keyboardType="email-address" placeholder="name@example.com" />
+    </FormField>
+    <FormField label="About">
+      <Textarea placeholder="A few words about you" />
+    </FormField>
+    <Button>
+      <Text>Save</Text>
+    </Button>
+  </KeyboardAwareForm>
 )
 export const FormFieldExample = () => (
-  <FormField label="Endpoint" error="Start the address with https://">
-    <Input defaultValue="localhost" />
-  </FormField>
+  <View className="gap-4">
+    <FormField label="Name">
+      <Input defaultValue="Sync server" />
+    </FormField>
+    <FormField label="Endpoint" error="Start the address with https://">
+      <Input defaultValue="localhost" />
+    </FormField>
+  </View>
 )
 export function FilePickerExample() {
   const [v, setV] = React.useState("")
@@ -698,7 +905,17 @@ export function MediaPickerExample() {
     </View>
   )
 }
-export const AudioLevelsExample = () => <AudioLevels levels={levels} active className="h-16" />
+export function AudioLevelsExample() {
+  const [active, setActive] = React.useState(false)
+  return (
+    <View className="gap-4">
+      <AudioLevels levels={levels} bars={40} active={active} className="h-20" />
+      <Button variant="outline" onPress={() => setActive(!active)}>
+        <Text>{active ? "Show as saved" : "Show as recording"}</Text>
+      </Button>
+    </View>
+  )
+}
 export const AudioRecorderExample = () => <AudioRecorder adapter={demoRecorder()} onComplete={() => {}} />
 export function VoiceInputExample() {
   const [v, setV] = React.useState("")
@@ -709,7 +926,14 @@ export function VoiceInputExample() {
     </View>
   )
 }
-export const StatusIndicatorExample = () => <StatusIndicator status="running" label="Running tests" />
+export const StatusIndicatorExample = () => (
+  <View className="gap-3">
+    <StatusIndicator status="running" label="Running tests" />
+    <StatusIndicator status="success" label="Build finished" />
+    <StatusIndicator status="waiting" label="Waiting for approval" />
+    <StatusIndicator status="error" label="Could not sync" />
+  </View>
+)
 export const AgentStatusExample = () => (
   <AgentStatus
     agent={{
@@ -722,24 +946,47 @@ export const AgentStatusExample = () => (
   />
 )
 export const MessageBubbleExample = () => (
-  <MessageBubble message={{ id: "1", role: "assistant", content: "The build finished in 42 seconds." }} />
-)
-export const ChatListExample = () => (
-  <View className="h-48">
-    <ChatList
-      messages={[
-        { id: "1", role: "user", content: "Why did the build fail?" },
-        { id: "2", role: "assistant", content: "A snapshot changed." },
-      ]}
+  <View className="gap-3">
+    <MessageBubble message={{ id: "1", role: "user", content: "Did the build finish?" }} />
+    <MessageBubble
+      message={{ id: "2", role: "assistant", content: "Yes, in 42 seconds. All tests passed." }}
     />
   </View>
 )
+export const ChatListExample = () => (
+  <ChatList
+    messages={[
+      { id: "1", role: "user", content: "Why did the build fail?" },
+      { id: "2", role: "assistant", content: "A snapshot changed in the header test." },
+      { id: "3", role: "user", content: "Is that on purpose?" },
+      { id: "4", role: "assistant", content: "Yes, the header follows the density now. I can update it." },
+    ]}
+  />
+)
 export function ChatComposerExample() {
   const [v, setV] = React.useState("")
-  return <ChatComposer value={v} onValueChange={setV} onSend={() => setV("")} />
+  const [sent, setSent] = React.useState(["Did the build finish?"])
+  return (
+    <View className="flex-1">
+      <ChatList messages={sent.map((content, i) => ({ id: String(i), role: "user", content }))} />
+      <ChatComposer
+        value={v}
+        onValueChange={setV}
+        onSend={() => {
+          setSent([...sent, v])
+          setV("")
+        }}
+      />
+    </View>
+  )
 }
 export const ThemeProviderExample = () => (
   <ThemeProvider defaults={{ mode: "dark" }}>
-    <Text>Every className below follows the theme.</Text>
+    <View className="gap-3 rounded-lg border border-border bg-background p-4">
+      <Text>Every class name in here follows this theme.</Text>
+      <Button>
+        <Text>Save changes</Text>
+      </Button>
+    </View>
   </ThemeProvider>
 )

@@ -38,6 +38,7 @@ export const uiMeta: Record<string, [category: string, description: string]> = {
   input: ["forms", "Single-line text field."],
   item: ["display", "Row with media, text and actions."],
   kbd: ["display", "Keyboard key or combination."],
+  "kaiwen-logo": ["display", "The Kaiwen mark in the current text color. Its height follows the class name."],
   label: ["forms", "Name of a form control."],
   marker: ["ai", "Separates parts of a conversation, such as days or unread messages."],
   menubar: ["navigation", "Row of menus as in desktop applications."],

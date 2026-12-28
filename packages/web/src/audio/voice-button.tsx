@@ -148,74 +148,77 @@ export const VoiceButton = React.forwardRef<HTMLButtonElement, VoiceButtonProps>
         data-state={state}
         {...props}
       >
+        {size !== "icon" && !shouldShowWaveform && icon}
         {size !== "icon" && displayLabel && (
           <span className="inline-flex shrink-0 items-center justify-start">{displayLabel}</span>
         )}
 
-        <div
-          className={cn(
-            "relative box-content flex shrink-0 items-center justify-center overflow-hidden transition-all duration-(--k-duration-drawer)",
-            size === "icon" ? "absolute inset-0 rounded-sm border-0" : "h-5 w-24 rounded-sm border",
-            isRecording
-              ? "bg-primary/10 dark:bg-primary/5"
-              : size === "icon"
-                ? "bg-muted/50 border-0"
-                : "border-border bg-muted/50",
-            waveformClassName,
-          )}
-        >
-          {shouldShowWaveform && (
-            <LiveWaveform
-              active={isRecording}
-              stream={stream}
-              processing={isProcessing || isSuccess}
-              barWidth={2}
-              barGap={1}
-              barRadius={4}
-              fadeEdges={false}
-              sensitivity={1.8}
-              smoothingTimeConstant={0.85}
-              height={20}
-              mode="static"
-              className="animate-in fade-in absolute inset-0 h-full w-full duration-(--k-duration-drawer)"
-            />
-          )}
+        {(size === "icon" || shouldShowWaveform || shouldShowTrailing) && (
+          <div
+            className={cn(
+              "relative box-content flex shrink-0 items-center justify-center overflow-hidden transition-all duration-(--k-duration-drawer)",
+              size === "icon" ? "absolute inset-0 rounded-sm border-0" : "h-5 w-24 rounded-sm border",
+              isRecording
+                ? "bg-primary/10 dark:bg-primary/5"
+                : size === "icon"
+                  ? "bg-muted/50 border-0"
+                  : "border-border bg-muted/50",
+              waveformClassName,
+            )}
+          >
+            {shouldShowWaveform && (
+              <LiveWaveform
+                active={isRecording}
+                stream={stream}
+                processing={isProcessing || isSuccess}
+                barWidth={2}
+                barGap={1}
+                barRadius={4}
+                fadeEdges={false}
+                sensitivity={1.8}
+                smoothingTimeConstant={0.85}
+                height={20}
+                mode="static"
+                className="animate-in fade-in absolute inset-0 h-full w-full duration-(--k-duration-drawer)"
+              />
+            )}
 
-          {shouldShowTrailing && (
-            <div className="animate-in fade-in absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
-              {typeof trailing === "string" ? (
-                <span className="text-muted-foreground px-1.5 font-mono text-2xs font-medium select-none">
-                  {trailing}
+            {shouldShowTrailing && (
+              <div className="animate-in fade-in absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
+                {typeof trailing === "string" ? (
+                  <span className="text-muted-foreground px-1.5 font-mono text-2xs font-medium select-none">
+                    {trailing}
+                  </span>
+                ) : (
+                  trailing
+                )}
+              </div>
+            )}
+
+            {!shouldShowWaveform && !shouldShowTrailing && icon && size === "icon" && (
+              <div className="animate-in fade-in absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
+                {icon}
+              </div>
+            )}
+
+            {isSuccess && showFeedback && (
+              <div className="animate-in fade-in bg-background/80 absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
+                <span className="text-primary text-2xs font-medium">
+                  <CheckIcon className="size-3.5" />
                 </span>
-              ) : (
-                trailing
-              )}
-            </div>
-          )}
+              </div>
+            )}
 
-          {!shouldShowWaveform && !shouldShowTrailing && icon && size === "icon" && (
-            <div className="animate-in fade-in absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
-              {icon}
-            </div>
-          )}
-
-          {isSuccess && showFeedback && (
-            <div className="animate-in fade-in bg-background/80 absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
-              <span className="text-primary text-2xs font-medium">
-                <CheckIcon className="size-3.5" />
-              </span>
-            </div>
-          )}
-
-          {/* Error Icon */}
-          {isError && showFeedback && (
-            <div className="animate-in fade-in bg-background/80 absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
-              <span className="text-destructive text-2xs font-medium">
-                <XIcon className="size-3.5" />
-              </span>
-            </div>
-          )}
-        </div>
+            {/* Error Icon */}
+            {isError && showFeedback && (
+              <div className="animate-in fade-in bg-background/80 absolute inset-0 flex items-center justify-center duration-(--k-duration-drawer)">
+                <span className="text-destructive text-2xs font-medium">
+                  <XIcon className="size-3.5" />
+                </span>
+              </div>
+            )}
+          </div>
+        )}
       </Button>
     )
   },

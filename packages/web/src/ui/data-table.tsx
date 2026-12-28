@@ -160,7 +160,11 @@ export function DataTable<T>({
       )}
       <div
         ref={scroller}
-        className="overflow-auto rounded-lg border [&_[data-slot=table-container]]:overflow-visible"
+        className={cn(
+          "rounded-lg border [&_[data-slot=table-container]]:overflow-visible",
+          // Rounded sizes can add a pixel, which would show a scrollbar beside a table that fits.
+          virtualHeight ? "overflow-auto" : "overflow-x-auto overflow-y-hidden",
+        )}
         style={virtualHeight ? { height: virtualHeight } : undefined}
         tabIndex={virtualHeight ? 0 : undefined}
       >

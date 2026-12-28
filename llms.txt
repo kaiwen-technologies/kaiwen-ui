@@ -43,7 +43,7 @@ Search here before writing a component. Full metadata with props, variants, exam
 - [Artifact Preview](https://kaiwen-technologies.github.io/kaiwen-ui/components/artifact-preview) `artifact-preview`, @kaiwen/ui/ai: Frame around a generated file or view.
 - [Aspect Ratio](https://kaiwen-technologies.github.io/kaiwen-ui/components/aspect-ratio) `aspect-ratio`, @kaiwen/ui: Keeps media at a fixed ratio while it scales.
 - [Attachment](https://kaiwen-technologies.github.io/kaiwen-ui/components/attachment) `attachment`, @kaiwen/ui: File attached to a message, with upload state.
-- [Audio Device Selector](https://kaiwen-technologies.github.io/kaiwen-ui/components/audio-device-selector) `audio-device-selector`, @kaiwen/ui/audio: Lists devices without prompting; asks for permission only when the user presses the button.
+- [Audio Device Selector](https://kaiwen-technologies.github.io/kaiwen-ui/components/audio-device-selector) `audio-device-selector`, @kaiwen/ui/audio: Lists devices without prompting; asks for permission only when the user picks that entry in the list.
 - [Audio File Preview](https://kaiwen-technologies.github.io/kaiwen-ui/components/audio-file-preview) `audio-file-preview`, @kaiwen/ui/audio: One audio file as a compact row.
 - [Audio Player](https://kaiwen-technologies.github.io/kaiwen-ui/components/audio-player) `audio-player`, @kaiwen/ui/audio: Player state, button, progress, time and speed for an audio element.
 - [Audio Recorder](https://kaiwen-technologies.github.io/kaiwen-ui/components/audio-recorder) `audio-recorder`, @kaiwen/ui/audio: Records from the microphone after an explicit press.
@@ -108,6 +108,7 @@ Search here before writing a component. Full metadata with props, variants, exam
 - [Inspector](https://kaiwen-technologies.github.io/kaiwen-ui/components/inspector) `inspector`, @kaiwen/ui-inspector: Developer panel. Place it in a dock panel or a detached window; load it lazily so production bundles stay clean.
 - [Inspector Panel](https://kaiwen-technologies.github.io/kaiwen-ui/components/inspector-panel) `inspector-panel`, @kaiwen/ui-desktop: Side panel for details of the selection.
 - [Item](https://kaiwen-technologies.github.io/kaiwen-ui/components/item) `item`, @kaiwen/ui: Row with media, text and actions.
+- [Kaiwen Logo](https://kaiwen-technologies.github.io/kaiwen-ui/components/kaiwen-logo) `kaiwen-logo`, @kaiwen/ui: The Kaiwen mark in the current text color. Set its height; the width follows.
 - [Kbd](https://kaiwen-technologies.github.io/kaiwen-ui/components/kbd) `kbd`, @kaiwen/ui: Keyboard key or combination.
 - [Label](https://kaiwen-technologies.github.io/kaiwen-ui/components/label) `label`, @kaiwen/ui: Name of a form control.
 - [Live Captions](https://kaiwen-technologies.github.io/kaiwen-ui/components/live-captions) `live-captions`, @kaiwen/ui/audio: Shows the last lines of live speech, e.g. over video or in a compact window.

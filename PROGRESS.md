@@ -52,7 +52,7 @@ The axe rule `label-content-name-mismatch` is experimental and turned off, and `
 
 ## Next
 
-1. Push and enable GitHub Pages with "GitHub Actions" as the source. The README links work after that.
+1. Allow Pages in the organization (Settings, Member privileges, Pages creation), then choose "GitHub Actions" as the source in the settings of the repository. The organization blocks it now, so `pages.yml` fails and the README links do not work until then. After that, each merge to `main` publishes the site.
 2. Read the first CI run and fix what differs on Linux.
 3. Run the Expo playground on an iOS and an Android device.
 4. Decide on the first npm release.

@@ -144,7 +144,7 @@ export function WindowTitlebar({
     >
       <WindowDragRegion
         className={cn(
-          "flex min-w-0 flex-1 items-center gap-2 ps-3",
+          "flex min-w-0 flex-1 items-center gap-2 ps-3 [&>svg]:size-4 [&>svg]:shrink-0",
           adapter.platform === "macos" && adapter.kind === "native" && "ps-20",
         )}
       >

@@ -1,11 +1,11 @@
 import { DocumentLocale, Spinner, Toaster, TooltipProvider } from "@kaiwen/ui"
 import { LocaleProvider } from "@kaiwen/ui-core"
 import { WindowProvider, createWebPreviewAdapter } from "@kaiwen/ui-desktop"
-import { examples } from "@kaiwen/ui-examples"
+import { examples, needsHeight, Stage, stageOf } from "@kaiwen/ui-examples"
 import { getTemplate } from "@kaiwen/ui-templates"
 import { browserStorage, ThemeProvider, useTheme } from "@kaiwen/ui/theme"
 import * as React from "react"
-import { receiveSettings, type FrameSettings } from "./bridge.ts"
+import { receiveSettings, reportSize, type FrameSettings } from "./bridge.ts"
 
 const cache = new Map<string, React.ComponentType>()
 function componentOf(kind: string, id: string) {
@@ -33,6 +33,29 @@ function Apply({ mode, density }: FrameSettings) {
     if (density) setDensity(density)
   }, [density, setDensity])
   return null
+}
+/** Centers an example, and tells the page around it how much height it needs. */
+function ExampleRoom({ id, children }: { id: string; children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    if (needsHeight(id)) return reportSize(null)
+    const observer = new ResizeObserver(() => reportSize(ref.current!.offsetHeight))
+    observer.observe(ref.current!)
+    return () => observer.disconnect()
+  }, [id])
+  if (stageOf(id) === "fill")
+    return (
+      <div ref={ref} className="h-dvh overflow-auto">
+        {children}
+      </div>
+    )
+  return (
+    <div className="flex min-h-full flex-col justify-center">
+      <div ref={ref} className="p-4 sm:p-6">
+        <Stage id={id}>{children}</Stage>
+      </div>
+    </div>
+  )
 }
 /** One page or example without the site around it. */
 export function Frame({ path }: { path: string }) {
@@ -63,13 +86,7 @@ export function Frame({ path }: { path: string }) {
                   </div>
                 }
               >
-                {kind === "page" ? (
-                  body
-                ) : (
-                  <div className="grid min-h-full place-items-center p-6">
-                    <div className="w-full min-w-0">{body}</div>
-                  </div>
-                )}
+                {kind === "page" || kind === "scene" ? body : <ExampleRoom id={id}>{body}</ExampleRoom>}
               </React.Suspense>
               <Toaster />
             </TooltipProvider>

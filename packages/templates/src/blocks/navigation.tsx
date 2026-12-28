@@ -295,7 +295,7 @@ export function MobileHeader({
   const x = useText()
   const [open, setOpen] = React.useState(false)
   return (
-    <header className="bg-toolbar flex h-12 items-center gap-2 border-b px-2">
+    <header className="bg-toolbar flex h-[calc(var(--k-control)+0.75rem)] items-center gap-2 border-b px-2">
       <IconButton size="md" label={t("common.navigation")} onClick={() => setOpen(true)}>
         <MenuIcon />
       </IconButton>

@@ -1,5 +1,13 @@
 import * as React from "react"
-import { BoldIcon, CopyIcon, ItalicIcon, PlusIcon, SearchIcon, UnderlineIcon } from "lucide-react"
+import {
+  BoldIcon,
+  CopyIcon,
+  ItalicIcon,
+  PlusIcon,
+  SearchIcon,
+  UnderlineIcon,
+  BookmarkIcon,
+} from "lucide-react"
 import {
   Button,
   ButtonGroup,
@@ -114,9 +122,18 @@ export const CopyButtonExample = () => (
   </div>
 )
 export const ToggleExample = () => (
-  <Toggle aria-label="Bold">
-    <BoldIcon />
-  </Toggle>
+  <div className="flex items-center gap-2">
+    <Toggle aria-label="Bold" defaultPressed>
+      <BoldIcon />
+    </Toggle>
+    <Toggle aria-label="Italic">
+      <ItalicIcon />
+    </Toggle>
+    <Toggle variant="outline">
+      <BookmarkIcon />
+      Bookmark
+    </Toggle>
+  </div>
 )
 export const ToggleGroupExample = () => (
   <ToggleGroup type="multiple" defaultValue={["bold"]} aria-label="Text style">
@@ -131,11 +148,9 @@ export const ToggleGroupExample = () => (
     </ToggleGroupItem>
   </ToggleGroup>
 )
-export const InputExample = () => (
-  <Input type="email" aria-label="Email" placeholder="name@example.com" className="max-w-64" />
-)
+export const InputExample = () => <Input type="email" aria-label="Email" placeholder="name@example.com" />
 export const InputGroupExample = () => (
-  <InputGroup className="max-w-72">
+  <InputGroup>
     <InputGroupAddon>
       <SearchIcon />
     </InputGroupAddon>
@@ -152,17 +167,15 @@ export const InputOtpExample = () => (
     </InputOTPGroup>
   </InputOTP>
 )
-export const TextareaExample = () => (
-  <Textarea aria-label="Description" placeholder="Describe the change" className="max-w-80" />
-)
+export const TextareaExample = () => <Textarea aria-label="Description" placeholder="Describe the change" />
 export const LabelExample = () => (
-  <div className="grid w-full max-w-64 gap-1.5">
+  <div className="grid gap-1.5">
     <Label htmlFor="workspace-name">Workspace name</Label>
     <Input id="workspace-name" defaultValue="Atlas" />
   </div>
 )
 export const FieldExample = () => (
-  <FieldGroup className="max-w-72">
+  <FieldGroup className="mx-auto max-w-sm">
     <Field>
       <FieldLabel htmlFor="email">Email</FieldLabel>
       <Input id="email" type="email" placeholder="name@example.com" />
@@ -180,7 +193,7 @@ export function FormExample() {
   const [saved, setSaved] = React.useState("")
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit((v) => setSaved(v.name))} className="grid w-full max-w-72 gap-4">
+      <form onSubmit={form.handleSubmit((v) => setSaved(v.name))} className="mx-auto grid max-w-sm gap-4">
         <FormField
           control={form.control}
           name="name"
@@ -207,9 +220,16 @@ export function FormExample() {
   )
 }
 export const CheckboxExample = () => (
-  <div className="flex items-center gap-2">
-    <Checkbox id="updates" defaultChecked />
-    <Label htmlFor="updates">Install updates automatically</Label>
+  <div className="grid gap-3">
+    {[
+      ["updates", "Install updates automatically", true],
+      ["beta", "Include beta versions", false],
+    ].map(([id, label, on]) => (
+      <div key={String(id)} className="flex items-center gap-2">
+        <Checkbox id={String(id)} defaultChecked={!!on} />
+        <Label htmlFor={String(id)}>{label}</Label>
+      </div>
+    ))}
   </div>
 )
 export const SwitchExample = () => (
@@ -219,7 +239,7 @@ export const SwitchExample = () => (
   </div>
 )
 export const RadioGroupExample = () => (
-  <RadioGroup defaultValue="system" aria-label="Theme">
+  <RadioGroup defaultValue="system" aria-label="Theme" className="w-fit">
     {["Light", "Dark", "System"].map((v) => (
       <div key={v} className="flex items-center gap-2">
         <RadioGroupItem id={`theme-${v}`} value={v.toLowerCase()} />
@@ -230,12 +250,14 @@ export const RadioGroupExample = () => (
 )
 export const SelectExample = () => (
   <Select defaultValue="en">
-    <SelectTrigger aria-label="Language" className="w-48">
+    <SelectTrigger aria-label="Language" className="w-52">
       <SelectValue />
     </SelectTrigger>
     <SelectContent>
       <SelectItem value="en">English</SelectItem>
       <SelectItem value="tr">Türkçe</SelectItem>
+      <SelectItem value="de">Deutsch</SelectItem>
+      <SelectItem value="ja">日本語</SelectItem>
     </SelectContent>
   </Select>
 )
@@ -273,6 +295,15 @@ export function CalendarExample() {
   )
 }
 export const DatePickerExample = () => <DatePicker aria-label="Due date" />
-export const SliderExample = () => (
-  <Slider aria-label="Font size" defaultValue={[14]} min={10} max={24} className="w-56" />
-)
+export function SliderExample() {
+  const [size, setSize] = React.useState([14])
+  return (
+    <div className="grid gap-3 text-sm">
+      <div className="flex justify-between">
+        Font size
+        <span className="text-muted-foreground tabular-nums">{size[0]} px</span>
+      </div>
+      <Slider aria-label="Font size" value={size} onValueChange={setSize} min={10} max={24} />
+    </div>
+  )
+}

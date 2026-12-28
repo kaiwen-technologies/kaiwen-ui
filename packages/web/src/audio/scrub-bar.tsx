@@ -73,7 +73,7 @@ function ScrubBarContainer({
 
   return (
     <ScrubBarContext.Provider value={contextValue}>
-      <div data-slot="scrub-bar-root" className={cn("flex w-full items-center", className)} {...props}>
+      <div data-slot="scrub-bar-root" className={cn("flex w-full items-center gap-2", className)} {...props}>
         {children}
       </div>
     </ScrubBarContext.Provider>
@@ -197,7 +197,11 @@ interface ScrubBarTimeLabelProps extends HTMLAttributes<HTMLSpanElement> {
 
 function ScrubBarTimeLabel({ className, time, format = formatTimestamp, ...props }: ScrubBarTimeLabelProps) {
   return (
-    <span data-slot="scrub-bar-time-label" {...props} className={cn("tabular-nums", className)}>
+    <span
+      data-slot="scrub-bar-time-label"
+      {...props}
+      className={cn("text-muted-foreground text-xs tabular-nums", className)}
+    >
       {format(time)}
     </span>
   )

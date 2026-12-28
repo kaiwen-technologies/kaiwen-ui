@@ -123,3 +123,38 @@ test("overlays trap and return focus", async ({ page }) => {
   await expect(dialog).toHaveCount(0)
   await expect(trigger).toBeFocused()
 })
+
+for (const { id, examples: list } of items.filter((i) => i.examples))
+  test(`further examples of ${id}`, async ({ page }) => {
+    const errors = watchErrors(page)
+    await page.goto(`/components/${id}`)
+    const examples = page.locator("section").filter({ has: page.locator("h2", { hasText: /^Examples$/ }) })
+    await expect(examples.locator("[data-stage]")).toHaveCount(list!.length)
+    await expect(examples.locator("[data-stage] > :not([data-slot=spinner])").first()).toBeVisible()
+    await page.waitForLoadState("networkidle")
+    expect(await violations(page, { exclude: ["iframe"] })).toEqual([])
+    expect(errors).toEqual([])
+  })
+test("the navigation sheet keeps its close button clear of the items", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 700 })
+  await page.goto("/studio")
+  await page.getByRole("button", { name: "Open navigation" }).click()
+  const sheet = page.getByRole("dialog")
+  const close = (await sheet.getByRole("button", { name: "Close" }).boundingBox())!
+  const first = (await sheet.getByRole("link", { name: "Theme Studio" }).boundingBox())!
+  expect(close.y + close.height).toBeLessThanOrEqual(first.y)
+})
+test("popups of an example are not cut off by its box", async ({ page }) => {
+  await page.goto("/components/navigation-menu")
+  const preview = page.getByRole("region", { name: "Preview" })
+  await preview.getByRole("button", { name: "Product" }).click()
+  await preview.getByRole("link", { name: /Sync/ }).click({ trial: true })
+})
+test("a phone preview is as tall as its content", async ({ page }) => {
+  await page.goto("/components/alert")
+  const preview = page.getByRole("region", { name: "Preview" })
+  await preview.getByRole("radio").last().click()
+  await expect
+    .poll(async () => (await preview.locator("[data-slot=device-frame]").boundingBox())?.height ?? 1000)
+    .toBeLessThan(420)
+})

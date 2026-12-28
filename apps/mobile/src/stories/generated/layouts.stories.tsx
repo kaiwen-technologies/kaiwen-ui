@@ -3,13 +3,13 @@ import type { Meta } from "@storybook/react-native"
 import * as layouts from "../../examples/layouts.tsx"
 
 export default { title: "Layouts" } satisfies Meta
-export const BottomTabLayout = { render: () => <layouts.BottomTabLayoutExample /> }
-export const DrawerNavigationLayout = { render: () => <layouts.DrawerNavigationLayoutExample /> }
-export const MasterDetailLayout = { render: () => <layouts.MasterDetailLayoutExample /> }
-export const TabletAdaptiveLayout = { render: () => <layouts.TabletAdaptiveLayoutExample /> }
-export const StandardScreen = { render: () => <layouts.StandardScreenExample /> }
-export const StackNavigationLayout = { render: () => <layouts.StackNavigationLayoutExample /> }
-export const SettingsLayout = { render: () => <layouts.SettingsLayoutExample /> }
-export const AuthenticationLayout = { render: () => <layouts.AuthenticationLayoutExample /> }
-export const ChatLayout = { render: () => <layouts.ChatLayoutExample /> }
-export const AudioLayout = { render: () => <layouts.AudioLayoutExample /> }
+export const BottomTabLayout = { render: () => <layouts.BottomTabLayoutExample />, parameters: { fullscreen: true } }
+export const DrawerNavigationLayout = { render: () => <layouts.DrawerNavigationLayoutExample />, parameters: { fullscreen: true } }
+export const SettingsLayout = { render: () => <layouts.SettingsLayoutExample />, parameters: { fullscreen: true } }
+export const AuthenticationLayout = { render: () => <layouts.AuthenticationLayoutExample />, parameters: { fullscreen: true } }
+export const ChatLayout = { render: () => <layouts.ChatLayoutExample />, parameters: { fullscreen: true } }
+export const AudioLayout = { render: () => <layouts.AudioLayoutExample />, parameters: { fullscreen: true } }
+export const MasterDetailLayout = { render: () => <layouts.MasterDetailLayoutExample />, parameters: { fullscreen: true } }
+export const TabletAdaptiveLayout = { render: () => <layouts.TabletAdaptiveLayoutExample />, parameters: { fullscreen: true } }
+export const StandardScreen = { render: () => <layouts.StandardScreenExample />, parameters: { fullscreen: true } }
+export const StackNavigationLayout = { render: () => <layouts.StackNavigationLayoutExample />, parameters: { fullscreen: true } }

@@ -1,6 +1,6 @@
 import type { L } from "@kaiwen/ui-core"
 import { Spinner } from "@kaiwen/ui"
-import { examples } from "@kaiwen/ui-examples"
+import { examples, Stage } from "@kaiwen/ui-examples"
 import { getItem } from "@kaiwen/ui-manifest"
 import * as React from "react"
 
@@ -95,7 +95,7 @@ const load = (id: string) => {
 }
 function Examples({ ids }: { ids: string[] }) {
   return (
-    <div className="mx-auto grid w-full max-w-3xl gap-8">
+    <div className="mx-auto grid w-full max-w-3xl gap-8 p-6">
       {ids
         .filter((id) => examples[id])
         .map((id) => {
@@ -105,11 +105,11 @@ function Examples({ ids }: { ids: string[] }) {
               <h2 className="text-muted-foreground mb-3 border-b pb-1.5 text-xs">
                 {getItem(id)?.name ?? id}
               </h2>
-              <div className="flex min-w-0 flex-wrap justify-center overflow-x-auto py-2 [&>*]:min-w-0">
+              <Stage id={id}>
                 <React.Suspense fallback={<Spinner />}>
                   <Component />
                 </React.Suspense>
-              </div>
+              </Stage>
             </section>
           )
         })}

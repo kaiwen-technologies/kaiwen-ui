@@ -7,9 +7,10 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
   IconButton,
+  KaiwenLogo,
   Sheet,
+  SheetClose,
   SheetContent,
-  SheetHeader,
   SheetTitle,
   useTheme,
 } from "@kaiwen/ui"
@@ -23,7 +24,7 @@ import {
 } from "@kaiwen/ui-desktop"
 import { foundations } from "@kaiwen/ui-examples"
 import type { Density, ThemeModePreference } from "@kaiwen/ui-tokens"
-import { MenuIcon, SearchIcon, Settings2Icon } from "lucide-react"
+import { MenuIcon, SearchIcon, Settings2Icon, XIcon } from "lucide-react"
 import * as React from "react"
 import { catalog, guides, pathOf, templates } from "./catalog.ts"
 import { href, navigate } from "./router.ts"
@@ -53,7 +54,7 @@ function Navigation({ path }: { path: string }) {
   )
   return (
     <nav aria-label={x(["Documentation", "Belgeler"])} className="px-2 pb-6">
-      <div className="py-2">
+      <div className="flex flex-col gap-0.5 py-2">
         {item("/studio", x(["Theme Studio", "Tema Stüdyosu"]))}
         {item("/performance", x(["Performance Lab", "Performans Laboratuvarı"]))}
         {item("/templates", x(["Templates", "Şablonlar"]))}
@@ -78,6 +79,15 @@ function Navigation({ path }: { path: string }) {
     </nav>
   )
 }
+const Brand = () => (
+  <a
+    href={href("/")}
+    className="focus-visible:ring-ring flex items-center gap-2 rounded-sm px-1.5 font-semibold outline-none focus-visible:ring-2"
+  >
+    <KaiwenLogo aria-hidden className="h-4.5" />
+    Kaiwen UI
+  </a>
+)
 function DisplayMenu() {
   const x = useText()
   const theme = useTheme()
@@ -162,7 +172,7 @@ export function Shell({ path, children }: { path: string; children: React.ReactN
       >
         {x(["Skip to content", "İçeriğe geç"])}
       </a>
-      <header className="bg-toolbar flex h-10 shrink-0 items-center gap-2 border-b px-2">
+      <header className="bg-toolbar flex h-[calc(var(--k-control-sm)+0.875rem)] shrink-0 items-center gap-2 border-b px-2">
         <IconButton
           label={x(["Open navigation", "Gezinmeyi aç"])}
           className={wide ? "" : "md:hidden"}
@@ -170,12 +180,7 @@ export function Shell({ path, children }: { path: string; children: React.ReactN
         >
           <MenuIcon />
         </IconButton>
-        <a
-          href={href("/")}
-          className="focus-visible:ring-ring rounded-sm px-1.5 font-semibold outline-none focus-visible:ring-2"
-        >
-          Kaiwen UI
-        </a>
+        <Brand />
         <Button
           variant="outline"
           size="sm"
@@ -205,11 +210,24 @@ export function Shell({ path, children }: { path: string; children: React.ReactN
         </main>
       </div>
       <Sheet open={menu} onOpenChange={setMenu}>
-        <SheetContent side="left" className="w-72 gap-0 overflow-y-auto p-0" aria-describedby={undefined}>
-          <SheetHeader className="sr-only">
-            <SheetTitle>{x(["Navigation", "Gezinme"])}</SheetTitle>
-          </SheetHeader>
-          <Navigation path={path} />
+        <SheetContent
+          side="left"
+          showCloseButton={false}
+          className="bg-sidebar w-72 gap-0 p-0"
+          aria-describedby={undefined}
+        >
+          <div className="flex h-[calc(var(--k-control-sm)+0.875rem)] shrink-0 items-center justify-between border-b px-2">
+            <SheetTitle className="sr-only">{x(["Navigation", "Gezinme"])}</SheetTitle>
+            <Brand />
+            <SheetClose asChild>
+              <IconButton label={x(["Close navigation", "Gezinmeyi kapat"])}>
+                <XIcon />
+              </IconButton>
+            </SheetClose>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <Navigation path={path} />
+          </div>
         </SheetContent>
       </Sheet>
       <CommandPalette

@@ -23,6 +23,16 @@ async function expectAccessible(container: Element) {
   expect(result.violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([])
 }
 
+describe("logo", () => {
+  it("has a name on its own and none next to the written name", () => {
+    const { container, rerender } = render(<ui.KaiwenLogo />)
+    screen.getByRole("img", { name: "Kaiwen" })
+    rerender(<ui.KaiwenLogo aria-hidden />)
+    expect(screen.queryByRole("img")).toBeNull()
+    expect(container.querySelector("svg")?.getAttribute("aria-label")).toBeNull()
+  })
+})
+
 describe("theme", () => {
   beforeEach(() => document.documentElement.removeAttribute("style"))
   const Probe = () => {

@@ -5,6 +5,6 @@ import * as components from "../../examples/components.tsx"
 export default { title: "Audio" } satisfies Meta
 export const FilePicker = { render: () => <components.FilePickerExample /> }
 export const MediaPicker = { render: () => <components.MediaPickerExample /> }
-export const VoiceInput = { render: () => <components.VoiceInputExample /> }
 export const AudioLevels = { render: () => <components.AudioLevelsExample /> }
+export const VoiceInput = { render: () => <components.VoiceInputExample /> }
 export const AudioRecorder = { render: () => <components.AudioRecorderExample /> }

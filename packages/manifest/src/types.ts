@@ -42,6 +42,8 @@ export interface ManifestItem {
   install: string
   registry?: string
   usage?: string
+  /** More examples shown in the documentation. */
+  examples?: { name: string; title: [en: string, tr: string]; code: string }[]
   accessibility: string[]
   localized: boolean
   source: Source

@@ -266,11 +266,14 @@ export function SchemaForm({
     </form>
   )
 }
-export function PasswordInput(props: Omit<React.ComponentProps<typeof InputGroupInput>, "type">) {
+export function PasswordInput({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof InputGroupInput>, "type">) {
   const x = useText()
   const [shown, setShown] = React.useState(false)
   return (
-    <InputGroup>
+    <InputGroup className={className}>
       <InputGroupInput {...props} type={shown ? "text" : "password"} />
       <InputGroupAddon align="inline-end">
         <InputGroupButton

@@ -137,18 +137,43 @@ export function ApprovalRequestExample() {
 }
 export const ArtifactPreviewExample = () => (
   <ArtifactPreview title="summary.md" kind="Markdown">
-    <p className="p-3 text-sm">Three risks were found.</p>
+    <div className="grid gap-2 p-4 text-sm">
+      <p className="font-medium">Three risks</p>
+      <ul className="list-disc ps-5">
+        <li>The sync server is slow</li>
+        <li>One test depends on the time zone</li>
+        <li>The notes are not translated yet</li>
+      </ul>
+    </div>
   </ArtifactPreview>
 )
 export const ChatMessageExample = () => (
-  <ChatMessage message={{ role: "assistant", content: "The build finished in 42 seconds." }} />
+  <div className="grid gap-4">
+    <ChatMessage message={{ role: "user", content: "Did the build finish?" }} />
+    <ChatMessage
+      message={{
+        role: "assistant",
+        content: "Yes, in 42 seconds. All 128 tests passed and the bundle is 3 kB smaller than yesterday.",
+      }}
+    />
+  </div>
 )
 export const ConversationExample = () => (
   <Conversation
-    className="h-56"
+    className="h-72 rounded-lg border"
     messages={[
       { id: "1", role: "user", content: "Why did the build fail?" },
-      { id: "2", role: "assistant", content: "A snapshot changed in the header test." },
+      {
+        id: "2",
+        role: "assistant",
+        content: "A snapshot changed in the header test. The new height is 42 px.",
+      },
+      { id: "3", role: "user", content: "Is that on purpose?" },
+      {
+        id: "4",
+        role: "assistant",
+        content: "Yes, the header follows the density now. I can update the snapshot.",
+      },
     ]}
   />
 )
@@ -157,7 +182,10 @@ export const ConversationBranchExample = () => {
   return <ConversationBranch current={n} total={3} onChange={setN} />
 }
 export const ConversationControlsExample = () => (
-  <ConversationControls text="A snapshot changed in the header test." onRegenerate={() => {}} />
+  <div className="grid gap-1.5 text-sm">
+    A snapshot changed in the header test.
+    <ConversationControls text="A snapshot changed in the header test." onRegenerate={() => {}} />
+  </div>
 )
 export const CitationExample = () => (
   <p className="text-sm">

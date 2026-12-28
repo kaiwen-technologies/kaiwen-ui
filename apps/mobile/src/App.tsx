@@ -17,6 +17,7 @@ import { XIcon } from "lucide-react-native"
 import * as React from "react"
 import { Platform, ScrollView, View } from "react-native"
 import { examples } from "./examples/generated.ts"
+import { fullScreen, opensOver } from "./examples/stage.ts"
 import { Providers } from "./providers.tsx"
 
 /** On the web a screen can be opened directly, which the documentation uses for its previews. */
@@ -24,13 +25,37 @@ const params = new URLSearchParams(Platform.OS === "web" ? window.location.searc
 const pick = <T extends string>(name: string, allowed: readonly T[]) =>
   allowed.find((v) => v === params.get(name))
 
+/** Tells the documentation how tall the content is, or that it wants the whole screen. */
+const reportSize = (height: number | null) => {
+  if (Platform.OS === "web" && window.parent !== window)
+    window.parent.postMessage({ source: "kaiwen-docs", type: "size", height }, window.location.origin)
+}
 function Example({ id }: { id: string }) {
   const Component = examples[id]
-  return Component ? (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="grow justify-center p-6">
-      <Component />
+  const whole = fullScreen.has(id)
+  const tall = whole || opensOver.has(id)
+  React.useEffect(() => {
+    if (tall) reportSize(null)
+  }, [tall])
+  if (!Component) return null
+  if (whole)
+    return (
+      <View className="flex-1 bg-background">
+        <Component />
+      </View>
+    )
+  return (
+    <ScrollView className="flex-1 bg-background" contentContainerClassName="grow justify-center">
+      <View
+        className="w-full max-w-lg self-center p-5"
+        onLayout={(e) => {
+          if (!tall) reportSize(Math.ceil(e.nativeEvent.layout.height))
+        }}
+      >
+        <Component />
+      </View>
     </ScrollView>
-  ) : null
+  )
 }
 function Open({ id }: { id: string }) {
   if (id in screens) {

@@ -1,3 +1,5 @@
+<img src="apps/docs/public/icon.svg" alt="" width="56" height="56">
+
 # Kaiwen UI
 
 A compact, content-first design system for web, desktop and mobile apps. One set of tokens drives React components for the browser, Tauri and Electron, and React Native components for iOS and Android.
@@ -10,7 +12,7 @@ A compact, content-first design system for web, desktop and mobile apps. One set
 
 |            | Web and desktop | Mobile |
 | ---------- | --------------- | ------ |
-| Components | 197             | 66     |
+| Components | 198             | 66     |
 | Blocks     | 71              |        |
 | Layouts    | 29              | 10     |
 | Full pages | 178             | 21     |

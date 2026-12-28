@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CalendarIcon, FileTextIcon, SettingsIcon } from "lucide-react"
+import { CalendarIcon, FileTextIcon, SettingsIcon, ChevronsUpDownIcon } from "lucide-react"
 import { toast } from "sonner"
 import {
   Accordion,
@@ -81,7 +81,6 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  Toaster,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -108,10 +107,29 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
+  DialogClose,
+  SheetFooter,
+  DrawerFooter,
+  Checkbox,
+  Label,
+  CopyButton,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverDescription,
+  DropdownMenuLabel,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  navigationMenuTriggerStyle,
+  CommandSeparator,
+  PaginationEllipsis,
+  SidebarHeader,
+  SidebarMenuBadge,
+  KaiwenLogo,
 } from "@kaiwen/ui"
 
 export const AccordionExample = () => (
-  <Accordion type="single" collapsible defaultValue="offline" className="w-full max-w-96">
+  <Accordion type="single" collapsible defaultValue="offline">
     <AccordionItem value="offline">
       <AccordionTrigger>Can I work offline?</AccordionTrigger>
       <AccordionContent>Yes. Changes are kept on this device and sent when you reconnect.</AccordionContent>
@@ -120,20 +138,32 @@ export const AccordionExample = () => (
       <AccordionTrigger>Can I export my notes?</AccordionTrigger>
       <AccordionContent>Notes export as Markdown files, including attachments.</AccordionContent>
     </AccordionItem>
+    <AccordionItem value="share">
+      <AccordionTrigger>Who can see a shared note?</AccordionTrigger>
+      <AccordionContent>Only people in the workspace, unless you turn on a public link.</AccordionContent>
+    </AccordionItem>
   </Accordion>
 )
-export const CollapsibleExample = () => (
-  <Collapsible className="w-full max-w-72">
-    <CollapsibleTrigger asChild>
-      <Button variant="ghost" size="sm">
-        Advanced options
-      </Button>
-    </CollapsibleTrigger>
-    <CollapsibleContent className="text-muted-foreground px-2 pt-2 text-sm">
-      Set a custom proxy and certificate.
-    </CollapsibleContent>
-  </Collapsible>
-)
+export function CollapsibleExample() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Collapsible open={open} onOpenChange={setOpen} className="grid gap-2">
+      <div className="flex items-center justify-between text-sm font-medium">
+        3 files changed
+        <CollapsibleTrigger asChild>
+          <Button variant="ghost" size="icon-sm" aria-label={open ? "Show less" : "Show all files"}>
+            <ChevronsUpDownIcon />
+          </Button>
+        </CollapsibleTrigger>
+      </div>
+      <div className="rounded-md border px-3 py-2 font-mono text-xs">src/theme.ts</div>
+      <CollapsibleContent className="grid gap-2">
+        <div className="rounded-md border px-3 py-2 font-mono text-xs">src/app.tsx</div>
+        <div className="rounded-md border px-3 py-2 font-mono text-xs">README.md</div>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
 export const DialogExample = () => (
   <Dialog>
     <DialogTrigger asChild>
@@ -149,7 +179,10 @@ export const DialogExample = () => (
         <Input id="rename" defaultValue="Atlas" />
       </Field>
       <DialogFooter>
-        <Button>Rename</Button>
+        <DialogClose asChild>
+          <Button variant="outline">Cancel</Button>
+        </DialogClose>
+        <Button>Save name</Button>
       </DialogFooter>
     </DialogContent>
   </Dialog>
@@ -183,6 +216,19 @@ export const SheetExample = () => (
         <SheetTitle>File details</SheetTitle>
         <SheetDescription>roadmap.md, changed 5 minutes ago</SheetDescription>
       </SheetHeader>
+      <div className="grid gap-4 px-4">
+        <Field>
+          <FieldLabel htmlFor="file-name">Name</FieldLabel>
+          <Input id="file-name" defaultValue="roadmap.md" />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="file-tag">Tag</FieldLabel>
+          <Input id="file-tag" placeholder="Planning" />
+        </Field>
+      </div>
+      <SheetFooter>
+        <Button>Save</Button>
+      </SheetFooter>
     </SheetContent>
   </Sheet>
 )
@@ -192,10 +238,23 @@ export const DrawerExample = () => (
       <Button variant="outline">Filters</Button>
     </DrawerTrigger>
     <DrawerContent>
-      <DrawerHeader>
-        <DrawerTitle>Filters</DrawerTitle>
-        <DrawerDescription>Drag down to close.</DrawerDescription>
-      </DrawerHeader>
+      <div className="mx-auto w-full max-w-sm">
+        <DrawerHeader>
+          <DrawerTitle>Filters</DrawerTitle>
+          <DrawerDescription>Drag down to close.</DrawerDescription>
+        </DrawerHeader>
+        <div className="grid gap-3 px-4">
+          {["Notes", "Recordings", "Files"].map((v) => (
+            <div key={v} className="flex items-center gap-2">
+              <Checkbox id={`filter-${v}`} defaultChecked={v !== "Files"} />
+              <Label htmlFor={`filter-${v}`}>{v}</Label>
+            </div>
+          ))}
+        </div>
+        <DrawerFooter>
+          <Button>Show results</Button>
+        </DrawerFooter>
+      </div>
     </DrawerContent>
   </Drawer>
 )
@@ -204,8 +263,15 @@ export const PopoverExample = () => (
     <PopoverTrigger asChild>
       <Button variant="outline">Share</Button>
     </PopoverTrigger>
-    <PopoverContent aria-label="Share" className="w-64 text-sm">
-      Only people in this workspace can open the link.
+    <PopoverContent aria-label="Share" className="w-72">
+      <PopoverHeader>
+        <PopoverTitle>Share this note</PopoverTitle>
+        <PopoverDescription>Only people in this workspace can open the link.</PopoverDescription>
+      </PopoverHeader>
+      <div className="flex gap-2">
+        <Input aria-label="Link" readOnly value="https://example.com/n/42" />
+        <CopyButton value="https://example.com/n/42" />
+      </div>
     </PopoverContent>
   </Popover>
 )
@@ -230,11 +296,21 @@ export const DropdownMenuExample = () => (
     <DropdownMenuTrigger asChild>
       <Button variant="outline">File</Button>
     </DropdownMenuTrigger>
-    <DropdownMenuContent align="start">
+    <DropdownMenuContent align="start" className="w-52">
+      <DropdownMenuLabel>roadmap.md</DropdownMenuLabel>
       <DropdownMenuItem>
         Rename<DropdownMenuShortcut>F2</DropdownMenuShortcut>
       </DropdownMenuItem>
-      <DropdownMenuItem>Duplicate</DropdownMenuItem>
+      <DropdownMenuItem>
+        Duplicate<DropdownMenuShortcut>Ctrl+D</DropdownMenuShortcut>
+      </DropdownMenuItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger>Move to</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem>Atlas</DropdownMenuItem>
+          <DropdownMenuItem>Beacon</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
       <DropdownMenuSeparator />
       <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
     </DropdownMenuContent>
@@ -242,7 +318,7 @@ export const DropdownMenuExample = () => (
 )
 export const ContextMenuExample = () => (
   <ContextMenu>
-    <ContextMenuTrigger className="text-muted-foreground flex h-24 w-full max-w-72 items-center justify-center rounded-md border border-dashed text-sm">
+    <ContextMenuTrigger className="text-muted-foreground flex h-36 w-full items-center justify-center rounded-md border border-dashed text-sm">
       Right-click here
     </ContextMenuTrigger>
     <ContextMenuContent>
@@ -274,7 +350,7 @@ export const MenubarExample = () => (
   </Menubar>
 )
 export const CommandExample = () => (
-  <Command className="max-w-80 rounded-md border" label="Commands">
+  <Command className="mx-auto max-w-md rounded-lg border" label="Commands">
     <CommandInput placeholder="Type a command" />
     <CommandList>
       <CommandEmpty>No command found.</CommandEmpty>
@@ -287,9 +363,12 @@ export const CommandExample = () => (
           <CalendarIcon />
           Open calendar
         </CommandItem>
+      </CommandGroup>
+      <CommandSeparator />
+      <CommandGroup heading="Workspace">
         <CommandItem>
           <SettingsIcon />
-          Settings
+          Settings<CommandShortcut>Ctrl+,</CommandShortcut>
         </CommandItem>
       </CommandGroup>
     </CommandList>
@@ -300,13 +379,41 @@ export const NavigationMenuExample = () => (
     <NavigationMenuList>
       <NavigationMenuItem>
         <NavigationMenuTrigger>Product</NavigationMenuTrigger>
-        <NavigationMenuContent className="w-64">
-          <NavigationMenuLink href="#editor">Editor</NavigationMenuLink>
-          <NavigationMenuLink href="#agents">Agents</NavigationMenuLink>
+        <NavigationMenuContent>
+          <ul className="grid w-72 gap-0.5 sm:w-96 sm:grid-cols-2">
+            {[
+              ["Editor", "Write and link notes."],
+              ["Agents", "Hand over routine work."],
+              ["Audio", "Record and transcribe."],
+              ["Sync", "Keep devices up to date."],
+            ].map(([name, text]) => (
+              <li key={name}>
+                <NavigationMenuLink href={`#${name}`} className="flex-col items-start gap-0.5">
+                  <span className="font-medium">{name}</span>
+                  <span className="text-muted-foreground text-xs">{text}</span>
+                </NavigationMenuLink>
+              </li>
+            ))}
+          </ul>
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuLink href="#pricing">Pricing</NavigationMenuLink>
+        <NavigationMenuTrigger>Learn</NavigationMenuTrigger>
+        <NavigationMenuContent>
+          <ul className="grid w-56 gap-0.5">
+            <li>
+              <NavigationMenuLink href="#guides">Guides</NavigationMenuLink>
+            </li>
+            <li>
+              <NavigationMenuLink href="#shortcuts">Keyboard shortcuts</NavigationMenuLink>
+            </li>
+          </ul>
+        </NavigationMenuContent>
+      </NavigationMenuItem>
+      <NavigationMenuItem>
+        <NavigationMenuLink href="#pricing" className={navigationMenuTriggerStyle()}>
+          Pricing
+        </NavigationMenuLink>
       </NavigationMenuItem>
     </NavigationMenuList>
   </NavigationMenu>
@@ -314,6 +421,10 @@ export const NavigationMenuExample = () => (
 export const BreadcrumbExample = () => (
   <Breadcrumb>
     <BreadcrumbList>
+      <BreadcrumbItem>
+        <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
       <BreadcrumbItem>
         <BreadcrumbLink href="#projects">Projects</BreadcrumbLink>
       </BreadcrumbItem>
@@ -330,13 +441,15 @@ export const PaginationExample = () => (
       <PaginationItem>
         <PaginationPrevious href="#1" />
       </PaginationItem>
+      {[1, 2, 3].map((n) => (
+        <PaginationItem key={n}>
+          <PaginationLink href={`#${n}`} isActive={n === 2}>
+            {n}
+          </PaginationLink>
+        </PaginationItem>
+      ))}
       <PaginationItem>
-        <PaginationLink href="#1">1</PaginationLink>
-      </PaginationItem>
-      <PaginationItem>
-        <PaginationLink href="#2" isActive>
-          2
-        </PaginationLink>
+        <PaginationEllipsis />
       </PaginationItem>
       <PaginationItem>
         <PaginationNext href="#3" />
@@ -345,22 +458,44 @@ export const PaginationExample = () => (
   </Pagination>
 )
 export const TabsExample = () => (
-  <Tabs defaultValue="preview" className="w-full max-w-80">
+  <Tabs defaultValue="account">
     <TabsList>
-      <TabsTrigger value="preview">Preview</TabsTrigger>
-      <TabsTrigger value="source">Source</TabsTrigger>
+      <TabsTrigger value="account">Account</TabsTrigger>
+      <TabsTrigger value="password">Password</TabsTrigger>
+      <TabsTrigger value="devices">Devices</TabsTrigger>
     </TabsList>
-    <TabsContent value="preview" className="p-2 text-sm">
-      Rendered note
+    <TabsContent value="account" className="grid gap-4 pt-3">
+      <Field>
+        <FieldLabel htmlFor="tab-name">Name</FieldLabel>
+        <Input id="tab-name" defaultValue="Ada Aksoy" />
+      </Field>
+      <Button className="justify-self-start">Save</Button>
     </TabsContent>
-    <TabsContent value="source" className="p-2 font-mono text-xs">
-      # Note
+    <TabsContent value="password" className="grid gap-4 pt-3">
+      <Field>
+        <FieldLabel htmlFor="tab-password">New password</FieldLabel>
+        <Input id="tab-password" type="password" />
+      </Field>
+      <Button className="justify-self-start">Change password</Button>
+    </TabsContent>
+    <TabsContent value="devices" className="text-muted-foreground pt-3 text-sm">
+      Two devices are signed in.
     </TabsContent>
   </Tabs>
 )
 export const SidebarExample = () => (
-  <SidebarProvider className="h-56 min-h-0 overflow-hidden rounded-md border">
-    <Sidebar collapsible="none">
+  <SidebarProvider className="relative h-80 min-h-0 overflow-hidden rounded-lg border [&_[data-slot=sidebar-container]]:absolute [&_[data-slot=sidebar-container]]:h-full">
+    <Sidebar collapsible="icon">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton>
+              <KaiwenLogo aria-hidden />
+              <span className="font-medium">Atlas</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Workspace</SidebarGroupLabel>
@@ -369,13 +504,20 @@ export const SidebarExample = () => (
               <SidebarMenuItem>
                 <SidebarMenuButton isActive>
                   <FileTextIcon />
-                  Notes
+                  <span>Notes</span>
                 </SidebarMenuButton>
+                <SidebarMenuBadge>24</SidebarMenuBadge>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton>
                   <CalendarIcon />
-                  Calendar
+                  <span>Calendar</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <SettingsIcon />
+                  <span>Settings</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -383,19 +525,37 @@ export const SidebarExample = () => (
         </SidebarGroup>
       </SidebarContent>
     </Sidebar>
-    <SidebarInset className="p-2">
-      <SidebarTrigger />
+    <SidebarInset className="min-h-0">
+      <header className="flex h-(--k-toolbar) items-center gap-2 border-b px-2 text-sm font-medium">
+        <SidebarTrigger />
+        Notes
+      </header>
+      <p className="text-muted-foreground p-4 text-sm">Choose a note to read it here.</p>
     </SidebarInset>
   </SidebarProvider>
 )
 export const SonnerExample = () => (
-  <>
+  <div className="flex flex-wrap justify-center gap-2">
+    {/* The app has one <Toaster /> near its root. */}
     <Button
       variant="outline"
       onClick={() => toast.success("Note saved", { description: "Synced to 2 devices." })}
     >
       Save note
     </Button>
-    <Toaster />
-  </>
+    <Button
+      variant="outline"
+      onClick={() =>
+        toast("Note deleted", { action: { label: "Undo", onClick: () => toast("Note restored") } })
+      }
+    >
+      Delete note
+    </Button>
+    <Button
+      variant="outline"
+      onClick={() => toast.error("Could not sync", { description: "Check your connection." })}
+    >
+      Fail to sync
+    </Button>
+  </div>
 )

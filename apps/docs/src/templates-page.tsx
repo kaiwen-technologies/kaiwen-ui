@@ -1,4 +1,4 @@
-import { Badge, Input, Text } from "@kaiwen/ui"
+import { Badge, cn, Input, Text } from "@kaiwen/ui"
 import { useText } from "@kaiwen/ui-core"
 import type { ManifestItem } from "@kaiwen/ui-manifest"
 import { categoryLabels, PageHeader, type TemplateCategory } from "@kaiwen/ui-templates"
@@ -97,7 +97,11 @@ export function TemplatePage({ id }: { id: string }) {
         native={native}
         title={x([item.name, item.titleTr ?? item.name])}
         viewport={viewport}
-        className="mt-4 h-[42rem] max-h-[calc(100dvh-10rem)] rounded-lg border"
+        minWidth={1120}
+        className={cn(
+          "mt-4 rounded-lg border",
+          viewport === "desktop" && "h-[42rem] max-h-[calc(100dvh-10rem)]",
+        )}
       />
       <div className="mt-6 grid max-w-3xl gap-2">
         <Text variant="subheading" as="h2">

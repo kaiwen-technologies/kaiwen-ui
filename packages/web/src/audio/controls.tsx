@@ -18,7 +18,15 @@ import { cn } from "../lib/utils.ts"
 import { Button } from "../ui/button.tsx"
 import { IconButton } from "../ui/icon-button.tsx"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "../ui/item.tsx"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select.tsx"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select.tsx"
 import { Slider } from "../ui/slider.tsx"
 import {
   AudioPlayerButton,
@@ -28,6 +36,7 @@ import {
   AudioPlayerTime,
 } from "./audio-player.tsx"
 import { LiveWaveform } from "./live-waveform.tsx"
+import { RecordingPlayer } from "./recording-player.tsx"
 import { useAudioRecorder, useMediaDevices, type Recording } from "./use-media.ts"
 
 export interface VolumeControlProps extends Omit<React.ComponentProps<"div">, "onChange"> {
@@ -78,8 +87,9 @@ export interface AudioDeviceSelectorProps {
   disabled?: boolean
 }
 const DEFAULT_DEVICE = "default"
+const REQUEST_ACCESS = "request-access"
 
-/** Lists devices without prompting; asks for permission only when the user presses the button. */
+/** Lists devices without prompting; asks for permission only when the user picks that entry in the list. */
 export function AudioDeviceSelector({
   kind,
   value,
@@ -90,35 +100,40 @@ export function AudioDeviceSelector({
   const t = useT()
   const { devices, permission, requestAccess } = useMediaDevices(kind)
   const label = t(kind === "audioinput" ? "audio.selectMicrophone" : "audio.selectSpeaker")
-  if (permission === "prompt" || permission === "denied")
-    return (
-      <Button
-        variant="outline"
-        className={className}
-        disabled={disabled || permission === "denied"}
-        onClick={() => void requestAccess()}
-      >
-        <MicIcon />
-        {t(permission === "denied" ? "audio.permissionDenied" : "audio.permissionNeeded")}
-      </Button>
-    )
   const rest = devices.filter((d) => d.deviceId !== DEFAULT_DEVICE)
+  const locked = permission === "prompt" || permission === "denied"
   return (
     <Select
       value={value ?? DEFAULT_DEVICE}
-      onValueChange={onValueChange}
+      onValueChange={(id) => (id === REQUEST_ACCESS ? void requestAccess() : onValueChange?.(id))}
       disabled={disabled || permission === "unsupported"}
     >
       <SelectTrigger className={cn("w-56", className)} aria-label={label}>
-        <SelectValue placeholder={label} />
+        <span className="flex min-w-0 items-center gap-2">
+          {kind === "audioinput" ? <MicIcon /> : <Volume2Icon />}
+          <SelectValue placeholder={label} />
+        </span>
       </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={DEFAULT_DEVICE}>{t("audio.defaultDevice")}</SelectItem>
-        {rest.map((d, i) => (
-          <SelectItem key={d.deviceId} value={d.deviceId}>
-            {d.label || `${t(kind === "audioinput" ? "audio.microphone" : "audio.speaker")} ${i + 1}`}
-          </SelectItem>
-        ))}
+      <SelectContent position="popper">
+        <SelectGroup>
+          <SelectItem value={DEFAULT_DEVICE}>{t("audio.defaultDevice")}</SelectItem>
+          {!locked &&
+            rest.map((d, i) => (
+              <SelectItem key={d.deviceId} value={d.deviceId}>
+                {d.label || `${t(kind === "audioinput" ? "audio.microphone" : "audio.speaker")} ${i + 1}`}
+              </SelectItem>
+            ))}
+        </SelectGroup>
+        {locked && (
+          <>
+            <SelectSeparator />
+            <SelectGroup>
+              <SelectItem value={REQUEST_ACCESS} disabled={permission === "denied"}>
+                {t(permission === "denied" ? "audio.permissionDenied" : "audio.permissionNeeded")}
+              </SelectItem>
+            </SelectGroup>
+          </>
+        )}
       </SelectContent>
     </Select>
   )
@@ -224,16 +239,16 @@ export function AudioRecorder({ deviceId, onComplete, className, ...props }: Aud
       className={cn("flex w-full min-w-0 flex-col gap-2 rounded-lg border p-3", className)}
       {...props}
     >
-      <LiveWaveform
-        active={r.state === "recording" && !!r.stream}
-        stream={r.stream}
-        height={48}
-        mode="scrolling"
-        barColor="var(--audio-wave-active)"
-      />
-      <div className="flex min-h-(--k-control) items-center gap-2">
-        {live ? (
-          <>
+      {live ? (
+        <>
+          <LiveWaveform
+            active={r.state === "recording" && !!r.stream}
+            stream={r.stream}
+            height={48}
+            mode="scrolling"
+            barColor="var(--audio-wave-active)"
+          />
+          <div className="flex min-h-(--k-control) items-center gap-2">
             <RecordingIndicator
               state={r.state === "paused" ? "paused" : "recording"}
               elapsed={r.elapsed}
@@ -248,26 +263,26 @@ export function AudioRecorder({ deviceId, onComplete, className, ...props }: Aud
             <IconButton label={t("audio.stop")} variant="destructive" onClick={r.stop}>
               <SquareIcon />
             </IconButton>
-          </>
-        ) : (
-          <>
-            <span className="text-muted-foreground me-auto text-sm" role={r.error ? "alert" : undefined}>
+          </div>
+        </>
+      ) : (
+        <>
+          {r.recording && <RecordingPlayer key={r.recording.url} recording={r.recording} />}
+          <div className={cn("flex min-h-(--k-control) items-center gap-2", r.recording && "border-t pt-2")}>
+            <span
+              className={cn("me-auto text-sm", r.error ? "text-destructive" : "text-muted-foreground")}
+              role={r.error ? "alert" : undefined}
+            >
               {r.error
                 ? t(r.error.message === "unsupported" ? "audio.unsupported" : "audio.permissionDenied")
-                : r.recording
-                  ? formatDuration(r.recording.duration)
-                  : t("speech.idle")}
+                : !r.recording && t("speech.idle")}
             </span>
             <Button variant="outline" onClick={() => void r.start()} disabled={r.state === "requesting"}>
               <MicIcon />
               {t("audio.record")}
             </Button>
-          </>
-        )}
-      </div>
-      {/* Recordings have no caption track; the transcript components cover that need. */}
-      {r.recording && !live && (
-        <audio controls src={r.recording.url} className="h-8 w-full" aria-label={t("audio.play")} />
+          </div>
+        </>
       )}
     </div>
   )

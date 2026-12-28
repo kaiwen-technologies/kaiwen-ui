@@ -6,6 +6,8 @@ export default { title: "Components" } satisfies Meta
 export const Toggle = { render: () => <components.ToggleExample /> }
 export const ToggleGroup = { render: () => <components.ToggleGroupExample /> }
 export const SettingsRow = { render: () => <components.SettingsRowExample /> }
+export const PullToRefresh = { render: () => <components.PullToRefreshExample />, parameters: { fullscreen: true } }
+export const SwipeableRow = { render: () => <components.SwipeableRowExample />, parameters: { fullscreen: true } }
 export const SearchBar = { render: () => <components.SearchBarExample /> }
 export const Accordion = { render: () => <components.AccordionExample /> }
 export const Alert = { render: () => <components.AlertExample /> }
@@ -22,8 +24,6 @@ export const Separator = { render: () => <components.SeparatorExample /> }
 export const Skeleton = { render: () => <components.SkeletonExample /> }
 export const Text = { render: () => <components.TextExample /> }
 export const ListItem = { render: () => <components.ListItemExample /> }
-export const SectionList = { render: () => <components.SectionListExample /> }
-export const PullToRefresh = { render: () => <components.PullToRefreshExample /> }
-export const SwipeableRow = { render: () => <components.SwipeableRowExample /> }
-export const SearchScreen = { render: () => <components.SearchScreenExample /> }
+export const SectionList = { render: () => <components.SectionListExample />, parameters: { fullscreen: true } }
+export const SearchScreen = { render: () => <components.SearchScreenExample />, parameters: { fullscreen: true } }
 export const ThemeProvider = { render: () => <components.ThemeProviderExample /> }

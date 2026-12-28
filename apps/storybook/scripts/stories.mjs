@@ -94,7 +94,7 @@ for (const item of items) {
     `${group.toLowerCase()}/${id}`,
     `import type { Meta, StoryObj } from "@storybook/react-vite"
 import * as React from "react"
-import { ${template ? "getTemplate" : "examples"} } from "@kaiwen/ui-${template ? "templates" : "examples"}"
+import { ${template ? "getTemplate" : "examples, Stage"} } from "@kaiwen/ui-${template ? "templates" : "examples"}"
 ${states.length ? `import * as states from "../../states/${item.id}.tsx"\n` : ""}
 const Example = React.lazy(${template ? `getTemplate(${q(id)})!.load` : `examples[${q(item.id)}]!`})
 const meta: Meta = {
@@ -103,7 +103,7 @@ const meta: Meta = {
 }
 export default meta
 ${settings}
-export const Default: StoryObj = { render: () => <Example /> }
+export const Default: StoryObj = { render: () => ${template ? "<Example />" : `<Stage id=${q(item.id)}><Example /></Stage>`} }
 ${Object.entries(stories)
   .map(([name, globals]) => `export const ${name}: StoryObj = { ...Default, ...at(${q(globals)}) }`)
   .join("\n")}

@@ -34,7 +34,9 @@ Inside the workspace, packages resolve to their TypeScript sources through the `
 
 ## Examples
 
-Each component has one example in `packages/examples`. The site, Storybook, the accessibility tests and the manifest use that same file.
+Each component has one example in `packages/examples`. The site, Storybook, the accessibility tests and the manifest use that same file. `stage.tsx` says how much room an example gets.
+
+Further examples of a component are exports such as `Button_Sizes` in `variants.tsx`. The comment above one is its title in English and Turkish.
 
 ## Decisions
 

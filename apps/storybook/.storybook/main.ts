@@ -5,6 +5,7 @@ const config: StorybookConfig = {
   framework: "@storybook/react-vite",
   stories: ["../generated/**/*.stories.tsx"],
   addons: ["@storybook/addon-a11y"],
+  staticDirs: ["../brand"],
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   // Controls come from the manifest, which reads the same types.
   typescript: { reactDocgen: false },

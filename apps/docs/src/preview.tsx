@@ -1,17 +1,13 @@
 import { Button, cn, ToggleGroup, ToggleGroupItem, useTheme } from "@kaiwen/ui"
 import { useLocale, useText, type L } from "@kaiwen/ui-core"
-import type { Density, ThemeConfig, ThemeModePreference } from "@kaiwen/ui-tokens"
+import type { Density, ThemeConfig, ThemeMode } from "@kaiwen/ui-tokens"
 import { ExternalLinkIcon, MonitorIcon, SmartphoneIcon, TabletIcon } from "lucide-react"
 import * as React from "react"
 import { connectFrame } from "./bridge.ts"
+import { DeviceFrame, devices } from "./device.tsx"
 import { href } from "./router.ts"
 
 export type Viewport = "desktop" | "tablet" | "mobile"
-export const viewportSize: Record<Viewport, { width: number; height: number } | null> = {
-  desktop: null,
-  tablet: { width: 768, height: 1024 },
-  mobile: { width: 390, height: 780 },
-}
 const labels: Record<Viewport, L> = {
   desktop: ["Desktop width", "Masaüstü genişliği"],
   tablet: ["Tablet width", "Tablet genişliği"],
@@ -21,7 +17,10 @@ const labels: Record<Viewport, L> = {
 export function ViewportToggle({
   value,
   onValueChange,
+  native,
 }: {
+  /** Mobile components have no desktop size. */
+  native?: boolean
   value: Viewport
   onValueChange: (v: Viewport) => void
 }) {
@@ -34,9 +33,11 @@ export function ViewportToggle({
       onValueChange={(v) => v && onValueChange(v as Viewport)}
       aria-label={x(["Preview size", "Önizleme boyutu"])}
     >
-      <ToggleGroupItem value="desktop" aria-label={x(labels.desktop)}>
-        <MonitorIcon />
-      </ToggleGroupItem>
+      {!native && (
+        <ToggleGroupItem value="desktop" aria-label={x(labels.desktop)}>
+          <MonitorIcon />
+        </ToggleGroupItem>
+      )}
       <ToggleGroupItem value="tablet" aria-label={x(labels.tablet)}>
         <TabletIcon />
       </ToggleGroupItem>
@@ -52,8 +53,12 @@ export interface PreviewFrameProps {
   native?: boolean
   title: string
   viewport?: Viewport
+  /** Narrowest page to lay out in a desktop preview. A smaller space shows it scaled down. */
+  minWidth?: number
+  /** Shrink a device to the height of the box as well. */
+  contain?: boolean
   theme?: ThemeConfig
-  mode?: ThemeModePreference
+  mode?: ThemeMode
   density?: Density
   className?: string
 }
@@ -66,6 +71,8 @@ export function PreviewFrame({
   native,
   title,
   viewport = "desktop",
+  minWidth,
+  contain,
   theme,
   mode,
   density,
@@ -81,11 +88,21 @@ export function PreviewFrame({
     locale,
   }
   const latest = React.useRef(settings)
+  const framed = viewport !== "desktop"
   const link = React.useRef<ReturnType<typeof connectFrame>>(null)
-  React.useEffect(() => {
-    link.current = connectFrame(ref.current!, () => latest.current)
-    return () => link.current?.disconnect()
+  const [height, setHeight] = React.useState<number | null>(null)
+  const box = React.useRef<HTMLDivElement>(null)
+  const [width, setWidth] = React.useState(0)
+  React.useLayoutEffect(() => {
+    const observer = new ResizeObserver(([e]) => setWidth(e!.contentRect.width))
+    observer.observe(box.current!)
+    return () => observer.disconnect()
   }, [])
+  React.useEffect(() => {
+    link.current = connectFrame(ref.current!, () => latest.current, setHeight)
+    return () => link.current?.disconnect()
+    // A device puts the frame in another place, which makes a new document.
+  }, [framed])
   const key = JSON.stringify(settings)
   React.useEffect(() => {
     latest.current = JSON.parse(key) as typeof settings
@@ -93,17 +110,43 @@ export function PreviewFrame({
   }, [key])
   // The mobile build takes its first settings from the address, and later ones as messages.
   const [initial] = React.useState(() => mobileUrl("$", locale, settings.mode))
-  const size = viewportSize[viewport]
+  // Below this a scaled page would be unreadable, so a phone shows it at its own size.
+  const scale = viewport === "desktop" && minWidth && width > 480 ? Math.min(1, width / minWidth) : 1
+  const frame = (
+    <iframe
+      ref={ref}
+      title={title}
+      loading="lazy"
+      src={native ? initial.replace("%24", encodeURIComponent(src)) : href(`frame/${src}`)}
+      className="bg-background block border-0"
+      style={
+        viewport === "desktop"
+          ? {
+              width: `${100 / scale}%`,
+              height: `${100 / scale}%`,
+              transform: scale < 1 ? `scale(${scale})` : undefined,
+              transformOrigin: "0 0",
+            }
+          : { width: devices[viewport].width, height: "100%" }
+      }
+    />
+  )
   return (
-    <div className={cn("bg-surface-recessed flex min-h-0 justify-center overflow-auto", className)}>
-      <iframe
-        ref={ref}
-        title={title}
-        loading="lazy"
-        src={native ? initial.replace("%24", encodeURIComponent(src)) : href(`frame/${src}`)}
-        className={cn("bg-background shrink-0", size ? "my-4 rounded-lg border" : "size-full")}
-        style={size ? { width: size.width, height: size.height } : undefined}
-      />
+    <div
+      ref={box}
+      className={cn(
+        "min-h-0",
+        viewport === "desktop" ? "overflow-hidden" : "bg-surface-recessed p-4 sm:p-6",
+        className,
+      )}
+    >
+      {viewport === "desktop" ? (
+        frame
+      ) : (
+        <DeviceFrame device={viewport} height={height} contain={contain} theme={theme} mode={mode}>
+          {frame}
+        </DeviceFrame>
+      )}
     </div>
   )
 }

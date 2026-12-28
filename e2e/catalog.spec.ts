@@ -1,7 +1,40 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 import { exampleIds, templates, violations, watchErrors } from "./util.ts"
 
 /** Every page and example, in both color schemes: it renders, logs no error, and passes the WCAG A and AA rules including contrast. */
+/** Says what is missing: an example that renders nothing to look at, or a chart or list without its marks. */
+const emptiness = (page: Page) =>
+  page
+    .locator("[data-stage], #root")
+    .last()
+    .evaluate((stage) => {
+      const seen = (e: Element) => {
+        const { width, height } = e.getBoundingClientRect()
+        return width >= 6 && height >= 6
+      }
+      const marks = [...stage.querySelectorAll("*")]
+      if (
+        !marks.some(
+          (e) =>
+            seen(e) &&
+            (e.matches("svg, canvas, input, textarea, img, [data-slot=skeleton]") || e.textContent?.trim()),
+        )
+      )
+        return "nothing visible"
+      if (
+        [...stage.querySelectorAll("[data-slot=chart]")].some(
+          (c) => !c.querySelector("svg .recharts-layer path"),
+        )
+      )
+        return "a chart without marks"
+      if (
+        [...stage.querySelectorAll("[role=tree]")].some(
+          (t) => ![...t.querySelectorAll("[role=treeitem]")].some(seen),
+        )
+      )
+        return "a tree without rows"
+      return ""
+    })
 const web = templates
   .filter((t) => !t.id.startsWith("native/"))
   .map((t) => `page/${t.id.replace("template/", "")}`)
@@ -12,6 +45,8 @@ for (const path of [...web, ...exampleIds.map((id) => `example/${id}`)]) {
     await page.goto(`/frame/${path}`)
     await expect(page.locator("#root > *").first()).toBeAttached()
     await page.waitForLoadState("networkidle")
+    if (path.startsWith("example/"))
+      await expect.poll(() => emptiness(page), { message: "visible content" }).toBe("")
     expect.soft(await violations(page), "light").toEqual([])
     await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" })
     await expect(page.locator("html")).toHaveClass(/dark/)

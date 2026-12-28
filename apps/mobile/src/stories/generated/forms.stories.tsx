@@ -12,5 +12,5 @@ export const Input = { render: () => <components.InputExample /> }
 export const Label = { render: () => <components.LabelExample /> }
 export const Select = { render: () => <components.SelectExample /> }
 export const Textarea = { render: () => <components.TextareaExample /> }
-export const KeyboardAwareForm = { render: () => <components.KeyboardAwareFormExample /> }
+export const KeyboardAwareForm = { render: () => <components.KeyboardAwareFormExample />, parameters: { fullscreen: true } }
 export const FormField = { render: () => <components.FormFieldExample /> }

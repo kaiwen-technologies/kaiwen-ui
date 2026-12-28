@@ -122,7 +122,8 @@ export function SpeechStatus({
           barCount={5}
           minHeight={20}
           maxHeight={100}
-          className="h-4 w-10 gap-0.5 bg-transparent p-0"
+          centerAlign
+          className="h-3.5 w-6 shrink-0 gap-0.5 rounded-none bg-transparent p-0 [&>*]:min-w-0"
         />
       )}
       {t(`speech.${state}`)}

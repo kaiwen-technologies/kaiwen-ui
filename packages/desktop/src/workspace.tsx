@@ -108,7 +108,9 @@ function SidebarPanel({
       {...props}
     >
       {header && <div className="flex h-(--k-toolbar) shrink-0 items-center gap-1 px-2">{header}</div>}
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 py-1">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-2 py-1 [&>[data-slot=sidebar-item]+[data-slot=sidebar-item]]:mt-0.5">
+        {children}
+      </div>
       {footer && <div className="shrink-0 border-t p-1.5">{footer}</div>}
     </aside>
   )
@@ -142,7 +144,9 @@ export function SidebarSection({
         </CollapsibleTrigger>
         {actions}
       </div>
-      <CollapsibleContent>{children}</CollapsibleContent>
+      <CollapsibleContent>
+        <div className="flex flex-col gap-0.5">{children}</div>
+      </CollapsibleContent>
     </Collapsible>
   )
 }

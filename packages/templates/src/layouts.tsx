@@ -367,7 +367,7 @@ export function ApplicationShell({
 }: Div & { header: Slot; footer?: Slot }) {
   return (
     <div className={cn("bg-background flex size-full min-h-0 flex-col text-sm", className)} {...props}>
-      <header className="bg-toolbar flex min-h-(--k-toolbar) shrink-0 items-center gap-2 border-b px-3">
+      <header className="bg-toolbar flex min-h-(--k-toolbar) shrink-0 items-center gap-2 border-b px-3 py-1">
         {header}
       </header>
       <Main className="min-h-0 flex-1 overflow-auto">{children}</Main>
@@ -393,7 +393,7 @@ export function SidebarApplicationLayout({
     <SidebarProvider defaultOpen={defaultOpen} className={cn("h-full min-h-0", className)}>
       {sidebar}
       <SidebarInset className="min-h-0 min-w-0">
-        <header className="flex min-h-(--k-toolbar) shrink-0 items-center gap-2 border-b px-2">
+        <header className="flex min-h-(--k-toolbar) shrink-0 items-center gap-2 border-b px-2 py-1">
           <SidebarTrigger />
           {header}
         </header>
@@ -578,7 +578,7 @@ export function ResponsivePanels({
   ...props
 }: Omit<Div, "children"> & { panels: { id: string; content: Slot; wide?: boolean }[] }) {
   return (
-    <div className={cn("grid gap-px md:grid-cols-2 lg:grid-cols-4", className)} {...props}>
+    <div className={cn("grid content-start md:grid-cols-2 lg:grid-cols-4", className)} {...props}>
       {panels.map((p) => (
         <section key={p.id} className={cn("min-w-0 border-b p-4 md:border-e", p.wide && "md:col-span-2")}>
           {p.content}

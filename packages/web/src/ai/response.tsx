@@ -11,7 +11,10 @@ type ResponseProps = ComponentProps<typeof Streamdown>
 export const Response = memo(
   ({ className, ...props }: ResponseProps) => (
     <Streamdown
-      className={cn("size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0", className)}
+      className={cn(
+        "size-full [&_ol]:list-outside [&_ol]:list-decimal [&_ol]:ps-6 [&_ul]:list-outside [&_ul]:list-disc [&_ul]:ps-6 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+        className,
+      )}
       {...props}
     />
   ),

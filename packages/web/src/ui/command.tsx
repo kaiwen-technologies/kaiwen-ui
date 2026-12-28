@@ -111,6 +111,8 @@ function CommandSeparator({ className, ...props }: React.ComponentProps<typeof C
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
+      // A listbox may contain only options and groups; the groups have names.
+      aria-hidden
       className={cn("bg-border/50 -mx-1 my-1 h-px", className)}
       {...props}
     />
