@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "typescript": "catalog:",
-    "@types/node": "^22.16.0",
+    "@types/node": "^26.6.12",
     "eslint": "^10.17.0"
   },
   "dependencies": {
