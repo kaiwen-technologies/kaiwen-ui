@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@kaiwen/ui/styles.css";
+/* Tailwind only generates classes it can see. */
+@source "../node_modules/@kaiwen/ui-desktop/dist";
+@source "../node_modules/@kaiwen/ui-templates/dist";
+
+html,
+body,
+#root {
+  height: 100%;
+}

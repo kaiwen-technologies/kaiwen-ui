@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Kaiwen UI",
+    "slug": "kaiwen-ui-playground",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "scheme": "kaiwenui",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.kaiwentechnologies.ui.playground" },
+    "android": { "package": "com.kaiwentechnologies.ui.playground" },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": [
+      ["expo-audio", { "microphonePermission": "Kaiwen UI records audio only while you use the recorder." }],
+      "expo-localization"
+    ]
+  }
+}

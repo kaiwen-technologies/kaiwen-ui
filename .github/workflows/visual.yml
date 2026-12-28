@@ -1,0 +1,50 @@
+name: Visual comparison
+
+# Draws every page and example on the target branch and on the change, on the same machine, and compares them.
+on:
+  pull_request:
+    paths: ["packages/**", "apps/docs/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - name: Look for a site on the target branch
+        id: base
+        run: |
+          if [ -f .github/actions/setup/action.yml ] && [ -f e2e/visual.spec.ts ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The target branch has no site yet, so there is nothing to compare with."
+          fi
+      - if: steps.base.outputs.ready
+        uses: ./.github/actions/setup
+      - if: steps.base.outputs.ready
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.base.outputs.ready
+        name: Draw the target branch
+        run: pnpm site && pnpm test:visual --update-snapshots
+      - if: steps.base.outputs.ready
+        uses: actions/checkout@v7
+        with:
+          clean: false
+      - if: steps.base.outputs.ready
+        run: pnpm install --frozen-lockfile
+      - if: steps.base.outputs.ready
+        name: Compare the change
+        run: pnpm site && pnpm test:visual
+        env:
+          VISUAL_COMPARE: 1
+      - if: failure() && steps.base.outputs.ready
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-differences
+          path: playwright-report
+          retention-days: 7

@@ -1,0 +1,16 @@
+@import "tailwindcss" source(none);
+@import "@fontsource-variable/inter";
+/* The source file, because Tailwind does not read the "source" export condition. */
+@import "../../../packages/web/src/styles/index.css";
+@source "../states";
+@source "../.storybook";
+@source "../../../packages/desktop/src";
+@source "../../../packages/templates/src";
+@source "../../../packages/inspector/src";
+@source "../../../packages/examples/src";
+
+html,
+body,
+#root {
+  height: 100%;
+}

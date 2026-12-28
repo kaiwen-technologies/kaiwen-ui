@@ -1,0 +1,68 @@
+name: Release
+
+# Builds the files of a release and keeps them as an artifact. It publishes to npm only when somebody
+# starts it on main with "publish" checked. See docs/release.md for the one-time set-up on npm.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish these files to npm
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm pack:all
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: .packs
+          include-hidden-files: true
+          if-no-files-found: error
+
+  # Installs no dependencies: only this job may ask npm for a publishing token.
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packs
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@11
+      - name: Publish new versions
+        run: |
+          for file in packs/*.tgz; do
+            id=$(tar -xOf "$file" package/package.json | node -p 'const p = JSON.parse(require("fs").readFileSync(0, "utf8")); p.name + "@" + p.version')
+            if npm view "$id" version > /dev/null 2>&1; then
+              echo "$id is already on npm"
+            else
+              npm publish "./$file" --access public
+            fi
+          done

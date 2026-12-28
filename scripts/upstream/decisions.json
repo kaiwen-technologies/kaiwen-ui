@@ -1,0 +1,100 @@
+{
+  "elevenlabs/message": {
+    "status": "merged",
+    "local": ["message", "bubble", "chat-message"],
+    "note": "Same concept as the shadcn message and bubble components, which are used instead."
+  },
+  "elevenlabs/conversation": { "status": "reimplemented", "local": ["conversation"] },
+  "elevenlabs/conversation-bar": {
+    "status": "reimplemented",
+    "local": ["prompt-composer", "voice-input"],
+    "note": "Split into provider-free parts. Upstream requires an ElevenLabs agent."
+  },
+  "elevenlabs/mic-selector": {
+    "status": "reimplemented",
+    "local": ["mic-selector", "audio-device-selector"]
+  },
+  "elevenlabs/voice-picker": {
+    "status": "reimplemented",
+    "local": ["voice-picker"],
+    "note": "Takes provider-neutral voice data."
+  },
+  "elevenlabs/speech-input": {
+    "status": "reimplemented",
+    "local": ["voice-input", "dictation-input"],
+    "note": "Works with any SpeechToTextAdapter."
+  },
+  "elevenlabs/shimmering-text": {
+    "status": "reimplemented",
+    "local": ["shimmering-text"],
+    "note": "CSS animation instead of the motion library."
+  },
+  "elevenlabs/response": { "status": "adapted", "local": ["response"] },
+  "elevenlabs/use-debounce": {
+    "status": "excluded",
+    "local": [],
+    "note": "Generic helper that no component needs."
+  },
+  "elevenlabs/use-previous": {
+    "status": "excluded",
+    "local": [],
+    "note": "Generic helper that no component needs."
+  },
+  "elevenlabs/use-mobile": {
+    "status": "merged",
+    "local": ["use-is-mobile"],
+    "note": "Identical to the shadcn hook."
+  },
+  "elevenlabs/use-scribe": {
+    "status": "covered",
+    "local": ["use-speech-to-text"],
+    "note": "Bound to one provider. SpeechToTextAdapter and useSpeechToText replace it."
+  },
+  "elevenlabs/use-transcript-viewer": { "status": "adapted", "local": ["transcript-viewer"] },
+  "elevenlabs/music-player-01": { "status": "covered", "local": ["template/audio-player"] },
+  "elevenlabs/music-player-02": { "status": "covered", "local": ["template/audio-player"] },
+  "elevenlabs/pong-01": {
+    "status": "excluded",
+    "local": [],
+    "note": "A game that demonstrates the matrix component."
+  },
+  "elevenlabs/realtime-transcriber-01": { "status": "covered", "local": ["template/speech-to-text-studio"] },
+  "elevenlabs/speaker-01": { "status": "covered", "local": ["audio-playback-panel"] },
+  "elevenlabs/transcriber-01": { "status": "covered", "local": ["template/transcription-studio"] },
+  "elevenlabs/voice-chat-01": { "status": "covered", "local": ["template/voice-chat"] },
+  "elevenlabs/voice-chat-02": { "status": "covered", "local": ["template/voice-chat"] },
+  "elevenlabs/voice-chat-03": { "status": "covered", "local": ["template/voice-agent"] },
+  "elevenlabs/voice-form-01": {
+    "status": "excluded",
+    "local": [],
+    "note": "Depends on a provider-specific server action."
+  },
+  "elevenlabs/voice-nav-01": {
+    "status": "excluded",
+    "local": [],
+    "note": "Depends on a provider-specific server action."
+  },
+  "shadcn/dashboard-01": { "status": "covered", "local": ["template/admin-dashboard"] },
+  "shadcn/login-01": { "status": "covered", "local": ["template/sign-in"] },
+  "shadcn/login-02": { "status": "covered", "local": ["template/sign-in"] },
+  "shadcn/login-03": { "status": "covered", "local": ["template/sign-in"] },
+  "shadcn/login-04": { "status": "covered", "local": ["template/sign-in"] },
+  "shadcn/login-05": { "status": "covered", "local": ["template/magic-link"] },
+  "shadcn/signup-01": { "status": "covered", "local": ["template/sign-up"] },
+  "shadcn/signup-02": { "status": "covered", "local": ["template/sign-up"] },
+  "shadcn/signup-03": { "status": "covered", "local": ["template/sign-up"] },
+  "shadcn/signup-04": { "status": "covered", "local": ["template/sign-up"] },
+  "shadcn/signup-05": { "status": "covered", "local": ["template/sign-up"] },
+  "shadcn/blocks/*": {
+    "status": "covered",
+    "local": ["application-sidebar", "collapsible-sidebar", "multi-level-navigation"],
+    "note": "The sixteen sidebar examples are covered by configurable navigation blocks."
+  },
+  "rnr/blocks/*": {
+    "status": "covered",
+    "local": ["native/template/mobile-login", "native/template/mobile-register"],
+    "note": "Form states of the mobile sign-in and sign-up templates."
+  },
+  "rnr/clerk": { "status": "excluded", "local": [], "note": "Variants bound to the Clerk service." },
+  "rnr/user-menu": { "status": "covered", "local": ["native/template/mobile-profile"] }
+}
