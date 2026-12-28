@@ -7,7 +7,9 @@ The workflow
 1. raises the version of all packages together: by a patch, or by the step you choose. A version that npm does not have yet, such as the first one, is used as it is;
 2. checks types and lint rules, runs the tests and builds the files. A failure stops the release;
 3. publishes the packages with npm trusted publishing: npm accepts them because of where they come from, and GitHub stores no token;
-4. commits the version to `main`, tags it, creates a GitHub release and refreshes the site.
+4. tags the released files and creates a GitHub release. It never writes to `main`.
+
+The next version is counted from npm, so the version in the `package.json` files on `main` may be older. That is expected; nobody has to raise it by hand.
 
 If a run stops halfway, use "Re-run failed jobs": it skips what npm already has. "Only build the files" tries everything up to step 2 and keeps the files as an artifact.
 
@@ -29,6 +31,10 @@ The script publishes every package npm does not have and connects it to the Rele
 Afterwards, "Require two-factor authentication and disallow tokens" in the publishing access of a package closes every other way in.
 
 The names are `@kaiwen-ui/*` because the scope `@kaiwen` on npm was already taken.
+
+## Protection of main
+
+A ruleset on GitHub guards `main`: it cannot be deleted or rewritten, changes come in through a pull request, and `checks`, `tests`, `packages` and `site` must be green. No approval is needed. `compare` is not required because it does not run on every pull request.
 
 ## The site
 

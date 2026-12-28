@@ -1,6 +1,6 @@
 name: Release
 
-# Start it on main: it tests, raises the version, publishes to npm, tags the commit and refreshes the site.
+# Start it on main: it tests, raises the version, publishes to npm and tags the release.
 # Nobody has to approve anything. The one-time set-up on npm is in docs/release.md.
 on:
   workflow_dispatch:
@@ -84,7 +84,6 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
-      actions: write
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: v${{ needs.pack.outputs.version }}
@@ -94,15 +93,21 @@ jobs:
         with:
           name: packages
           path: ${{ runner.temp }}/packs
-      - name: Commit the version and tag the release
+      # The commit with the new version belongs to the tag only. `main` is protected and stays as it is.
+      - name: Tag the release
         run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already recorded"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -s "$RUNNER_TEMP/packs/version.patch" ]; then
-            git apply --index "$RUNNER_TEMP/packs/version.patch"
-            git commit -m "chore: release $TAG"
-            git push origin HEAD:main
+          if [ -z "$(git ls-remote --tags origin "$TAG")" ]; then
+            if [ -s "$RUNNER_TEMP/packs/version.patch" ]; then
+              git apply --index "$RUNNER_TEMP/packs/version.patch"
+              git commit -m "chore: release $TAG"
+            fi
+            git tag "$TAG"
+            git push origin "refs/tags/$TAG"
           fi
-          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --target "$(git rev-parse HEAD)" --generate-notes
-      # A push by a workflow starts no other workflow, so the site is asked for by name.
-      - run: gh workflow run pages.yml --ref main
+          gh release create "$TAG" --verify-tag --generate-notes
