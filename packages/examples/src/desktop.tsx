@@ -52,7 +52,7 @@ import {
   WorkspaceTabs,
   type TreeNode,
   type WorkspaceTab,
-} from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/desktop"
 import {
   Button,
   ContextMenuItem,
@@ -61,8 +61,8 @@ import {
   MenubarItem,
   MenubarMenu,
   MenubarTrigger,
-} from "@kaiwen/ui"
-import { Embedded } from "@kaiwen/ui-templates"
+} from "@kaiwen-ui/web"
+import { Embedded } from "@kaiwen-ui/templates"
 
 const files: TreeNode[] = [
   {

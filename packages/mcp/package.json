@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-mcp",
+  "name": "@kaiwen-ui/mcp",
   "version": "0.1.0",
   "description": "Read-only MCP server for discovering Kaiwen UI.",
   "license": "MIT",
@@ -39,8 +39,8 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kaiwen/ui-manifest": "workspace:^",
-    "@kaiwen/ui-tokens": "workspace:^",
+    "@kaiwen-ui/manifest": "workspace:^",
+    "@kaiwen-ui/tokens": "workspace:^",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "catalog:"
   },

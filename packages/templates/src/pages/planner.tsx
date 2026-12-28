@@ -1,7 +1,7 @@
 "use client"
 
-import { Badge, Button, Checkbox, cn, IconButton, Input, Progress, Text } from "@kaiwen/ui"
-import { useLocale } from "@kaiwen/ui-core"
+import { Badge, Button, Checkbox, cn, IconButton, Input, Progress, Text } from "@kaiwen-ui/web"
+import { useLocale } from "@kaiwen-ui/core"
 import { ChevronLeftIcon, ChevronRightIcon, FlameIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import * as React from "react"
 import { ActivityFeed, ChartPanel, EmptyStatePanel, FilterToolbar, StatisticsRow } from "../blocks/data.tsx"

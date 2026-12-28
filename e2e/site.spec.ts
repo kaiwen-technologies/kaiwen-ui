@@ -208,3 +208,20 @@ test("a page scrolls inside the content only", async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0)
   }
 })
+
+test.describe("in Turkish", () => {
+  test.use({ locale: "tr-TR" })
+  test("guides and component pages are translated", async ({ page }) => {
+    await page.goto("/docs/localization")
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Çeviri ve diller")
+    await expect(page.getByRole("heading", { name: "Sağdan sola" })).toBeVisible()
+    await expect(page.locator("article pre").first()).toHaveCSS("border-top-width", "0px")
+    await page.goto("/components/voice-picker")
+    await expect(page.getByText("Önizlemeli, aranabilir ses listesi.")).toBeVisible()
+  })
+})
+test("a page has its own title and description before scripts run", async ({ request }) => {
+  const html = await (await request.get("/components/voice-picker")).text()
+  expect(html).toContain("<title>Voice Picker - Kaiwen UI</title>")
+  expect(html).toContain('og:description" content="Searchable list of voices with previews."')
+})

@@ -1,4 +1,4 @@
-import { Waveform } from "@kaiwen/ui/audio"
+import { Waveform } from "@kaiwen-ui/web/audio"
 import type { StoryObj } from "@storybook/react-vite"
 import { show } from "./_shared.tsx"
 

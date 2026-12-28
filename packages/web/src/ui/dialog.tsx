@@ -7,7 +7,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { Button } from "./button.tsx"
 import { XIcon } from "lucide-react"
-import { Msg } from "@kaiwen/ui-core"
+import { Msg } from "@kaiwen-ui/core"
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />

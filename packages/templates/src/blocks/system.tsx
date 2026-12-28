@@ -18,9 +18,9 @@ import {
   Text,
   ToggleGroup,
   ToggleGroupItem,
-} from "@kaiwen/ui"
-import { ConnectionStatus } from "@kaiwen/ui/ai"
-import { useLocale, useT, type ConnectionState } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { ConnectionStatus } from "@kaiwen-ui/web/ai"
+import { useLocale, useT, type ConnectionState } from "@kaiwen-ui/core"
 import {
   CheckCircle2Icon,
   CircleAlertIcon,

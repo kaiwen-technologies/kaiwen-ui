@@ -10,14 +10,14 @@ import {
   Input,
   Text,
   Spinner,
-} from "@kaiwen/ui"
-import { useText, type L } from "@kaiwen/ui-core"
-import { examples, Stage, stageOf, variants, type Variant } from "@kaiwen/ui-examples"
-import { getItem, searchItems, type ManifestItem, type Platform } from "@kaiwen/ui-manifest"
-import { PageHeader } from "@kaiwen/ui-templates"
+} from "@kaiwen-ui/web"
+import { useText, type L } from "@kaiwen-ui/core"
+import { examples, Stage, stageOf, variants, type Variant } from "@kaiwen-ui/examples"
+import { getItem, searchItems, type ManifestItem, type Platform } from "@kaiwen-ui/manifest"
+import { PageHeader } from "@kaiwen-ui/templates"
 import { CodeIcon } from "lucide-react"
 import * as React from "react"
-import { catalog, isNative, pathOf } from "./catalog.ts"
+import { catalog, inBoth, isNative, pathOf } from "./catalog.ts"
 import { Column, NotFound } from "./guides-page.tsx"
 import { Code } from "./markdown.tsx"
 import { OpenFrame, PreviewFrame } from "./preview.tsx"
@@ -79,7 +79,9 @@ export function ComponentsPage() {
                   className="hover:bg-surface-hover focus-visible:ring-ring block px-2 py-1.5 outline-none focus-visible:ring-2"
                 >
                   <span className="block">{i.name}</span>
-                  <span className="text-muted-foreground block truncate text-xs">{i.description}</span>
+                  <span className="text-muted-foreground block truncate text-xs">
+                    {x(inBoth(i.description))}
+                  </span>
                 </a>
               </li>
             ))}
@@ -240,7 +242,7 @@ export function ComponentPage({ id }: { id: string }) {
   const source = item.source
   return (
     <Column>
-      <PageHeader title={item.name} description={item.description} />
+      <PageHeader title={item.name} description={x(inBoth(item.description))} />
       <div className="mt-2 flex flex-wrap gap-1.5">
         {item.platforms.map((p) => (
           <Badge key={p} variant="outline">
@@ -264,7 +266,7 @@ export function ComponentPage({ id }: { id: string }) {
               </p>
               <Code
                 language="bash"
-                code={`npx shadcn@latest add @kaiwen/${item.registry}`}
+                code={`npx shadcn@latest add @kaiwen-ui/${item.registry}`}
                 label={x(["Registry command", "Kayıt komutu"])}
               />
             </>
@@ -319,7 +321,7 @@ export function ComponentPage({ id }: { id: string }) {
                       {p.type}
                     </td>
                     <td className="px-2 py-1.5 font-mono">{p.default ?? ""}</td>
-                    <td className="min-w-40 px-2 py-1.5">{p.description ?? ""}</td>
+                    <td className="min-w-40 px-2 py-1.5">{x(inBoth(p.description))}</td>
                   </tr>
                 ))}
               </tbody>
@@ -352,7 +354,7 @@ export function ComponentPage({ id }: { id: string }) {
         <Section title={["Accessibility", "Erişilebilirlik"]}>
           <ul className="list-disc space-y-1 ps-5">
             {item.accessibility.map((a) => (
-              <li key={a}>{a}</li>
+              <li key={a}>{x(inBoth(a))}</li>
             ))}
           </ul>
         </Section>

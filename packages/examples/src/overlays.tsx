@@ -126,7 +126,7 @@ import {
   SidebarHeader,
   SidebarMenuBadge,
   KaiwenLogo,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 
 export const AccordionExample = () => (
   <Accordion type="single" collapsible defaultValue="offline">

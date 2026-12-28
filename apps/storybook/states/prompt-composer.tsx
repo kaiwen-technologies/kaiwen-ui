@@ -1,4 +1,4 @@
-import { PromptComposer } from "@kaiwen/ui/ai"
+import { PromptComposer } from "@kaiwen-ui/web/ai"
 import type { StoryObj } from "@storybook/react-vite"
 import { expect, fn, userEvent, within } from "storybook/test"
 import { long, show } from "./_shared.tsx"

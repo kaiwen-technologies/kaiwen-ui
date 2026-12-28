@@ -24,7 +24,7 @@ const groups = [
   ["AI", (i) => i.category === "ai"],
   ["Audio", (i) => i.category === "audio"],
   ["Workspace", (i) => ["workspace", "panels"].includes(i.category)],
-  ["Desktop", (i) => i.package === "@kaiwen/ui-desktop"],
+  ["Desktop", (i) => i.package === "@kaiwen-ui/desktop"],
   ["Core", () => true],
 ]
 const out = join(app, "generated")
@@ -58,7 +58,7 @@ const write = (path, body) => {
 let count = 0
 const used = new Set()
 for (const item of items) {
-  if (item.package === "@kaiwen/ui-native") continue
+  if (item.package === "@kaiwen-ui/native") continue
   const template = item.kind === "template"
   const id = item.id.replace(/^template\//, "")
   if (!template && !examples.has(item.id)) continue
@@ -94,7 +94,7 @@ for (const item of items) {
     `${group.toLowerCase()}/${id}`,
     `import type { Meta, StoryObj } from "@storybook/react-vite"
 import * as React from "react"
-import { ${template ? "getTemplate" : "examples, Stage"} } from "@kaiwen/ui-${template ? "templates" : "examples"}"
+import { ${template ? "getTemplate" : "examples, Stage"} } from "@kaiwen-ui/${template ? "templates" : "examples"}"
 ${states.length ? `import * as states from "../../states/${item.id}.tsx"\n` : ""}
 const Example = React.lazy(${template ? `getTemplate(${q(id)})!.load` : `examples[${q(item.id)}]!`})
 const meta: Meta = {
@@ -122,7 +122,7 @@ for (const [id, name] of [
   write(
     `foundations/${id}`,
     `import type { Meta, StoryObj } from "@storybook/react-vite"
-import { foundations } from "@kaiwen/ui-examples"
+import { foundations } from "@kaiwen-ui/examples"
 
 const { Component } = foundations.find((f) => f.id === ${q(id)})!
 const meta: Meta = { title: ${q(`Foundations/${name}`)}, parameters: { controls: { disable: true } } }

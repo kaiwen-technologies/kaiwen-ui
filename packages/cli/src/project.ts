@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
-import type { StarterPlatform } from "@kaiwen/ui-manifest"
+import type { StarterPlatform } from "@kaiwen-ui/manifest"
 
 export class CliError extends Error {}
 export interface PackageJson {

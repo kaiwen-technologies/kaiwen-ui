@@ -15,18 +15,18 @@ import {
   Text,
   Textarea,
   useOptionalTheme,
-} from "@kaiwen/ui"
-import { createI18n, useLocale } from "@kaiwen/ui-core"
-import { PropertyGrid, TreeView, type TreeNode } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web"
+import { createI18n, useLocale } from "@kaiwen-ui/core"
+import { PropertyGrid, TreeView, type TreeNode } from "@kaiwen-ui/desktop"
 import {
   useSemanticSelector,
   type ActionInfo,
   type ApplicationTreeNode,
   type RuntimeTreeNode,
   type SemanticStore,
-} from "@kaiwen/ui-semantic"
-import { highlightNode } from "@kaiwen/ui-semantic/web"
-import { contrastReport } from "@kaiwen/ui-tokens"
+} from "@kaiwen-ui/semantic"
+import { highlightNode } from "@kaiwen-ui/semantic/web"
+import { contrastReport } from "@kaiwen-ui/tokens"
 import * as React from "react"
 import { auditAccessibility, auditDesign, type Finding } from "./audit.ts"
 import { inspectorMessages, type inspectorEn } from "./messages.ts"

@@ -11,7 +11,7 @@ import {
   type HTMLAttributes,
 } from "react"
 
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { cn } from "../lib/utils.ts"
 import { Progress } from "../ui/progress.tsx"
 

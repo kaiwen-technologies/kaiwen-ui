@@ -5,7 +5,7 @@ description: Runnable projects for web, Tauri, Electron and Expo.
 ---
 
 ```bash
-npx @kaiwen/ui-cli create my-app --platform tauri --starter workspace --semantic
+npx kaiwen-ui create my-app --platform tauri --starter workspace --semantic
 ```
 
 | Starter                                               | Platforms                  |

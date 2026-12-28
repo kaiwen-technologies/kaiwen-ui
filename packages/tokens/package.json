@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-tokens",
+  "name": "@kaiwen-ui/tokens",
   "version": "0.1.0",
   "description": "Platform-independent design tokens and theme engine.",
   "license": "MIT",

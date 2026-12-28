@@ -1,4 +1,4 @@
-import { LocaleProvider, type SpeechToTextAdapter } from "@kaiwen/ui-core"
+import { LocaleProvider, type SpeechToTextAdapter } from "@kaiwen-ui/core"
 import { act, fireEvent, render, screen, userEvent, waitFor } from "@testing-library/react-native"
 import { SettingsIcon, TrashIcon } from "lucide-react-native"
 import * as React from "react"

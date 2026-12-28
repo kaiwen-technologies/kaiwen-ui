@@ -1,5 +1,5 @@
-import { cn, ThemeScope } from "@kaiwen/ui"
-import type { ThemeConfig, ThemeMode } from "@kaiwen/ui-tokens"
+import { cn, ThemeScope } from "@kaiwen-ui/web"
+import type { ThemeConfig, ThemeMode } from "@kaiwen-ui/tokens"
 import { BatteryFullIcon, SignalIcon, WifiIcon } from "lucide-react"
 import * as React from "react"
 

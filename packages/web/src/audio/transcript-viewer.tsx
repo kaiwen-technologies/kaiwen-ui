@@ -12,7 +12,7 @@ import {
 } from "react"
 import { Pause, Play } from "lucide-react"
 
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { cn } from "../lib/utils.ts"
 import {
   type CharacterAlignment,

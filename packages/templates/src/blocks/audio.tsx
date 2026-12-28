@@ -10,7 +10,7 @@ import {
   ItemMedia,
   ItemTitle,
   Text,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 import {
   AudioRecorder,
   AudioTimeline,
@@ -23,7 +23,7 @@ import {
   VoicePicker,
   VolumeControl,
   Waveform,
-} from "@kaiwen/ui/audio"
+} from "@kaiwen-ui/web/audio"
 import {
   formatDuration,
   useLocale,
@@ -31,7 +31,7 @@ import {
   type TextToSpeechAdapter,
   type TranscriptSegment,
   type VoiceOption,
-} from "@kaiwen/ui-core"
+} from "@kaiwen-ui/core"
 import { AudioLinesIcon, MicIcon, SquareIcon } from "lucide-react"
 import * as React from "react"
 import { useText, type L } from "../text.ts"

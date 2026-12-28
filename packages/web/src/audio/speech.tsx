@@ -8,7 +8,7 @@ import {
   type SpeechToTextAdapter,
   type TranscriptSegment,
   type VoiceOption,
-} from "@kaiwen/ui-core"
+} from "@kaiwen-ui/core"
 import { ChevronsUpDownIcon, MicIcon, PlayIcon, SquareIcon } from "lucide-react"
 import * as React from "react"
 import { cn } from "../lib/utils.ts"

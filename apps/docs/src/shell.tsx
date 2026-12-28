@@ -13,17 +13,17 @@ import {
   SheetContent,
   SheetTitle,
   useTheme,
-} from "@kaiwen/ui"
-import { useLocale, useText, type L } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { useLocale, useText, type L } from "@kaiwen-ui/core"
 import {
   CommandPalette,
   Shortcut,
   SidebarItem,
   SidebarSection,
   type PaletteCommand,
-} from "@kaiwen/ui-desktop"
-import { foundations } from "@kaiwen/ui-examples"
-import type { Density, ThemeModePreference } from "@kaiwen/ui-tokens"
+} from "@kaiwen-ui/desktop"
+import { foundations } from "@kaiwen-ui/examples"
+import type { Density, ThemeModePreference } from "@kaiwen-ui/tokens"
 import { MenuIcon, SearchIcon, Settings2Icon, XIcon } from "lucide-react"
 import * as React from "react"
 import { catalog, guides, pathOf, templates } from "./catalog.ts"
@@ -62,7 +62,7 @@ function Navigation({ path }: { path: string }) {
         {item("/api", x(["API reference", "API başvurusu"]))}
       </div>
       <SidebarSection title={x(["Guides", "Kılavuzlar"])}>
-        {guides.map((g) => item(`/docs/${g.id}`, g.title))}
+        {guides.map((g) => item(`/docs/${g.id}`, x(g.title)))}
       </SidebarSection>
       <SidebarSection title={x(["Foundations", "Temeller"])}>
         {foundations.map((f) => item(`/foundations/${f.id}`, x(f.title)))}
@@ -159,7 +159,7 @@ export function Shell({ path, children }: { path: string; children: React.ReactN
       run: () => navigate(id),
     })
     return [
-      ...guides.map((g) => to(`/docs/${g.id}`, g.title, x(["Guides", "Kılavuzlar"]))),
+      ...guides.map((g) => to(`/docs/${g.id}`, x(g.title), x(["Guides", "Kılavuzlar"]))),
       ...foundations.map((f) => to(`/foundations/${f.id}`, x(f.title), x(["Foundations", "Temeller"]))),
       to("/studio", x(["Theme Studio", "Tema Stüdyosu"]), x(["Tools", "Araçlar"])),
       to("/performance", x(["Performance Lab", "Performans Laboratuvarı"]), x(["Tools", "Araçlar"])),

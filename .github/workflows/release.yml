@@ -1,12 +1,17 @@
 name: Release
 
-# Builds the files of a release and keeps them as an artifact. It publishes to npm only when somebody
-# starts it on main with "publish" checked. See docs/release.md for the one-time set-up on npm.
+# Start it on main: it tests, raises the version, publishes to npm, tags the commit and refreshes the site.
+# Nobody has to approve anything. The one-time set-up on npm is in docs/release.md.
 on:
   workflow_dispatch:
     inputs:
-      publish:
-        description: Publish these files to npm
+      step:
+        description: How much the version grows
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      dry_run:
+        description: Only build the files, publish nothing
         type: boolean
         default: false
 
@@ -21,14 +26,21 @@ jobs:
   pack:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - uses: ./.github/actions/setup
+      - id: version
+        run: echo "version=$(node scripts/version.mjs "$STEP")" >> "$GITHUB_OUTPUT"
+        env:
+          STEP: ${{ inputs.step }}
+      - run: pnpm generate
       - run: pnpm typecheck
+      - run: pnpm lint
       - run: pnpm test
       - run: pnpm pack:all
+      - run: git diff --binary > .packs/version.patch
       - uses: actions/upload-artifact@v7
         with:
           name: packages
@@ -36,15 +48,14 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
-  # Installs no dependencies: only this job may ask npm for a publishing token.
+  # Runs no code of the repository: only this job may ask npm for permission to publish.
   publish:
-    if: inputs.publish && github.ref == 'refs/heads/main'
+    if: ${{ !inputs.dry_run && github.ref == 'refs/heads/main' }}
     needs: pack
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: npm
     permissions:
-      contents: read
       id-token: write
     steps:
       - uses: actions/download-artifact@v8
@@ -56,7 +67,7 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm install --global npm@11
-      - name: Publish new versions
+      - name: Publish the versions npm does not have
         run: |
           for file in packs/*.tgz; do
             id=$(tar -xOf "$file" package/package.json | node -p 'const p = JSON.parse(require("fs").readFileSync(0, "utf8")); p.name + "@" + p.version')
@@ -66,3 +77,32 @@ jobs:
               npm publish "./$file" --access public
             fi
           done
+
+  record:
+    needs: [pack, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packs
+      - name: Commit the version and tag the release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -s "$RUNNER_TEMP/packs/version.patch" ]; then
+            git apply --index "$RUNNER_TEMP/packs/version.patch"
+            git commit -m "chore: release $TAG"
+            git push origin HEAD:main
+          fi
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --target "$(git rev-parse HEAD)" --generate-notes
+      # A push by a workflow starts no other workflow, so the site is asked for by name.
+      - run: gh workflow run pages.yml --ref main

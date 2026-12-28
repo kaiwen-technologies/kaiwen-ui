@@ -43,9 +43,9 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
   SheetBar,
-} from "@kaiwen/ui"
-import { useT } from "@kaiwen/ui-core"
-import { PanelToolbar, WorkspaceSwitcher } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web"
+import { useT } from "@kaiwen-ui/core"
+import { PanelToolbar, WorkspaceSwitcher } from "@kaiwen-ui/desktop"
 import { ChevronRightIcon, LogOutIcon, MenuIcon, SettingsIcon, UserIcon } from "lucide-react"
 import * as React from "react"
 import { useText, type L } from "../text.ts"

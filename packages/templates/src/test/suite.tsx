@@ -1,5 +1,5 @@
-import { ThemeProvider, TooltipProvider } from "@kaiwen/ui"
-import { LocaleProvider } from "@kaiwen/ui-core"
+import { ThemeProvider, TooltipProvider } from "@kaiwen-ui/web"
+import { LocaleProvider } from "@kaiwen-ui/core"
 import { act, cleanup, render } from "@testing-library/react"
 import axe from "axe-core"
 import * as React from "react"

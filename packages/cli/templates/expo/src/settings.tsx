@@ -1,6 +1,6 @@
-import { useLocale, useT } from "@kaiwen/ui-core"
-import { SegmentedControl, useTheme, type NativeThemeState } from "@kaiwen/ui-native"
-import { SettingsLayout } from "@kaiwen/ui-native/templates"
+import { useLocale, useT } from "@kaiwen-ui/core"
+import { SegmentedControl, useTheme, type NativeThemeState } from "@kaiwen-ui/native"
+import { SettingsLayout } from "@kaiwen-ui/native/templates"
 import { View } from "react-native"
 
 const names: Record<string, string> = { en: "English", tr: "Türkçe" }

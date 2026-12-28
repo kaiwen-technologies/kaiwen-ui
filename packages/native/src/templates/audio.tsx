@@ -1,4 +1,4 @@
-import { formatDuration, useLocale, useText } from "@kaiwen/ui-core"
+import { formatDuration, useLocale, useText } from "@kaiwen-ui/core"
 import {
   FileAudioIcon,
   PauseIcon,

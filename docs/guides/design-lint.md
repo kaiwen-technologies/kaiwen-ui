@@ -11,7 +11,7 @@ kaiwen lint
 or in `eslint.config.js`:
 
 ```js
-import { preset } from "@kaiwen/ui-design-lint"
+import { preset } from "@kaiwen-ui/design-lint"
 
 export default [preset("web"), preset("semantic")]
 ```
@@ -45,6 +45,6 @@ Explain an exception where it happens:
 
 `--fix` changes only what keeps its meaning: scale values, and physical to logical directions. `--format json` prints a report for CI, and the exit code is 1 when there are errors.
 
-Handwritten CSS has a Stylelint config: `import { stylelint } from "@kaiwen/ui-design-lint"`.
+Handwritten CSS has a Stylelint config: `import { stylelint } from "@kaiwen-ui/design-lint"`.
 
 The linter reads code. It cannot tell whether a layout is clear or a text is helpful, and class names built at run time are invisible to it.

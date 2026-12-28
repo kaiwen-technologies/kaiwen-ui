@@ -107,7 +107,7 @@ import {
   MessageHeader,
   MessageFooter,
   KaiwenLogo,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 import {
   ChartContainer,
   ChartTooltip,
@@ -118,8 +118,8 @@ import {
   BarChart,
   CartesianGrid,
   XAxis,
-} from "@kaiwen/ui/chart"
-import { Response } from "@kaiwen/ui/response"
+} from "@kaiwen-ui/web/chart"
+import { Response } from "@kaiwen-ui/web/response"
 
 const snippet = `export const theme = {
   density: "compact",

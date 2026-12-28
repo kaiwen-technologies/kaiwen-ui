@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-examples",
+  "name": "@kaiwen-ui/examples",
   "version": "0.0.0",
   "private": true,
   "description": "One runnable example per component, shared by the docs, Storybook, tests and the manifest.",
@@ -12,13 +12,13 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kaiwen/ui": "workspace:^",
-    "@kaiwen/ui-core": "workspace:^",
-    "@kaiwen/ui-desktop": "workspace:^",
-    "@kaiwen/ui-inspector": "workspace:^",
-    "@kaiwen/ui-semantic": "workspace:^",
-    "@kaiwen/ui-templates": "workspace:^",
-    "@kaiwen/ui-tokens": "workspace:^",
+    "@kaiwen-ui/web": "workspace:^",
+    "@kaiwen-ui/core": "workspace:^",
+    "@kaiwen-ui/desktop": "workspace:^",
+    "@kaiwen-ui/inspector": "workspace:^",
+    "@kaiwen-ui/semantic": "workspace:^",
+    "@kaiwen-ui/templates": "workspace:^",
+    "@kaiwen-ui/tokens": "workspace:^",
     "@tanstack/react-table": "^8.21.3",
     "lucide-react": "catalog:",
     "react": "catalog:",

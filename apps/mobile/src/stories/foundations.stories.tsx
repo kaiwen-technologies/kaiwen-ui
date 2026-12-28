@@ -1,4 +1,4 @@
-import { Icon, Text, useTokens } from "@kaiwen/ui-native"
+import { Icon, Text, useTokens } from "@kaiwen-ui/native"
 import type { Meta } from "@storybook/react-native"
 import { BellIcon, FolderIcon, MicIcon, SearchIcon, SettingsIcon } from "lucide-react-native"
 import { ScrollView, View } from "react-native"

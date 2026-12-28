@@ -13,7 +13,7 @@ import {
   SettingsRow,
   Text,
   type AppHeaderProps,
-} from "@kaiwen/ui-native"
+} from "@kaiwen-ui/native"
 import {
   AudioLayout,
   AuthenticationLayout,
@@ -26,7 +26,7 @@ import {
   StackNavigationLayout,
   StandardScreen,
   TabletAdaptiveLayout,
-} from "@kaiwen/ui-native/templates"
+} from "@kaiwen-ui/native/templates"
 import {
   BellIcon,
   FileTextIcon,

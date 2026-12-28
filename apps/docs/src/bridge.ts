@@ -1,4 +1,4 @@
-import type { ThemeConfig, Density, ThemeModePreference } from "@kaiwen/ui-tokens"
+import type { ThemeConfig, Density, ThemeModePreference } from "@kaiwen-ui/tokens"
 
 /** Display settings a preview frame receives from the page around it. */
 export interface FrameSettings {

@@ -1,8 +1,8 @@
 "use client"
 
-import { cn, IconButton, Tabs, TabsContent, TabsList, TabsTrigger } from "@kaiwen/ui"
-import { useT } from "@kaiwen/ui-core"
-import { useSemanticStore, type SemanticStore } from "@kaiwen/ui-semantic"
+import { cn, IconButton, Tabs, TabsContent, TabsList, TabsTrigger } from "@kaiwen-ui/web"
+import { useT } from "@kaiwen-ui/core"
+import { useSemanticStore, type SemanticStore } from "@kaiwen-ui/semantic"
 import { DownloadIcon, XIcon } from "lucide-react"
 import * as React from "react"
 import {

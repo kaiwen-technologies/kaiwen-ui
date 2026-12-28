@@ -1,6 +1,6 @@
 "use client"
 
-import { formatDuration, useLocale, useT } from "@kaiwen/ui-core"
+import { formatDuration, useLocale, useT } from "@kaiwen-ui/core"
 import {
   FileAudioIcon,
   MicIcon,

@@ -1,4 +1,4 @@
-import { useLocale, useText, type AgentNode, type AgentTransport, type ChatMessage } from "@kaiwen/ui-core"
+import { useLocale, useText, type AgentNode, type AgentTransport, type ChatMessage } from "@kaiwen-ui/core"
 import { MicIcon, PhoneOffIcon, SquarePenIcon } from "lucide-react-native"
 import * as React from "react"
 import { ScrollView, View } from "react-native"

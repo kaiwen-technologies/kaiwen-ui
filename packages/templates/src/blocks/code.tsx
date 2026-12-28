@@ -1,8 +1,8 @@
 "use client"
 
-import { cn, CopyButton } from "@kaiwen/ui"
+import { cn, CopyButton } from "@kaiwen-ui/web"
 
-/** Read-only code with a copy button. No highlighter is loaded; use `@kaiwen/ui/highlight` when you need colors. */
+/** Read-only code with a copy button. No highlighter is loaded; use `@kaiwen-ui/web/highlight` when you need colors. */
 export function CodeSnippet({
   code,
   label,

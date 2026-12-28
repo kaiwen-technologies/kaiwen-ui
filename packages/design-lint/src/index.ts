@@ -1,3 +1,4 @@
+import { manifest } from "@kaiwen-ui/manifest"
 import type { ESLint, Linter } from "eslint"
 import parser from "@typescript-eslint/parser"
 import { rules, type RuleName } from "./rules.ts"
@@ -70,7 +71,7 @@ export const presets = {
 export type PresetName = keyof typeof presets
 
 export const plugin = {
-  meta: { name: "@kaiwen/ui-design-lint", version: "0.1.0" },
+  meta: { name: "@kaiwen-ui/design-lint", version: manifest.version },
   rules,
 } satisfies ESLint.Plugin
 /** Flat config entry for ESLint. Spread it or list it in `eslint.config.js`. */

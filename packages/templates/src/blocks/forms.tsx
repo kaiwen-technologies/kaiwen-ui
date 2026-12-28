@@ -28,8 +28,8 @@ import {
   Spinner,
   Switch,
   Textarea,
-} from "@kaiwen/ui"
-import { useLocale, useT } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { useLocale, useT } from "@kaiwen-ui/core"
 import { EyeIcon, EyeOffIcon, SearchIcon, UploadIcon, XIcon } from "lucide-react"
 import * as React from "react"
 import { useText, type L } from "../text.ts"

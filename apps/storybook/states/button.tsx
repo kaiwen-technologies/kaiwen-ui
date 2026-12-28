@@ -1,4 +1,4 @@
-import { Button, Spinner } from "@kaiwen/ui"
+import { Button, Spinner } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { PlusIcon } from "lucide-react"
 import { expect, fn, userEvent, within } from "storybook/test"

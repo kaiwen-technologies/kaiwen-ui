@@ -9,7 +9,7 @@ import {
   starters,
   upstreamCoverage,
   type ManifestItem,
-} from "@kaiwen/ui-manifest"
+} from "@kaiwen-ui/manifest"
 import {
   contrastReport,
   darkColors,
@@ -29,7 +29,7 @@ import {
   themeToTypeScript,
   validateTheme,
   type ThemeConfig,
-} from "@kaiwen/ui-tokens"
+} from "@kaiwen-ui/tokens"
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { z } from "zod"
 
@@ -53,7 +53,7 @@ const install = (i: ManifestItem) => ({
   package: i.install,
   ...(i.registry && {
     source: registryCommand(i.id),
-    sourceSetup: `components.json: "registries": { "@kaiwen": "${registryUrl}" }`,
+    sourceSetup: `components.json: "registries": { "@kaiwen-ui": "${registryUrl}" }`,
   }),
 })
 
@@ -216,9 +216,7 @@ export function createServer() {
           title: s.title[0],
           description: s.description[0],
           platforms: s.platforms,
-          commands: s.platforms.map(
-            (p) => `npx @kaiwen/ui-cli create my-app --platform ${p} --starter ${s.id}`,
-          ),
+          commands: s.platforms.map((p) => `npx kaiwen-ui create my-app --platform ${p} --starter ${s.id}`),
         })),
       ),
   )

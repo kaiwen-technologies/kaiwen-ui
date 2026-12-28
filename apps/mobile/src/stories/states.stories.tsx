@@ -8,7 +8,7 @@ import {
   Switch,
   Text,
   Textarea,
-} from "@kaiwen/ui-native"
+} from "@kaiwen-ui/native"
 import type { Meta } from "@storybook/react-native"
 import { ActivityIndicator, View } from "react-native"
 

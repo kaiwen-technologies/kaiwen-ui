@@ -1,8 +1,8 @@
-import { CopyButton, Prose } from "@kaiwen/ui"
-import { useText } from "@kaiwen/ui-core"
+import { cn, CopyButton, Prose } from "@kaiwen-ui/web"
+import { useText } from "@kaiwen-ui/core"
 import * as React from "react"
 
-const Response = React.lazy(() => import("@kaiwen/ui/response").then((m) => ({ default: m.Response })))
+const Response = React.lazy(() => import("@kaiwen-ui/web/response").then((m) => ({ default: m.Response })))
 const Highlight = React.lazy(() => import("./highlight.tsx"))
 export const slug = (text: string) =>
   text
@@ -12,13 +12,18 @@ export const slug = (text: string) =>
 
 export function Code({ code, language = "tsx", label }: { code: string; language?: string; label?: string }) {
   const x = useText()
+  // Commands wrap: a scrollbar would hide the end of a single line.
+  const wrap = ["bash", "sh", "powershell"].includes(language)
   const plain = <code>{code}</code>
   return (
     <div dir="ltr" className="bg-surface-recessed flex items-start rounded-lg border">
       <pre
         tabIndex={0}
         aria-label={label ?? x(["Code", "Kod"])}
-        className="focus-visible:ring-ring max-h-[32rem] min-w-0 flex-1 overflow-auto rounded-lg p-3 font-mono text-xs leading-5 outline-none focus-visible:ring-2"
+        className={cn(
+          "focus-visible:ring-ring max-h-[32rem] min-w-0 flex-1 overflow-auto rounded-lg border-0! bg-transparent! p-3 font-mono text-xs! leading-5 outline-none focus-visible:ring-2",
+          wrap && "wrap-anywhere whitespace-pre-wrap",
+        )}
       >
         <React.Suspense fallback={plain}>
           <Highlight code={code} language={language} />

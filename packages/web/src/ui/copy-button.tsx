@@ -1,6 +1,6 @@
 "use client"
 
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { CheckIcon, CopyIcon } from "lucide-react"
 import * as React from "react"
 import { IconButton, type IconButtonProps } from "./icon-button.tsx"

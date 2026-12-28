@@ -21,9 +21,9 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   useOptionalTheme,
-} from "@kaiwen/ui"
-import { useLocale, useT } from "@kaiwen/ui-core"
-import { ShortcutRecorder, SidebarItem } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web"
+import { useLocale, useT } from "@kaiwen-ui/core"
+import { ShortcutRecorder, SidebarItem } from "@kaiwen-ui/desktop"
 import * as React from "react"
 import { useText, type L } from "../text.ts"
 import { SearchForm } from "./forms.tsx"

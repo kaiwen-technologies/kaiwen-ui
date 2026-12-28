@@ -1,4 +1,4 @@
-import { useLocale, type PreferenceStorage } from "@kaiwen/ui-core"
+import { useLocale, type PreferenceStorage } from "@kaiwen-ui/core"
 import {
   defaultTheme,
   nativeVars,
@@ -9,7 +9,7 @@ import {
   type ThemeConfig,
   type ThemeMode,
   type ThemeModePreference,
-} from "@kaiwen/ui-tokens"
+} from "@kaiwen-ui/tokens"
 import * as React from "react"
 import { AccessibilityInfo, useColorScheme } from "react-native"
 import { Uniwind } from "uniwind"

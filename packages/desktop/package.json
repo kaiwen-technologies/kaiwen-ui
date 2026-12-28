@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-desktop",
+  "name": "@kaiwen-ui/desktop",
   "version": "0.1.0",
   "description": "Desktop workspace components and window adapters for Kaiwen UI.",
   "license": "MIT",
@@ -36,8 +36,8 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kaiwen/ui-core": "workspace:^",
-    "@kaiwen/ui": "workspace:^",
+    "@kaiwen-ui/core": "workspace:^",
+    "@kaiwen-ui/web": "workspace:^",
     "lucide-react": "catalog:",
     "@tanstack/react-virtual": "^3.15.4"
   },

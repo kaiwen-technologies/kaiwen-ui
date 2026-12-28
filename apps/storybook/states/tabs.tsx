@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kaiwen/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
 import { each, long } from "./_shared.tsx"

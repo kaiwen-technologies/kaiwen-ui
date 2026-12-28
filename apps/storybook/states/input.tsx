@@ -1,4 +1,4 @@
-import { Field, FieldDescription, FieldError, FieldLabel, Input } from "@kaiwen/ui"
+import { Field, FieldDescription, FieldError, FieldLabel, Input } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { long, show } from "./_shared.tsx"
 

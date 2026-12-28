@@ -7,7 +7,7 @@ description: Tauri and Electron windows, workspaces and shortcuts.
 Desktop components never import Tauri or Electron. They talk to a window adapter that you create:
 
 ```tsx
-import { createTauriAdapter, WindowProvider, WindowTitlebar } from "@kaiwen/ui-desktop"
+import { createTauriAdapter, WindowProvider, WindowTitlebar } from "@kaiwen-ui/desktop"
 import { getCurrentWindow } from "@tauri-apps/api/window"
 
 const adapter = createTauriAdapter(getCurrentWindow())
@@ -25,7 +25,7 @@ For Electron, expose the bridge in the preload script and pass it to `createElec
 
 ## Workspace
 
-`WorkspaceShell` from `@kaiwen/ui-templates` combines a title bar, activity bar, side panels, tabs, bottom panel and status bar. Sizes and open panels are saved through `storage`. `ActivityBar`, `DockPanel`, `EditorTabs`, `FileTree` and `StatusBar` also work alone.
+`WorkspaceShell` from `@kaiwen-ui/templates` combines a title bar, activity bar, side panels, tabs, bottom panel and status bar. Sizes and open panels are saved through `storage`. `ActivityBar`, `DockPanel`, `EditorTabs`, `FileTree` and `StatusBar` also work alone.
 
 ## Shortcuts
 

@@ -1,4 +1,4 @@
-import { ContextUsage } from "@kaiwen/ui/ai"
+import { ContextUsage } from "@kaiwen-ui/web/ai"
 import type { StoryObj } from "@storybook/react-vite"
 import { show } from "./_shared.tsx"
 

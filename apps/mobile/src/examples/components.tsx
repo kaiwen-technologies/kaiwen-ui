@@ -116,8 +116,8 @@ import {
   TopTabs,
   useToast,
   VoiceInput,
-} from "@kaiwen/ui-native"
-import { demoRecorder, demoSpeech, levels } from "@kaiwen/ui-native/templates"
+} from "@kaiwen-ui/native"
+import { demoRecorder, demoSpeech, levels } from "@kaiwen-ui/native/templates"
 import {
   BellIcon,
   BoldIcon,

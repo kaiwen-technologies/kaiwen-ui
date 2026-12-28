@@ -7,7 +7,7 @@ import { cn } from "../lib/utils.ts"
 
 import { buttonVariants, type Button } from "./button.tsx"
 import { CheckIcon } from "lucide-react"
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 
 function Questionnaire({ className, ...props }: React.ComponentProps<typeof QuestionnairePrimitive.Root>) {
   return (

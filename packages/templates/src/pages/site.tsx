@@ -18,8 +18,8 @@ import {
   TabsList,
   TabsTrigger,
   Text,
-} from "@kaiwen/ui"
-import { useLocale } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { useLocale } from "@kaiwen-ui/core"
 import {
   ArrowRightIcon,
   BookOpenIcon,
@@ -172,13 +172,13 @@ const docs: Doc[] = [
         id: "package",
         title: ["Add the package", "Paketi ekleyin"],
         text: ["Install the package with your package manager.", "Paketi, paket yöneticinizle yükleyin."],
-        code: "pnpm add @kaiwen/ui",
+        code: "pnpm add @kaiwen-ui/web",
       },
       {
         id: "styles",
         title: ["Import the styles", "Stilleri içe aktarın"],
         text: ["Add one line to your main CSS file.", "Ana CSS dosyanıza tek satır ekleyin."],
-        code: '@import "tailwindcss";\n@import "@kaiwen/ui/styles.css";',
+        code: '@import "tailwindcss";\n@import "@kaiwen-ui/web/styles.css";',
       },
     ],
   },

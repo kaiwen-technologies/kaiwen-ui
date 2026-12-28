@@ -1,4 +1,4 @@
-import type { AgentTransport, SpeechToTextAdapter, TextToSpeechAdapter } from "@kaiwen/ui-core"
+import type { AgentTransport, SpeechToTextAdapter, TextToSpeechAdapter } from "@kaiwen-ui/core"
 import { wait } from "./data.ts"
 
 /** Demo adapters. They never touch the network or the microphone; swap them for real ones in your app. */

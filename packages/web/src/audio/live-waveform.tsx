@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, type HTMLAttributes } from "react"
 
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { cn } from "../lib/utils.ts"
 
 export type LiveWaveformProps = HTMLAttributes<HTMLDivElement> & {

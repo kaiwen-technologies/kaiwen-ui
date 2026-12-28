@@ -1,6 +1,6 @@
 "use client"
 
-import { useT, type ConnectionState, type RunStatus } from "@kaiwen/ui-core"
+import { useT, type ConnectionState, type RunStatus } from "@kaiwen-ui/core"
 import {
   CircleCheckIcon,
   CircleDashedIcon,

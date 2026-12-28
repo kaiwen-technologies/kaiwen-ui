@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/mobile-playground",
+  "name": "@kaiwen-ui/mobile-playground",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
@@ -16,9 +16,9 @@
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",
-    "@kaiwen/ui-core": "workspace:^",
-    "@kaiwen/ui-native": "workspace:^",
-    "@kaiwen/ui-tokens": "workspace:^",
+    "@kaiwen-ui/core": "workspace:^",
+    "@kaiwen-ui/native": "workspace:^",
+    "@kaiwen-ui/tokens": "workspace:^",
     "expo": "~58.1.5",
     "expo-audio": "~58.0.12",
     "expo-document-picker": "~58.0.5",

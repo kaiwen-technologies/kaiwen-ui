@@ -1,4 +1,4 @@
-import { DataTable } from "@kaiwen/ui"
+import { DataTable } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import type { ColumnDef } from "@tanstack/react-table"
 import { long } from "./_shared.tsx"

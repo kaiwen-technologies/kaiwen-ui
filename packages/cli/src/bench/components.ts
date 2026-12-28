@@ -14,11 +14,15 @@ export async function componentCases(cwd: string): Promise<BenchmarkCase[]> {
       return (await import(pathToFileURL(require.resolve(name)).href)) as Record<string, unknown>
     } catch (e) {
       throw new CliError(
-        `Cannot load ${name} from ${root}. Run this inside a project that uses @kaiwen/ui. (${(e as Error).message.split("\n")[0]})`,
+        `Cannot load ${name} from ${root}. Run this inside a project that uses @kaiwen-ui/web. (${(e as Error).message.split("\n")[0]})`,
       )
     }
   }
-  const [React, server, ui] = await Promise.all([load("react"), load("react-dom/server"), load("@kaiwen/ui")])
+  const [React, server, ui] = await Promise.all([
+    load("react"),
+    load("react-dom/server"),
+    load("@kaiwen-ui/web"),
+  ])
   const react = (React.default ?? React) as typeof import("react")
   const render = ((server.default ?? server) as typeof import("react-dom/server")).renderToString
   const h = react.createElement

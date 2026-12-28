@@ -3,7 +3,7 @@
 
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
-import { useT } from "@kaiwen/ui-core"
+import { useT } from "@kaiwen-ui/core"
 import { cn } from "../lib/utils.ts"
 
 import { Button } from "./button.tsx"

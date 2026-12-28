@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale, useT, type AgentNode, type RunStatus } from "@kaiwen/ui-core"
+import { useLocale, useT, type AgentNode, type RunStatus } from "@kaiwen-ui/core"
 import { ChevronRightIcon } from "lucide-react"
 import * as React from "react"
 import { cn } from "../lib/utils.ts"

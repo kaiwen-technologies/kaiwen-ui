@@ -10,8 +10,8 @@ import {
   ItemDescription,
   ItemTitle,
   Text,
-} from "@kaiwen/ui"
-import { useLocale } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { useLocale } from "@kaiwen-ui/core"
 import { CheckIcon, FingerprintIcon, KeyRoundIcon, PlusIcon, ShieldOffIcon } from "lucide-react"
 import * as React from "react"
 import {

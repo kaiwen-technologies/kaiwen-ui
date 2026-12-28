@@ -1,12 +1,12 @@
-import { Button } from "@kaiwen/ui"
-import { useT } from "@kaiwen/ui-core"
-import { SemanticUIProvider, useSemanticPages } from "@kaiwen/ui-semantic"
+import { Button } from "@kaiwen-ui/web"
+import { useT } from "@kaiwen-ui/core"
+import { SemanticUIProvider, useSemanticPages } from "@kaiwen-ui/semantic"
 import * as React from "react"
 import { pages } from "./pages"
 
 /** Development only. Production builds create no store, and every semantic hook does nothing. */
 const enabled = import.meta.env.DEV
-const Inspector = React.lazy(() => import("@kaiwen/ui-inspector").then((m) => ({ default: m.Inspector })))
+const Inspector = React.lazy(() => import("@kaiwen-ui/inspector").then((m) => ({ default: m.Inspector })))
 
 function Pages() {
   const t = useT()

@@ -1,7 +1,7 @@
 import { createRequire } from "node:module"
 import { readFileSync } from "node:fs"
 import type { Page } from "@playwright/test"
-import type { ManifestItem } from "@kaiwen/ui-manifest"
+import type { ManifestItem } from "@kaiwen-ui/manifest"
 
 const axe = createRequire(import.meta.url).resolve("axe-core/axe.min.js")
 export const items = (

@@ -20,6 +20,7 @@ createServer((req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://localhost").pathname))
   let file = join(root, path)
   if (file !== root && !file.startsWith(root + sep)) return res.writeHead(403).end()
+  if (file !== root && existsSync(`${file}.html`)) file = `${file}.html`
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html")
   if (!existsSync(file)) {
     if (extname(path)) return res.writeHead(404).end()

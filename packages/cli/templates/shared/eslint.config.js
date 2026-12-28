@@ -1,4 +1,4 @@
-import { preset } from "@kaiwen/ui-design-lint"
+import { preset } from "@kaiwen-ui/design-lint"
 
 export default [
   { ignores: ["dist", "out", "release", "src-tauri", "node_modules"] },

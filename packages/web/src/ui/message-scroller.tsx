@@ -12,7 +12,7 @@ import { cn } from "../lib/utils.ts"
 
 import { Button } from "./button.tsx"
 import { ArrowDownIcon } from "lucide-react"
-import { Msg } from "@kaiwen/ui-core"
+import { Msg } from "@kaiwen-ui/core"
 
 function MessageScrollerProvider(props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>) {
   return <MessageScrollerPrimitive.Provider {...props} />

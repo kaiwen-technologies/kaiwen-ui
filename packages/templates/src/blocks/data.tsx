@@ -19,7 +19,7 @@ import {
   TableHeader,
   TableRow,
   Text,
-} from "@kaiwen/ui"
+} from "@kaiwen-ui/web"
 import {
   ChartContainer,
   ChartTooltip,
@@ -33,9 +33,9 @@ import {
   LineChart,
   XAxis,
   YAxis,
-} from "@kaiwen/ui/chart"
-import { useLocale } from "@kaiwen/ui-core"
-import { SearchHighlight } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/web/chart"
+import { useLocale } from "@kaiwen-ui/core"
+import { SearchHighlight } from "@kaiwen-ui/desktop"
 import { ArrowDownRightIcon, ArrowUpRightIcon, InboxIcon } from "lucide-react"
 import * as React from "react"
 import { useText, type L } from "../text.ts"

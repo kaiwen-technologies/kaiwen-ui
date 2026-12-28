@@ -1,7 +1,7 @@
 "use client"
 
-import { useT } from "@kaiwen/ui-core"
-import { Button, cn, Kbd, KbdGroup } from "@kaiwen/ui"
+import { useT } from "@kaiwen-ui/core"
+import { Button, cn, Kbd, KbdGroup } from "@kaiwen-ui/web"
 import * as React from "react"
 
 const isMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent)

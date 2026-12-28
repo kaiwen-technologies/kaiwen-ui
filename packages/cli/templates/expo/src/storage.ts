@@ -1,4 +1,4 @@
-import type { PreferenceStorage } from "@kaiwen/ui-core"
+import type { PreferenceStorage } from "@kaiwen-ui/core"
 import { Storage } from "expo-sqlite/kv-store"
 
 /** Preferences that survive a restart, on phones and on the web. */

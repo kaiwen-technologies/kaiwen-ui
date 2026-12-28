@@ -1,9 +1,9 @@
-# @kaiwen/ui-native
+# @kaiwen-ui/native
 
 Components, layouts and screens for React Native and Expo, styled with Uniwind.
 
 ```tsx
-import { Button, Text } from "@kaiwen/ui-native"
+import { Button, Text } from "@kaiwen-ui/native"
 
 export const Save = () => (
   <Button>

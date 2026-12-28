@@ -1,4 +1,4 @@
-import { Switch, Label } from "@kaiwen/ui"
+import { Switch, Label } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
 import { long, show } from "./_shared.tsx"

@@ -1,7 +1,7 @@
 "use client"
 
-import { useT } from "@kaiwen/ui-core"
-import { cn, Menubar } from "@kaiwen/ui"
+import { useT } from "@kaiwen-ui/core"
+import { cn, Menubar } from "@kaiwen-ui/web"
 import { MinusIcon, SquareIcon, XIcon } from "lucide-react"
 import * as React from "react"
 import { useWindow } from "./adapter.ts"

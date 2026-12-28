@@ -1,4 +1,4 @@
-import { createTauriAdapter, createWebPreviewAdapter } from "@kaiwen/ui-desktop"
+import { createTauriAdapter, createWebPreviewAdapter } from "@kaiwen-ui/desktop"
 import { isTauri } from "@tauri-apps/api/core"
 import { getCurrentWindow } from "@tauri-apps/api/window"
 

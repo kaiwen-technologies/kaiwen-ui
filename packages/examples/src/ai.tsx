@@ -30,9 +30,9 @@ import {
   TaskProgress,
   TokenUsage,
   ToolResult,
-} from "@kaiwen/ui/ai"
-import { Button } from "@kaiwen/ui"
-import type { AgentNode } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web/ai"
+import { Button } from "@kaiwen-ui/web"
+import type { AgentNode } from "@kaiwen-ui/core"
 
 const agents: AgentNode[] = [
   {

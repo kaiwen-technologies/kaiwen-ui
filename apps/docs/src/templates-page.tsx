@@ -1,7 +1,7 @@
-import { Badge, cn, Input, Text } from "@kaiwen/ui"
-import { useText } from "@kaiwen/ui-core"
-import type { ManifestItem } from "@kaiwen/ui-manifest"
-import { categoryLabels, PageHeader, type TemplateCategory } from "@kaiwen/ui-templates"
+import { Badge, cn, Input, Text } from "@kaiwen-ui/web"
+import { useText } from "@kaiwen-ui/core"
+import type { ManifestItem } from "@kaiwen-ui/manifest"
+import { categoryLabels, PageHeader, type TemplateCategory } from "@kaiwen-ui/templates"
 import * as React from "react"
 import { isNative, pathOf, templateId, templates } from "./catalog.ts"
 import { Column, NotFound } from "./guides-page.tsx"
@@ -102,15 +102,15 @@ export function TemplatePage({ id }: { id: string }) {
         {item.registry && (
           <Code
             language="bash"
-            code={`npx shadcn@latest add @kaiwen/${item.registry}`}
+            code={`npx shadcn@latest add @kaiwen-ui/${item.registry}`}
             label={x(["Registry command", "Kayıt komutu"])}
           />
         )}
         <Code
           code={
             native
-              ? `import { screens } from "@kaiwen/ui-native/templates"\n\nconst Screen = screens["${short}"]`
-              : `import { getTemplate } from "@kaiwen/ui-templates"\nimport { lazy } from "react"\n\nconst Page = lazy(getTemplate("${id}")!.load)`
+              ? `import { screens } from "@kaiwen-ui/native/templates"\n\nconst Screen = screens["${short}"]`
+              : `import { getTemplate } from "@kaiwen-ui/templates"\nimport { lazy } from "react"\n\nconst Page = lazy(getTemplate("${id}")!.load)`
           }
         />
       </div>

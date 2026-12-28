@@ -1,5 +1,5 @@
-import { createMemoryStorage, LocaleProvider } from "@kaiwen/ui-core"
-import { TooltipProvider } from "@kaiwen/ui"
+import { createMemoryStorage, LocaleProvider } from "@kaiwen-ui/core"
+import { TooltipProvider } from "@kaiwen-ui/web"
 import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import axe from "axe-core"

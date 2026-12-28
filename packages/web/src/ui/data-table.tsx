@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale } from "@kaiwen/ui-core"
+import { useLocale } from "@kaiwen-ui/core"
 import {
   flexRender,
   getCoreRowModel,

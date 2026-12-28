@@ -1,5 +1,5 @@
-import { Button } from "@kaiwen/ui"
-import { useT } from "@kaiwen/ui-core"
+import { Button } from "@kaiwen-ui/web"
+import { useT } from "@kaiwen-ui/core"
 import * as React from "react"
 
 function Fallback({ error }: { error: Error }) {

@@ -1,4 +1,4 @@
-import { LocaleProvider } from "@kaiwen/ui-core"
+import { LocaleProvider } from "@kaiwen-ui/core"
 import { act, render, screen, userEvent } from "@testing-library/react-native"
 import * as React from "react"
 import { GestureHandlerRootView } from "react-native-gesture-handler"

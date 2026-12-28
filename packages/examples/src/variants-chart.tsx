@@ -8,7 +8,7 @@ import {
   Line,
   LineChart,
   XAxis,
-} from "@kaiwen/ui/chart"
+} from "@kaiwen-ui/web/chart"
 
 // Apart from variants.tsx, so other pages do not load the chart library.
 

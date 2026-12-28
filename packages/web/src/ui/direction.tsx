@@ -3,7 +3,7 @@
 
 import * as React from "react"
 import { Direction } from "radix-ui"
-import { useLocale } from "@kaiwen/ui-core"
+import { useLocale } from "@kaiwen-ui/core"
 
 function DirectionProvider({
   dir,

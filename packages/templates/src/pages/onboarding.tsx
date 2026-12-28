@@ -1,7 +1,7 @@
 "use client"
 
-import { Button, cn, Progress, RadioGroup, RadioGroupItem, Text, useOptionalTheme } from "@kaiwen/ui"
-import { useLocale } from "@kaiwen/ui-core"
+import { Button, cn, Progress, RadioGroup, RadioGroupItem, Text, useOptionalTheme } from "@kaiwen-ui/web"
+import { useLocale } from "@kaiwen-ui/core"
 import { BellIcon, CheckIcon, FileTextIcon, MicIcon, MonitorIcon, MoonIcon, SunIcon } from "lucide-react"
 import * as React from "react"
 import { DeviceSelectionPanel } from "../blocks/audio.tsx"

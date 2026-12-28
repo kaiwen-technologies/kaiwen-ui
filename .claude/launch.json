@@ -1,7 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "docs", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@kaiwen/docs", "dev"], "port": 5180 },
+    { "name": "docs", "runtimeExecutable": "pnpm", "runtimeArgs": ["--filter", "@kaiwen-ui/docs", "dev"], "port": 5180 },
     { "name": "docs-build", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve.mjs", "apps/docs/dist", "4100"], "port": 4100 },
     { "name": "mobile-web", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve.mjs", "apps/mobile/dist", "4101"], "port": 4101 }
   ]

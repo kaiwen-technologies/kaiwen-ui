@@ -1,4 +1,4 @@
-import { Textarea } from "@kaiwen/ui"
+import { Textarea } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { long, show } from "./_shared.tsx"
 

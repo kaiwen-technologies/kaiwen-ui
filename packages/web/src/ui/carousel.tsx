@@ -7,7 +7,7 @@ import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-reac
 
 import { Button } from "./button.tsx"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
-import { Msg } from "@kaiwen/ui-core"
+import { Msg } from "@kaiwen-ui/core"
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>

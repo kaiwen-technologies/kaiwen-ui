@@ -3,7 +3,7 @@ description: Something does not work as documented
 labels: [bug]
 body:
   - type: input
-    attributes: { label: Component and version, placeholder: "DataTable, @kaiwen/ui 0.1.0" }
+    attributes: { label: Component and version, placeholder: "DataTable, @kaiwen-ui/web 0.1.0" }
     validations: { required: true }
   - type: dropdown
     attributes: { label: Platform, options: [Web, Tauri, Electron, iOS, Android] }

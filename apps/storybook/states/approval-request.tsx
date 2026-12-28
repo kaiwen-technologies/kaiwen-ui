@@ -1,4 +1,4 @@
-import { ApprovalRequest } from "@kaiwen/ui/ai"
+import { ApprovalRequest } from "@kaiwen-ui/web/ai"
 import type { StoryObj } from "@storybook/react-vite"
 import { long, show } from "./_shared.tsx"
 

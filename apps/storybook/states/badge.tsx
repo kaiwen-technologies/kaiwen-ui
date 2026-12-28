@@ -1,4 +1,4 @@
-import { Badge } from "@kaiwen/ui"
+import { Badge } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { each, long, show } from "./_shared.tsx"
 

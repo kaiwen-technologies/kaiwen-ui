@@ -1,9 +1,9 @@
-# @kaiwen/ui-cli
+# kaiwen-ui
 
 Search components, create projects, check designs and run benchmarks.
 
 ```bash
-npx @kaiwen/ui-cli --help
+npx kaiwen-ui --help
 ```
 
 Part of [Kaiwen UI](https://github.com/kaiwen-technologies/kaiwen-ui). Read the [guide](https://github.com/kaiwen-technologies/kaiwen-ui/blob/main/docs/guides/cli.md).

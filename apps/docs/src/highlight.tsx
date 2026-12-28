@@ -1,4 +1,4 @@
-import { highlightCode } from "@kaiwen/ui/highlight"
+import { highlightCode } from "@kaiwen-ui/web/highlight"
 import * as React from "react"
 
 export default function Highlight({ code, language }: { code: string; language: string }) {

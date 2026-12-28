@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-native",
+  "name": "@kaiwen-ui/native",
   "version": "0.1.0",
   "description": "Kaiwen UI components for React Native and Expo.",
   "license": "MIT",
@@ -58,8 +58,8 @@
     "test": "jest"
   },
   "dependencies": {
-    "@kaiwen/ui-core": "workspace:^",
-    "@kaiwen/ui-tokens": "workspace:^",
+    "@kaiwen-ui/core": "workspace:^",
+    "@kaiwen-ui/tokens": "workspace:^",
     "@rn-primitives/accordion": "^1.5.2",
     "@rn-primitives/alert-dialog": "^1.5.2",
     "@rn-primitives/aspect-ratio": "^1.5.2",

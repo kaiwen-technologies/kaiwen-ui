@@ -14,7 +14,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Skeleton } from "./skeleton.tsx"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.tsx"
 import { PanelLeftIcon } from "lucide-react"
-import { Msg, useT } from "@kaiwen/ui-core"
+import { Msg, useT } from "@kaiwen-ui/core"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7

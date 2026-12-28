@@ -1,5 +1,5 @@
 {
-  "name": "@kaiwen/ui-inspector",
+  "name": "@kaiwen-ui/inspector",
   "version": "0.1.0",
   "description": "Optional developer inspector for Kaiwen UI semantic applications.",
   "license": "MIT",
@@ -36,13 +36,13 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kaiwen/ui": "workspace:^",
-    "@kaiwen/ui-semantic": "workspace:^",
-    "@kaiwen/ui-tokens": "workspace:^",
-    "@kaiwen/ui-manifest": "workspace:^",
-    "@kaiwen/ui-core": "workspace:^",
+    "@kaiwen-ui/web": "workspace:^",
+    "@kaiwen-ui/semantic": "workspace:^",
+    "@kaiwen-ui/tokens": "workspace:^",
+    "@kaiwen-ui/manifest": "workspace:^",
+    "@kaiwen-ui/core": "workspace:^",
     "lucide-react": "catalog:",
-    "@kaiwen/ui-desktop": "workspace:^",
+    "@kaiwen-ui/desktop": "workspace:^",
     "axe-core": "^4.11.0"
   },
   "peerDependencies": {

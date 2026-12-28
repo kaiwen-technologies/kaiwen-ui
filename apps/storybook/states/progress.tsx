@@ -1,4 +1,4 @@
-import { Progress } from "@kaiwen/ui"
+import { Progress } from "@kaiwen-ui/web"
 import type { StoryObj } from "@storybook/react-vite"
 import { show } from "./_shared.tsx"
 

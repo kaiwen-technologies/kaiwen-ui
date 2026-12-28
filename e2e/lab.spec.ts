@@ -50,5 +50,5 @@ test("results can be compared with a saved run", async ({ page }) => {
   await page.getByRole("button", { name: "Use as baseline" }).click()
   await expect(page.getByRole("columnheader", { name: "Change" })).toBeVisible()
   await page.getByRole("tab", { name: "Bundle size" }).click()
-  await expect(page.getByRole("table", { name: "Bundle sizes" })).toContainText("@kaiwen/ui")
+  await expect(page.getByRole("table", { name: "Bundle sizes" })).toContainText("@kaiwen-ui/web")
 })

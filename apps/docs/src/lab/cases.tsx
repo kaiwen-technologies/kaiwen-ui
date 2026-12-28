@@ -25,11 +25,11 @@ import {
   TabsList,
   TabsTrigger,
   TooltipProvider,
-} from "@kaiwen/ui"
-import { LiveWaveform, Waveform } from "@kaiwen/ui/audio"
-import { StreamingMessage } from "@kaiwen/ui/ai"
-import { ThemeProvider, useTheme } from "@kaiwen/ui/theme"
-import { createMemoryStorage, LocaleProvider, Msg } from "@kaiwen/ui-core"
+} from "@kaiwen-ui/web"
+import { LiveWaveform, Waveform } from "@kaiwen-ui/web/audio"
+import { StreamingMessage } from "@kaiwen-ui/web/ai"
+import { ThemeProvider, useTheme } from "@kaiwen-ui/web/theme"
+import { createMemoryStorage, LocaleProvider, Msg } from "@kaiwen-ui/core"
 import {
   DockPanel,
   SidebarItem,
@@ -37,11 +37,11 @@ import {
   VirtualTree,
   WorkspaceTabs,
   type TreeNode,
-} from "@kaiwen/ui-desktop"
-import { Inspector } from "@kaiwen/ui-inspector"
-import { createSemanticStore, SemanticPage, SemanticRegion, SemanticUIProvider } from "@kaiwen/ui-semantic"
-import { getTemplate } from "@kaiwen/ui-templates"
-import type { BenchmarkCase } from "@kaiwen/ui-cli/bench"
+} from "@kaiwen-ui/desktop"
+import { Inspector } from "@kaiwen-ui/inspector"
+import { createSemanticStore, SemanticPage, SemanticRegion, SemanticUIProvider } from "@kaiwen-ui/semantic"
+import { getTemplate } from "@kaiwen-ui/templates"
+import type { BenchmarkCase } from "kaiwen-ui/bench"
 import * as React from "react"
 import { flushSync } from "react-dom"
 import { createRoot, type Root } from "react-dom/client"

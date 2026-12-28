@@ -4,7 +4,7 @@ import { cn } from "../lib/utils.ts"
 
 import { Button } from "./button.tsx"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
-import { Msg, useT } from "@kaiwen/ui-core"
+import { Msg, useT } from "@kaiwen-ui/core"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   const t = useT()

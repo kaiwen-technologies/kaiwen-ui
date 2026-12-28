@@ -1,6 +1,6 @@
 "use client"
 
-import { Button, IconButton, Tabs, TabsContent, TabsList, TabsTrigger, Text, Textarea } from "@kaiwen/ui"
+import { Button, IconButton, Tabs, TabsContent, TabsList, TabsTrigger, Text, Textarea } from "@kaiwen-ui/web"
 import {
   AgentTimeline,
   ContextUsage,
@@ -11,16 +11,16 @@ import {
   TokenUsage,
   type AgentEvent,
   type PlanStep,
-} from "@kaiwen/ui/ai"
-import { SpeechStatus } from "@kaiwen/ui/audio"
+} from "@kaiwen-ui/web/ai"
+import { SpeechStatus } from "@kaiwen-ui/web/audio"
 import {
   useLocale,
   type AgentNode,
   type ChatMessage,
   type RunStatus,
   type SpeechState,
-} from "@kaiwen/ui-core"
-import { InspectorPanel, PanelHeader, PropertyGrid, SidebarItem, SidebarSection } from "@kaiwen/ui-desktop"
+} from "@kaiwen-ui/core"
+import { InspectorPanel, PanelHeader, PropertyGrid, SidebarItem, SidebarSection } from "@kaiwen-ui/desktop"
 import { FileCodeIcon, FileTextIcon, MicIcon, PhoneOffIcon, SaveIcon, Trash2Icon } from "lucide-react"
 import * as React from "react"
 import { CodeSnippet } from "../blocks/code.tsx"
