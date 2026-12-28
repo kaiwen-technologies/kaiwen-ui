@@ -163,7 +163,14 @@ export function Shell({ path, children }: { path: string; children: React.ReactN
       ),
     ]
   }, [x])
-  const wide = path === "/studio"
+  const wide = path === "/studio" || path === "/"
+  const at = (...areas: string[]) => areas.some((a) => path.startsWith(a))
+  const sections: [string, string, boolean][] = [
+    ["/docs/getting-started", x(["Docs", "Belgeler"]), at("/docs", "/foundations", "/api")],
+    ["/components", x(["Components", "Bileşenler"]), at("/components")],
+    ["/templates", x(["Templates", "Şablonlar"]), at("/templates")],
+    ["/studio", x(["Theme Studio", "Tema Stüdyosu"]), at("/studio")],
+  ]
   return (
     <div className="bg-background text-foreground flex h-full flex-col text-sm">
       <a
@@ -175,12 +182,27 @@ export function Shell({ path, children }: { path: string; children: React.ReactN
       <header className="bg-toolbar flex h-[calc(var(--k-control-sm)+0.875rem)] shrink-0 items-center gap-2 border-b px-2">
         <IconButton
           label={x(["Open navigation", "Gezinmeyi aç"])}
-          className={wide ? "" : "md:hidden"}
+          className={path === "/studio" ? "" : "md:hidden"}
           onClick={() => setMenu(true)}
         >
           <MenuIcon />
         </IconButton>
         <Brand />
+        <nav aria-label={x(["Main sections", "Ana bölümler"])} className="ms-3 hidden gap-0.5 md:flex">
+          {sections.map(([to, label, active]) => (
+            <Button
+              key={to}
+              asChild
+              variant="ghost"
+              size="sm"
+              className="aria-[current]:text-foreground text-muted-foreground"
+            >
+              <a href={href(to)} aria-current={active ? "true" : undefined}>
+                {label}
+              </a>
+            </Button>
+          ))}
+        </nav>
         <Button
           variant="outline"
           size="sm"
@@ -191,6 +213,9 @@ export function Shell({ path, children }: { path: string; children: React.ReactN
           <SearchIcon />
           <span className="hidden flex-1 text-start sm:inline">{x(["Search", "Ara"])}</span>
           <Shortcut keys="mod+k" className="hidden sm:inline-flex" />
+        </Button>
+        <Button asChild variant="ghost" size="sm" className="text-muted-foreground hidden sm:inline-flex">
+          <a href="https://github.com/kaiwen-technologies/kaiwen-ui">GitHub</a>
         </Button>
         <DisplayMenu />
       </header>

@@ -27,8 +27,6 @@ import {
   NavigationMenuList,
   Sheet,
   SheetContent,
-  SheetHeader,
-  SheetTitle,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -44,6 +42,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarRail,
+  SheetBar,
 } from "@kaiwen/ui"
 import { useT } from "@kaiwen/ui-core"
 import { PanelToolbar, WorkspaceSwitcher } from "@kaiwen/ui-desktop"
@@ -302,11 +301,14 @@ export function MobileHeader({
       <span className="min-w-0 flex-1 truncate font-medium">{title}</span>
       {actions}
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="left" className="w-72 p-3" aria-describedby={undefined}>
-          <SheetHeader className="p-1">
-            <SheetTitle>{title}</SheetTitle>
-          </SheetHeader>
-          <nav aria-label={t("common.navigation")} className="grid gap-0.5">
+        <SheetContent
+          side="left"
+          className="w-72 gap-0 p-0"
+          showCloseButton={false}
+          aria-describedby={undefined}
+        >
+          <SheetBar>{title}</SheetBar>
+          <nav aria-label={t("common.navigation")} className="grid min-h-0 gap-0.5 overflow-y-auto p-2">
             {groups
               .flatMap((g) => g.items)
               .flatMap((i) => i.children ?? [i])

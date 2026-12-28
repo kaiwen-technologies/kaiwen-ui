@@ -71,52 +71,68 @@ export function AgentActivity({
 
 function AgentTreeNode({
   node,
-  depth,
   selected,
   onSelect,
 }: {
   node: AgentNode
-  depth: number
   selected?: string
   onSelect?: (id: string) => void
 }) {
   const t = useT()
   const [open, setOpen] = React.useState(true)
+  const parent = !!node.children?.length
   const row = (
-    <div className="flex min-w-0 items-center" style={{ paddingInlineStart: depth * 14 }}>
-      {node.children?.length ? (
+    <div
+      data-selected={selected === node.id || undefined}
+      className={cn(
+        "data-selected:bg-surface-selected flex min-w-0 items-center rounded-md pe-2 transition-colors",
+        onSelect && "not-data-selected:hover:bg-surface-hover",
+      )}
+    >
+      {parent ? (
         <CollapsibleTrigger asChild>
-          <Button variant="ghost" size="icon-xs" aria-label={t(open ? "common.collapse" : "common.expand")}>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            className="text-muted-foreground hover:text-foreground me-1 hover:bg-transparent aria-expanded:bg-transparent"
+            aria-label={`${t(open ? "common.collapse" : "common.expand")}: ${node.name}`}
+          >
             <ChevronRightIcon
               className={cn("transition-transform rtl:-scale-x-100", open && "rotate-90 rtl:rotate-90")}
             />
           </Button>
         </CollapsibleTrigger>
       ) : (
-        <span className="w-(--k-control-xs) shrink-0" />
+        <span className="me-1 w-(--k-control-xs) shrink-0" />
       )}
       <button
         type="button"
         disabled={!onSelect}
         aria-pressed={onSelect ? selected === node.id : undefined}
         onClick={() => onSelect?.(node.id)}
-        className="hover:not-disabled:bg-accent aria-pressed:bg-surface-selected focus-visible:ring-ring flex h-(--k-sidebar-row) min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 text-start text-sm outline-none focus-visible:ring-2"
+        className="focus-visible:ring-ring flex min-h-[calc(var(--k-sidebar-row)+0.25rem)] min-w-0 flex-1 items-center gap-2 rounded-md text-start text-sm outline-none focus-visible:ring-2"
       >
-        <StatusIcon status={node.status} />
-        <span className="truncate">{node.name}</span>
-        {node.detail && <span className="text-muted-foreground ms-auto truncate text-xs">{node.detail}</span>}
+        <StatusIcon status={node.status} label={false} />
+        <span className={cn("min-w-0 truncate", parent && "font-medium")}>{node.name}</span>
+        {node.detail && (
+          <span className="text-muted-foreground min-w-0 flex-1 basis-0 truncate text-xs">{node.detail}</span>
+        )}
+        <span className="text-muted-foreground ms-auto shrink-0 ps-2 text-xs">
+          {t(`status.${node.status}`)}
+        </span>
       </button>
     </div>
   )
-  if (!node.children?.length) return <li>{row}</li>
+  if (!parent) return <li>{row}</li>
   return (
     <li>
       <Collapsible open={open} onOpenChange={setOpen}>
         {row}
         <CollapsibleContent>
-          <ul>
-            {node.children.map((c) => (
-              <AgentTreeNode key={c.id} node={c} depth={depth + 1} selected={selected} onSelect={onSelect} />
+          {/* The line runs under the arrow of the parent. */}
+          <ul className="ms-[calc(var(--k-control-xs)/2)] mt-0.5 flex flex-col gap-0.5 border-s ps-1.5">
+            {node.children!.map((c) => (
+              <AgentTreeNode key={c.id} node={c} selected={selected} onSelect={onSelect} />
             ))}
           </ul>
         </CollapsibleContent>
@@ -139,11 +155,11 @@ export function AgentTree({
     <ul
       data-slot="agent-tree"
       aria-label={t("ai.agents")}
-      className={cn("flex flex-col", className)}
+      className={cn("flex flex-col gap-0.5", className)}
       {...props}
     >
       {agents.map((a) => (
-        <AgentTreeNode key={a.id} node={a} depth={0} selected={selected} onSelect={onSelect} />
+        <AgentTreeNode key={a.id} node={a} selected={selected} onSelect={onSelect} />
       ))}
     </ul>
   )

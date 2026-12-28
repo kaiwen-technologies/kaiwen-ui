@@ -4,7 +4,7 @@
 
 A compact, content-first design system for web, desktop and mobile apps. One set of tokens drives React components for the browser, Tauri and Electron, and React Native components for iOS and Android.
 
-[Documentation](https://kaiwen-technologies.github.io/kaiwen-ui) · [Components](https://kaiwen-technologies.github.io/kaiwen-ui/components) · [Templates](https://kaiwen-technologies.github.io/kaiwen-ui/templates) · [Theme Studio](https://kaiwen-technologies.github.io/kaiwen-ui/studio) · [Storybook](https://kaiwen-technologies.github.io/kaiwen-ui/storybook/)
+[Documentation](https://ui.kaiwen.com.tr) · [Components](https://ui.kaiwen.com.tr/components) · [Templates](https://ui.kaiwen.com.tr/templates) · [Theme Studio](https://ui.kaiwen.com.tr/studio) · [Storybook](https://ui.kaiwen.com.tr/storybook/)
 
 > **Status: beta, not on npm yet.** The packages build, pass their tests and install from tarballs. Until the first release, [use the packed files](#try-it-before-the-first-release) or copy components from the source registry.
 

@@ -64,6 +64,9 @@ export function Frame({ path }: { path: string }) {
   React.useEffect(() => receiveSettings(setSettings), [])
   const Component = componentOf(kind, id)
   const embedded = window.parent !== window
+  React.useLayoutEffect(() => {
+    document.documentElement.dataset.frame = ""
+  }, [])
   const body =
     kind === "scene" ? (
       <Scene id={id} />

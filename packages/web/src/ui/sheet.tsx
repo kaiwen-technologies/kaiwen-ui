@@ -76,6 +76,30 @@ function SheetContent({
   )
 }
 
+/** Title and close button in a bar of their own, for a sheet whose content starts at the top. Use `showCloseButton={false}`. */
+function SheetBar({ className, children, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sheet-bar"
+      className={cn(
+        "flex h-(--k-toolbar) shrink-0 items-center justify-between gap-2 border-b ps-3 pe-1",
+        className,
+      )}
+      {...props}
+    >
+      <SheetTitle className="min-w-0 truncate">{children}</SheetTitle>
+      <SheetPrimitive.Close asChild>
+        <Button variant="ghost" size="icon-sm">
+          <XIcon />
+          <span className="sr-only">
+            <Msg id="common.close" />
+          </span>
+        </Button>
+      </SheetPrimitive.Close>
+    </div>
+  )
+}
+
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="sheet-header" className={cn("gap-1.5 p-6 flex flex-col", className)} {...props} />
 }
@@ -107,6 +131,7 @@ function SheetDescription({ className, ...props }: React.ComponentProps<typeof S
 }
 
 export {
+  SheetBar,
   Sheet,
   SheetTrigger,
   SheetClose,

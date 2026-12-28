@@ -6,7 +6,7 @@ addons.setConfig({
   theme: create({
     base: dark ? "dark" : "light",
     brandTitle: "Kaiwen UI",
-    brandUrl: "https://kaiwen-technologies.github.io/kaiwen-ui",
+    brandUrl: "https://ui.kaiwen.com.tr",
     brandImage: "./icon.svg",
     brandTarget: "_self",
   }),

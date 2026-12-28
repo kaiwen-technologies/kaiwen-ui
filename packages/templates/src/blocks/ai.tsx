@@ -273,7 +273,7 @@ export function AgentActivityPanel({
 }) {
   const x = useText()
   return (
-    <div className="grid gap-4 p-3">
+    <div className="grid grid-cols-1 gap-4 p-3">
       <section>
         <Text variant="subheading" as="h2" className="mb-1">
           {x(["Agents", "Ajanlar"])}
@@ -308,7 +308,7 @@ export function ToolExecutionPanel({
 }) {
   const x = useText()
   return (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-1 gap-2">
       {approvals.map((a) => (
         <ApprovalRequest
           key={a.id}

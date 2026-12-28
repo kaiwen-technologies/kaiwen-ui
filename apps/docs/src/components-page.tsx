@@ -20,7 +20,7 @@ import * as React from "react"
 import { catalog, isNative, pathOf } from "./catalog.ts"
 import { Column, NotFound } from "./guides-page.tsx"
 import { Code } from "./markdown.tsx"
-import { OpenFrame, PreviewFrame, ViewportToggle, type Viewport } from "./preview.tsx"
+import { OpenFrame, PreviewFrame } from "./preview.tsx"
 import { href } from "./router.ts"
 
 const platforms: Record<Platform, string> = { web: "Web", desktop: "Desktop", ios: "iOS", android: "Android" }
@@ -137,17 +137,20 @@ const InPage = ({ id, load }: { id: string; load: Variant["load"] }) => (
     </Stage>
   </div>
 )
-function ShowCode({ code, label }: { code: string; label: string }) {
+function ShowCode({ code, label, children }: { code: string; label: string; children?: React.ReactNode }) {
   const x = useText()
   const [open, setOpen] = React.useState(false)
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="border-t">
-      <CollapsibleTrigger asChild>
-        <Button variant="ghost" size="sm" className="text-muted-foreground m-1">
-          <CodeIcon />
-          {x(open ? ["Hide code", "Kodu gizle"] : ["View code", "Kodu göster"])}
-        </Button>
-      </CollapsibleTrigger>
+      <div className="text-muted-foreground flex items-center justify-between p-1">
+        <CollapsibleTrigger asChild>
+          <Button variant="ghost" size="sm">
+            <CodeIcon />
+            {x(open ? ["Hide code", "Kodu gizle"] : ["View code", "Kodu göster"])}
+          </Button>
+        </CollapsibleTrigger>
+        {children}
+      </div>
       <CollapsibleContent className="px-2 pb-2">
         <Code code={code} label={label} />
       </CollapsibleContent>
@@ -158,31 +161,28 @@ function ShowCode({ code, label }: { code: string; label: string }) {
 function Preview({ item }: { item: ManifestItem }) {
   const x = useText()
   const native = isNative(item)
-  const [viewport, setViewport] = React.useState<Viewport>(native ? "mobile" : "desktop")
   const src = native ? item.id.slice(7) : `example/${item.id}`
   const load = examples[item.id]
   if (native ? !item.usage : !load) return null
   const fills = stageOf(item.id) === "fill"
   return (
     <section aria-label={x(["Preview", "Önizleme"])} className="mt-6 rounded-lg border">
-      <div className="bg-toolbar flex h-[calc(var(--k-control-sm)+0.75rem)] items-center justify-end gap-1 rounded-t-lg border-b px-1.5">
-        <ViewportToggle value={viewport} onValueChange={setViewport} native={native} />
-        <OpenFrame src={src} native={native} />
-      </div>
-      {native || fills || viewport !== "desktop" ? (
+      {native || fills ? (
         <PreviewFrame
           src={src}
           native={native}
           title={item.name}
-          viewport={viewport}
+          viewport={native ? "mobile" : "desktop"}
           minWidth={fills ? 1040 : undefined}
-          className={viewport === "desktop" ? "h-[28rem]" : undefined}
+          className={native ? "rounded-t-lg" : "h-[32rem] rounded-t-lg"}
         />
       ) : (
         <InPage id={item.id} load={load!} />
       )}
       {item.usage && (
-        <ShowCode code={item.usage} label={x([`${item.name} example`, `${item.name} örneği`])} />
+        <ShowCode code={item.usage} label={x([`${item.name} example`, `${item.name} örneği`])}>
+          <OpenFrame src={src} native={native} />
+        </ShowCode>
       )}
     </section>
   )

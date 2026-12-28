@@ -9,11 +9,18 @@ import {
   type TranscriptSegment,
   type VoiceOption,
 } from "@kaiwen/ui-core"
-import { CheckIcon, ChevronsUpDownIcon, MicIcon, PlayIcon, SquareIcon } from "lucide-react"
+import { ChevronsUpDownIcon, MicIcon, PlayIcon, SquareIcon } from "lucide-react"
 import * as React from "react"
 import { cn } from "../lib/utils.ts"
 import { Button } from "../ui/button.tsx"
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "../ui/command.tsx"
+import {
+  Command,
+  CommandEmpty,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandGroup,
+} from "../ui/command.tsx"
 import { IconButton } from "../ui/icon-button.tsx"
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover.tsx"
 import { Textarea } from "../ui/textarea.tsx"
@@ -235,32 +242,34 @@ export function VoicePicker({
             <ChevronsUpDownIcon className="text-muted-foreground" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-72 p-0" align="start">
+        <PopoverContent className="w-(--radix-popover-trigger-width) min-w-64 p-0" align="start">
           <Command>
             <CommandInput placeholder={t("voice.search")} />
             <CommandList>
               <CommandEmpty>{t("common.noResults")}</CommandEmpty>
-              {voices.map((v) => (
-                <CommandItem
-                  key={v.id}
-                  value={v.id}
-                  keywords={[v.name, ...(v.labels ?? [])]}
-                  onSelect={() => {
-                    onValueChange?.(v.id)
-                    setOpen(false)
-                  }}
-                >
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate">{v.name}</span>
-                    {(v.description || v.labels) && (
-                      <span className="text-muted-foreground truncate text-xs">
-                        {v.description ?? v.labels?.join(", ")}
-                      </span>
-                    )}
-                  </span>
-                  {v.id === value && <CheckIcon />}
-                </CommandItem>
-              ))}
+              <CommandGroup>
+                {voices.map((v) => (
+                  <CommandItem
+                    key={v.id}
+                    value={v.id}
+                    data-checked={v.id === value}
+                    keywords={[v.name, ...(v.labels ?? [])]}
+                    onSelect={() => {
+                      onValueChange?.(v.id)
+                      setOpen(false)
+                    }}
+                  >
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate">{v.name}</span>
+                      {(v.description || v.labels) && (
+                        <span className="text-muted-foreground truncate text-xs">
+                          {v.description ?? v.labels?.join(", ")}
+                        </span>
+                      )}
+                    </span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
             </CommandList>
           </Command>
         </PopoverContent>

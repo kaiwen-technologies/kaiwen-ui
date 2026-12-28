@@ -6,7 +6,7 @@ import * as React from "react"
 import { isNative, pathOf, templateId, templates } from "./catalog.ts"
 import { Column, NotFound } from "./guides-page.tsx"
 import { Code } from "./markdown.tsx"
-import { OpenFrame, PreviewFrame, ViewportToggle, type Viewport } from "./preview.tsx"
+import { OpenFrame, PreviewFrame } from "./preview.tsx"
 import { href } from "./router.ts"
 
 export function TemplatesPage() {
@@ -66,7 +66,6 @@ export function TemplatePage({ id }: { id: string }) {
   const at = templates.findIndex((t) => templateId(t) === id)
   const item = templates[at]
   const native = !!item && isNative(item)
-  const [viewport, setViewport] = React.useState<Viewport>(native ? "mobile" : "desktop")
   if (!item) return <NotFound />
   const short = id.replace("native/", "")
   const src = native ? short : `page/${id}`
@@ -83,11 +82,7 @@ export function TemplatePage({ id }: { id: string }) {
         description={x([item.description, item.descriptionTr ?? item.description])}
         actions={
           <>
-            {native ? (
-              <Badge variant="outline">iOS, Android</Badge>
-            ) : (
-              <ViewportToggle value={viewport} onValueChange={setViewport} />
-            )}
+            {native && <Badge variant="outline">iOS, Android</Badge>}
             <OpenFrame src={src} native={native} />
           </>
         }
@@ -96,12 +91,9 @@ export function TemplatePage({ id }: { id: string }) {
         src={src}
         native={native}
         title={x([item.name, item.titleTr ?? item.name])}
-        viewport={viewport}
+        viewport={native ? "mobile" : "desktop"}
         minWidth={1120}
-        className={cn(
-          "mt-4 rounded-lg border",
-          viewport === "desktop" && "h-[42rem] max-h-[calc(100dvh-10rem)]",
-        )}
+        className={cn("mt-4 rounded-lg border", !native && "h-[42rem] max-h-[calc(100dvh-10rem)]")}
       />
       <div className="mt-6 grid max-w-3xl gap-2">
         <Text variant="subheading" as="h2">

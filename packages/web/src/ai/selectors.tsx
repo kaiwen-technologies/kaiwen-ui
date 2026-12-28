@@ -1,7 +1,7 @@
 "use client"
 
 import { useT, type SelectorOption } from "@kaiwen/ui-core"
-import { CheckIcon, ChevronsUpDownIcon } from "lucide-react"
+import { ChevronsUpDownIcon } from "lucide-react"
 import * as React from "react"
 import { cn } from "../lib/utils.ts"
 import { Button } from "../ui/button.tsx"
@@ -73,6 +73,7 @@ export function OptionSelector({
                       value={o.id}
                       keywords={[o.name, o.group ?? ""]}
                       disabled={o.disabled}
+                      data-checked={o.id === value}
                       onSelect={() => {
                         onValueChange?.(o.id)
                         setOpen(false)
@@ -84,7 +85,6 @@ export function OptionSelector({
                           <span className="text-muted-foreground truncate text-xs">{o.description}</span>
                         )}
                       </span>
-                      {o.id === value && <CheckIcon />}
                     </CommandItem>
                   ))}
               </CommandGroup>

@@ -70,18 +70,15 @@ import {
 import * as React from "react"
 import { toast } from "sonner"
 import { PreviewFrame, ViewportToggle, type Viewport } from "./preview.tsx"
+import { defaultLibrary, libraryKey, type Library } from "./theme-handover.ts"
 import { scenes } from "./scenes.tsx"
 
 interface Entry {
   id: string
   config: ThemeConfig
 }
-interface Library {
-  active: string
-  themes: Entry[]
-}
-const key = "kaiwen-studio"
-const defaults: Library = { active: "default", themes: [{ id: "default", config: defaultTheme }] }
+const key = libraryKey
+const defaults = defaultLibrary
 
 /** Themes saved in this browser. Anything that no longer validates is dropped. */
 function stored(): Library {

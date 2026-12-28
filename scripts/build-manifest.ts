@@ -683,7 +683,7 @@ const guides = readdirSync("docs/guides")
 const docsOut = JSON.stringify(guides, null, 1) + "\n"
 const docsTarget = "packages/manifest/src/generated/docs.json"
 // llms.txt: an index for agents. The site serves it, and it links to the pages there.
-const site = "https://kaiwen-technologies.github.io/kaiwen-ui"
+const site = "https://ui.kaiwen.com.tr"
 const pageOf = (i: ManifestItem) =>
   i.kind === "template" ? `${site}/templates/${i.id.replace("template/", "")}` : `${site}/components/${i.id}`
 const sections: [string, (i: ManifestItem) => boolean][] = [

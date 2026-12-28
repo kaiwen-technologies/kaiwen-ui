@@ -17,10 +17,7 @@ const labels: Record<Viewport, L> = {
 export function ViewportToggle({
   value,
   onValueChange,
-  native,
 }: {
-  /** Mobile components have no desktop size. */
-  native?: boolean
   value: Viewport
   onValueChange: (v: Viewport) => void
 }) {
@@ -33,11 +30,9 @@ export function ViewportToggle({
       onValueChange={(v) => v && onValueChange(v as Viewport)}
       aria-label={x(["Preview size", "Önizleme boyutu"])}
     >
-      {!native && (
-        <ToggleGroupItem value="desktop" aria-label={x(labels.desktop)}>
-          <MonitorIcon />
-        </ToggleGroupItem>
-      )}
+      <ToggleGroupItem value="desktop" aria-label={x(labels.desktop)}>
+        <MonitorIcon />
+      </ToggleGroupItem>
       <ToggleGroupItem value="tablet" aria-label={x(labels.tablet)}>
         <TabletIcon />
       </ToggleGroupItem>

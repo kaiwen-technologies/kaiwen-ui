@@ -7,13 +7,12 @@ import {
   ResizablePanelGroup,
   Sheet,
   SheetContent,
-  SheetHeader,
-  SheetTitle,
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
   Text,
   useIsMobile,
+  SheetBar,
 } from "@kaiwen/ui"
 import { useT, type PreferenceStorage } from "@kaiwen/ui-core"
 import {
@@ -205,12 +204,13 @@ export function WorkspaceShell({
           <SheetContent
             side={sheet === "secondary" ? "right" : "left"}
             className="w-72 gap-0 p-0"
+            showCloseButton={false}
             aria-describedby={undefined}
           >
-            <SheetHeader className="sr-only">
-              <SheetTitle>{sheet && labels[sheet]}</SheetTitle>
-            </SheetHeader>
-            {sheet === "secondary" ? secondary : primary}
+            <SheetBar>{sheet && labels[sheet]}</SheetBar>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {sheet === "secondary" ? secondary : primary}
+            </div>
           </SheetContent>
         </Sheet>
       )}
@@ -268,6 +268,7 @@ export function FloatingWindowLayout({
 }: Div & { title: Slot; footer?: Slot }) {
   return (
     <WindowFrame
+      data-floating
       className={cn("shadow-floating max-h-full w-full max-w-md rounded-lg border", className)}
       {...props}
     >
@@ -340,11 +341,15 @@ export function SettingsWindowLayout({
       </div>
       {narrow && (
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetContent side="left" className="w-72 overflow-y-auto p-2" aria-describedby={undefined}>
-            <SheetHeader className="sr-only">
-              <SheetTitle>{x(["Settings sections", "Ayar bölümleri"])}</SheetTitle>
-            </SheetHeader>
+          <SheetContent
+            side="left"
+            className="w-72 gap-0 p-0"
+            showCloseButton={false}
+            aria-describedby={undefined}
+          >
+            <SheetBar>{x(["Settings sections", "Ayar bölümleri"])}</SheetBar>
             <div
+              className="min-h-0 flex-1 overflow-y-auto p-2"
               role="presentation"
               onClick={(e) => (e.target as Element).closest("button") && setOpen(false)}
             >
@@ -367,7 +372,7 @@ export function ApplicationShell({
 }: Div & { header: Slot; footer?: Slot }) {
   return (
     <div className={cn("bg-background flex size-full min-h-0 flex-col text-sm", className)} {...props}>
-      <header className="bg-toolbar flex min-h-(--k-toolbar) shrink-0 items-center gap-2 border-b px-3 py-1">
+      <header className="bg-toolbar flex min-h-(--k-toolbar) shrink-0 flex-wrap items-center gap-2 border-b px-3 py-1">
         {header}
       </header>
       <Main className="min-h-0 flex-1 overflow-auto">{children}</Main>
@@ -417,8 +422,14 @@ export function TopNavigationLayout({
       header={
         <>
           <span className="font-medium">{brand}</span>
-          <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]">{navigation}</div>
-          {actions}
+          {/* On a phone the sections get a row of their own. */}
+          <div
+            data-scroll-x
+            className="order-1 min-w-0 basis-full overflow-x-auto [scrollbar-width:none] sm:order-none sm:flex-1 sm:basis-0"
+          >
+            {navigation}
+          </div>
+          <div className="ms-auto flex items-center gap-2">{actions}</div>
         </>
       }
       {...props}
@@ -539,7 +550,7 @@ export function MasterDetailLayout({
       {(!narrow || !showDetail) && (
         <section
           aria-label={listLabel}
-          className="w-full shrink-0 overflow-y-auto md:w-72 md:border-e lg:w-80"
+          className="w-full shrink-0 overflow-x-hidden overflow-y-auto md:w-72 md:border-e lg:w-80"
         >
           {list}
         </section>

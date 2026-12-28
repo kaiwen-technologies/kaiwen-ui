@@ -11,6 +11,7 @@ First public version. Nothing is on npm yet.
 - Tokens, themes, densities and exports for CSS, Tailwind, React Native and TypeScript
 - Web, desktop, audio, AI and React Native components, with blocks, layouts and page templates
 - `KaiwenLogo`, and the parts of a chart from `@kaiwen/ui/chart`
+- `SheetBar`: title and close button in a bar of their own
 - English and Turkish interface text, right-to-left layouts
 - Semantic and action registries, and an optional inspector
 - Source registry in the shadcn format

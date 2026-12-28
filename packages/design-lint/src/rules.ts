@@ -449,6 +449,8 @@ const dialogTitle = elementRule("Dialogs have a title", (o, report) => {
     inside.some(
       (e) =>
         tagName(e.openingElement) === `${m[1]}Title` ||
+        // SheetBar renders the title of its sheet.
+        (m[1] === "Sheet" && tagName(e.openingElement) === "SheetBar") ||
         (/^[A-Z]/.test(tagName(e.openingElement)) &&
           !tagName(e.openingElement).startsWith(m[1]!) &&
           !e.children.length),

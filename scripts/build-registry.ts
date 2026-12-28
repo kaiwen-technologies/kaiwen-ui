@@ -17,7 +17,7 @@ const root = resolve(".").replaceAll("\\", "/")
 const rel = (path: string) => relative(root, path).replaceAll("\\", "/")
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"))
 type Item = Record<string, unknown> & { name: string }
-const home = "https://kaiwen-technologies.github.io/kaiwen-ui"
+const home = "https://ui.kaiwen.com.tr"
 const alias = "@/registry/default"
 
 /** Destination inside the consumer project, relative to its ui, lib, hooks and components folders. */

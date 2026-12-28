@@ -135,6 +135,7 @@ const cases: [RuleName, string[], string[], unknown?][] = [
     [
       "<DialogContent><DialogHeader><DialogTitle>a</DialogTitle></DialogHeader></DialogContent>",
       '<SheetContent aria-label="a"><p /></SheetContent>',
+      "<SheetContent><SheetBar>a</SheetBar><p>b</p></SheetContent>",
       "<DialogContent>{children}</DialogContent>",
     ],
     ["<DialogContent><p>a</p></DialogContent>"],

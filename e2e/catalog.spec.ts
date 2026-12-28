@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
+import { layoutMistakes } from "./layout.ts"
 import { exampleIds, templates, violations, watchErrors } from "./util.ts"
 
-/** Every page and example, in both color schemes: it renders, logs no error, and passes the WCAG A and AA rules including contrast. */
 /** Says what is missing: an example that renders nothing to look at, or a chart or list without its marks. */
 const emptiness = (page: Page) =>
   page
@@ -35,6 +35,7 @@ const emptiness = (page: Page) =>
         return "a tree without rows"
       return ""
     })
+/** Every page and example, in both color schemes: it renders, logs no error, and passes the WCAG A and AA rules including contrast. */
 const web = templates
   .filter((t) => !t.id.startsWith("native/"))
   .map((t) => `page/${t.id.replace("template/", "")}`)
@@ -51,8 +52,10 @@ for (const path of [...web, ...exampleIds.map((id) => `example/${id}`)]) {
     await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" })
     await expect(page.locator("html")).toHaveClass(/dark/)
     expect.soft(await violations(page), "dark").toEqual([])
+    expect.soft(await layoutMistakes(page), "layout").toEqual([])
+    await page.setViewportSize({ width: 375, height: 740 })
+    await expect.poll(() => layoutMistakes(page), { message: "layout on a phone", timeout: 3000 }).toEqual([])
     if (path.startsWith("page/")) {
-      await page.setViewportSize({ width: 375, height: 740 })
       expect
         .soft(await page.evaluate(() => document.documentElement.scrollWidth), "page width on a phone")
         .toBeLessThanOrEqual(375)

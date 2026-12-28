@@ -130,7 +130,7 @@ export const Waveform = ({
 
   return (
     <div className={cn("relative", className)} ref={containerRef} style={{ height: heightStyle }} {...props}>
-      <canvas className="block h-full w-full" onClick={handleClick} ref={canvasRef} />
+      <canvas className="block h-full w-full max-w-full" onClick={handleClick} ref={canvasRef} />
     </div>
   )
 }
@@ -312,7 +312,7 @@ export const ScrollingWaveform = ({
       style={{ height: heightStyle }}
       {...props}
     >
-      <canvas className="block h-full w-full" ref={canvasRef} />
+      <canvas className="block h-full w-full max-w-full" ref={canvasRef} />
     </div>
   )
 }
@@ -1144,7 +1144,7 @@ export const LiveMicrophoneWaveform = ({
       style={{ height: heightStyle }}
       {...props}
     >
-      <canvas className="block h-full w-full" ref={canvasRef} />
+      <canvas className="block h-full w-full max-w-full" ref={canvasRef} />
     </div>
   )
 }
@@ -1447,7 +1447,7 @@ export const RecordingWaveform = ({
       tabIndex={isRecordingComplete && !recording ? 0 : undefined}
       {...props}
     >
-      <canvas className="block h-full w-full" ref={canvasRef} />
+      <canvas className="block h-full w-full max-w-full" ref={canvasRef} />
     </div>
   )
 }

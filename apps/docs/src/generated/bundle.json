@@ -4,9 +4,9 @@
   {
    "kind": "entry",
    "id": "@kaiwen/ui",
-   "raw": 2331606,
-   "min": 1037348,
-   "gzip": 313565
+   "raw": 2332397,
+   "min": 1037783,
+   "gzip": 313636
   },
   {
    "kind": "entry",
@@ -25,9 +25,9 @@
   {
    "kind": "entry",
    "id": "@kaiwen/ui-inspector",
-   "raw": 713148,
-   "min": 302694,
-   "gzip": 97183
+   "raw": 713171,
+   "min": 302713,
+   "gzip": 97191
   },
   {
    "kind": "entry",
@@ -39,30 +39,30 @@
   {
    "kind": "entry",
    "id": "@kaiwen/ui-templates",
-   "raw": 2484964,
-   "min": 1132028,
-   "gzip": 341943
+   "raw": 2487157,
+   "min": 1133281,
+   "gzip": 342180
   },
   {
    "kind": "entry",
    "id": "@kaiwen/ui/ai",
-   "raw": 638401,
-   "min": 284561,
-   "gzip": 90217
+   "raw": 639128,
+   "min": 284990,
+   "gzip": 90317
   },
   {
    "kind": "entry",
    "id": "@kaiwen/ui/audio",
-   "raw": 899211,
-   "min": 374300,
-   "gzip": 119592
+   "raw": 899683,
+   "min": 374684,
+   "gzip": 119693
   },
   {
    "kind": "entry",
    "id": "@kaiwen/ui/chart",
-   "raw": 1558191,
-   "min": 646991,
-   "gzip": 183209
+   "raw": 1558253,
+   "min": 647053,
+   "gzip": 183216
   },
   {
    "kind": "entry",
@@ -137,9 +137,9 @@
    "kind": "layout",
    "id": "activity-bar-layout",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507040,
-   "min": 204521,
-   "gzip": 67140
+   "raw": 507663,
+   "min": 204857,
+   "gzip": 67189
   },
   {
    "kind": "block",
@@ -161,9 +161,9 @@
    "kind": "block",
    "id": "agent-activity-panel",
    "entry": "@kaiwen/ui-templates",
-   "raw": 270996,
-   "min": 114461,
-   "gzip": 36162
+   "raw": 271793,
+   "min": 114899,
+   "gzip": 36259
   },
   {
    "kind": "block",
@@ -177,9 +177,9 @@
    "kind": "component",
    "id": "agent-selector",
    "entry": "@kaiwen/ui/ai",
-   "raw": 496559,
-   "min": 203633,
-   "gzip": 66916
+   "raw": 496501,
+   "min": 203635,
+   "gzip": 66906
   },
   {
    "kind": "component",
@@ -201,9 +201,9 @@
    "kind": "component",
    "id": "agent-tree",
    "entry": "@kaiwen/ui/ai",
-   "raw": 261531,
-   "min": 108520,
-   "gzip": 34494
+   "raw": 262315,
+   "min": 108949,
+   "gzip": 34596
   },
   {
    "kind": "component",
@@ -249,17 +249,17 @@
    "kind": "layout",
    "id": "application-shell",
    "entry": "@kaiwen/ui-templates",
-   "raw": 110290,
-   "min": 31614,
-   "gzip": 9828
+   "raw": 110300,
+   "min": 31624,
+   "gzip": 9832
   },
   {
    "kind": "block",
    "id": "application-sidebar",
    "entry": "@kaiwen/ui-templates",
-   "raw": 500583,
-   "min": 202566,
-   "gzip": 65385
+   "raw": 500597,
+   "min": 202567,
+   "gzip": 65370
   },
   {
    "kind": "utility",
@@ -267,7 +267,7 @@
    "entry": "@kaiwen/ui",
    "raw": 14026,
    "min": 9479,
-   "gzip": 4004
+   "gzip": 4010
   },
   {
    "kind": "component",
@@ -545,17 +545,17 @@
    "kind": "component",
    "id": "chart",
    "entry": "@kaiwen/ui/chart",
-   "raw": 797710,
-   "min": 330150,
-   "gzip": 100531
+   "raw": 797772,
+   "min": 330212,
+   "gzip": 100541
   },
   {
    "kind": "block",
    "id": "chart-panel",
    "entry": "@kaiwen/ui-templates",
-   "raw": 1364722,
-   "min": 577420,
-   "gzip": 168766
+   "raw": 1364784,
+   "min": 577482,
+   "gzip": 168772
   },
   {
    "kind": "block",
@@ -657,9 +657,9 @@
    "kind": "block",
    "id": "collapsible-sidebar",
    "entry": "@kaiwen/ui-templates",
-   "raw": 500689,
-   "min": 202609,
-   "gzip": 65397
+   "raw": 500703,
+   "min": 202610,
+   "gzip": 65381
   },
   {
    "kind": "component",
@@ -689,9 +689,9 @@
    "kind": "layout",
    "id": "compact-utility-window",
    "entry": "@kaiwen/ui-templates",
-   "raw": 209312,
-   "min": 85978,
-   "gzip": 26934
+   "raw": 209341,
+   "min": 85997,
+   "gzip": 26939
   },
   {
    "kind": "utility",
@@ -867,7 +867,7 @@
    "entry": "@kaiwen/ui-templates",
    "raw": 113688,
    "min": 33105,
-   "gzip": 10409
+   "gzip": 10407
   },
   {
    "kind": "component",
@@ -897,9 +897,9 @@
    "kind": "layout",
    "id": "desktop-app-shell",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507036,
-   "min": 204519,
-   "gzip": 67147
+   "raw": 507659,
+   "min": 204855,
+   "gzip": 67196
   },
   {
    "kind": "block",
@@ -977,9 +977,9 @@
    "kind": "layout",
    "id": "documentation-layout",
    "entry": "@kaiwen/ui-templates",
-   "raw": 110971,
-   "min": 32093,
-   "gzip": 9989
+   "raw": 110981,
+   "min": 32103,
+   "gzip": 9993
   },
   {
    "kind": "block",
@@ -1009,17 +1009,17 @@
    "kind": "layout",
    "id": "dual-sidebar-layout",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507067,
-   "min": 204541,
-   "gzip": 67149
+   "raw": 507690,
+   "min": 204877,
+   "gzip": 67198
   },
   {
    "kind": "layout",
    "id": "editor-workspace",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507036,
-   "min": 204519,
-   "gzip": 67143
+   "raw": 507659,
+   "min": 204855,
+   "gzip": 67191
   },
   {
    "kind": "layout",
@@ -1129,9 +1129,9 @@
    "kind": "layout",
    "id": "floating-window-layout",
    "entry": "@kaiwen/ui-templates",
-   "raw": 209164,
-   "min": 85909,
-   "gzip": 26913
+   "raw": 209193,
+   "min": 85928,
+   "gzip": 26918
   },
   {
    "kind": "component",
@@ -1155,7 +1155,7 @@
    "entry": "@kaiwen/ui-templates",
    "raw": 110163,
    "min": 31524,
-   "gzip": 9768
+   "gzip": 9770
   },
   {
    "kind": "utility",
@@ -1249,9 +1249,9 @@
    "kind": "component",
    "id": "inspector",
    "entry": "@kaiwen/ui-inspector",
-   "raw": 712230,
-   "min": 301992,
-   "gzip": 96934
+   "raw": 712253,
+   "min": 302011,
+   "gzip": 96942
   },
   {
    "kind": "component",
@@ -1265,9 +1265,9 @@
    "kind": "layout",
    "id": "inspector-workspace",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507069,
-   "min": 204542,
-   "gzip": 67149
+   "raw": 507692,
+   "min": 204878,
+   "gzip": 67197
   },
   {
    "kind": "utility",
@@ -1305,9 +1305,9 @@
    "kind": "layout",
    "id": "knowledge-workspace",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507042,
-   "min": 204522,
-   "gzip": 67146
+   "raw": 507665,
+   "min": 204858,
+   "gzip": 67194
   },
   {
    "kind": "component",
@@ -1393,9 +1393,9 @@
    "kind": "layout",
    "id": "master-detail-layout",
    "entry": "@kaiwen/ui-templates",
-   "raw": 394313,
-   "min": 156733,
-   "gzip": 51503
+   "raw": 394331,
+   "min": 156751,
+   "gzip": 51509
   },
   {
    "kind": "utility",
@@ -1473,25 +1473,25 @@
    "kind": "block",
    "id": "mobile-header",
    "entry": "@kaiwen/ui-templates",
-   "raw": 480762,
-   "min": 191058,
-   "gzip": 62821
+   "raw": 481466,
+   "min": 191368,
+   "gzip": 62886
   },
   {
    "kind": "block",
    "id": "model-configuration-panel",
    "entry": "@kaiwen/ui-templates",
-   "raw": 582869,
-   "min": 239342,
-   "gzip": 78242
+   "raw": 582811,
+   "min": 239344,
+   "gzip": 78239
   },
   {
    "kind": "component",
    "id": "model-selector",
    "entry": "@kaiwen/ui/ai",
-   "raw": 496611,
-   "min": 203673,
-   "gzip": 66925
+   "raw": 496553,
+   "min": 203675,
+   "gzip": 66915
   },
   {
    "kind": "component",
@@ -1521,9 +1521,9 @@
    "kind": "layout",
    "id": "multi-panel-workspace",
    "entry": "@kaiwen/ui-templates",
-   "raw": 597767,
-   "min": 262211,
-   "gzip": 85860
+   "raw": 598390,
+   "min": 262547,
+   "gzip": 85895
   },
   {
    "kind": "component",
@@ -1577,9 +1577,9 @@
    "kind": "component",
    "id": "option-selector",
    "entry": "@kaiwen/ui/ai",
-   "raw": 496437,
-   "min": 203575,
-   "gzip": 66892
+   "raw": 496379,
+   "min": 203577,
+   "gzip": 66888
   },
   {
    "kind": "component",
@@ -1611,7 +1611,7 @@
    "entry": "@kaiwen/ui-templates",
    "raw": 113347,
    "min": 32879,
-   "gzip": 10336
+   "gzip": 10335
   },
   {
    "kind": "component",
@@ -1755,7 +1755,7 @@
    "entry": "@kaiwen/ui-templates",
    "raw": 215049,
    "min": 89620,
-   "gzip": 27440
+   "gzip": 27438
   },
   {
    "kind": "component",
@@ -1777,9 +1777,9 @@
    "kind": "component",
    "id": "provider-selector",
    "entry": "@kaiwen/ui/ai",
-   "raw": 496568,
-   "min": 203639,
-   "gzip": 66917
+   "raw": 496510,
+   "min": 203641,
+   "gzip": 66908
   },
   {
    "kind": "component",
@@ -1867,7 +1867,7 @@
    "entry": "@kaiwen/ui-templates",
    "raw": 109904,
    "min": 31367,
-   "gzip": 9721
+   "gzip": 9720
   },
   {
    "kind": "component",
@@ -2089,17 +2089,17 @@
    "kind": "layout",
    "id": "settings-window-layout",
    "entry": "@kaiwen/ui-templates",
-   "raw": 486216,
-   "min": 194179,
-   "gzip": 63777
+   "raw": 486899,
+   "min": 194488,
+   "gzip": 63830
   },
   {
    "kind": "component",
    "id": "sheet",
    "entry": "@kaiwen/ui",
-   "raw": 368170,
-   "min": 148815,
-   "gzip": 47911
+   "raw": 368938,
+   "min": 149248,
+   "gzip": 48036
   },
   {
    "kind": "component",
@@ -2145,9 +2145,9 @@
    "kind": "component",
    "id": "sidebar",
    "entry": "@kaiwen/ui",
-   "raw": 501798,
-   "min": 205015,
-   "gzip": 66231
+   "raw": 501812,
+   "min": 205016,
+   "gzip": 66225
   },
   {
    "kind": "layout",
@@ -2155,7 +2155,7 @@
    "entry": "@kaiwen/ui-templates",
    "raw": 223874,
    "min": 92991,
-   "gzip": 29304
+   "gzip": 29305
   },
   {
    "kind": "component",
@@ -2177,9 +2177,9 @@
    "kind": "layout",
    "id": "single-sidebar-layout",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507080,
-   "min": 204553,
-   "gzip": 67158
+   "raw": 507703,
+   "min": 204889,
+   "gzip": 67205
   },
   {
    "kind": "component",
@@ -2259,7 +2259,7 @@
    "entry": "@kaiwen/ui-templates",
    "raw": 110219,
    "min": 31569,
-   "gzip": 9805
+   "gzip": 9806
   },
   {
    "kind": "block",
@@ -2313,9 +2313,9 @@
    "kind": "layout",
    "id": "tabbed-workspace",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507036,
-   "min": 204519,
-   "gzip": 67142
+   "raw": 507659,
+   "min": 204855,
+   "gzip": 67192
   },
   {
    "kind": "component",
@@ -2345,9 +2345,9 @@
    "kind": "layout",
    "id": "terminal-workspace",
    "entry": "@kaiwen/ui-templates",
-   "raw": 507064,
-   "min": 204538,
-   "gzip": 67149
+   "raw": 507687,
+   "min": 204874,
+   "gzip": 67199
   },
   {
    "kind": "component",
@@ -2371,7 +2371,7 @@
    "entry": "@kaiwen/ui",
    "raw": 17566,
    "min": 11403,
-   "gzip": 4841
+   "gzip": 4849
   },
   {
    "kind": "component",
@@ -2379,7 +2379,7 @@
    "entry": "@kaiwen/ui",
    "raw": 14120,
    "min": 9538,
-   "gzip": 4051
+   "gzip": 4058
   },
   {
    "kind": "block",
@@ -2433,9 +2433,9 @@
    "kind": "block",
    "id": "tool-execution-panel",
    "entry": "@kaiwen/ui-templates",
-   "raw": 268297,
-   "min": 112692,
-   "gzip": 35814
+   "raw": 268309,
+   "min": 112704,
+   "gzip": 35821
   },
   {
    "kind": "component",
@@ -2465,9 +2465,9 @@
    "kind": "layout",
    "id": "top-navigation-layout",
    "entry": "@kaiwen/ui-templates",
-   "raw": 110762,
-   "min": 31852,
-   "gzip": 9905
+   "raw": 111006,
+   "min": 31992,
+   "gzip": 9959
   },
   {
    "kind": "component",
@@ -2507,7 +2507,7 @@
    "entry": "@kaiwen/ui-templates",
    "raw": 110412,
    "min": 31656,
-   "gzip": 9834
+   "gzip": 9835
   },
   {
    "kind": "component",
@@ -2801,17 +2801,17 @@
    "kind": "component",
    "id": "voice-picker",
    "entry": "@kaiwen/ui/audio",
-   "raw": 528441,
-   "min": 216661,
-   "gzip": 71106
+   "raw": 528914,
+   "min": 217046,
+   "gzip": 71186
   },
   {
    "kind": "block",
    "id": "voice-selection-panel",
    "entry": "@kaiwen/ui-templates",
-   "raw": 541923,
-   "min": 222896,
-   "gzip": 73125
+   "raw": 542396,
+   "min": 223281,
+   "gzip": 73194
   },
   {
    "kind": "component",
@@ -2913,9 +2913,9 @@
    "kind": "layout",
    "id": "workspace-shell",
    "entry": "@kaiwen/ui-templates",
-   "raw": 506957,
-   "min": 204494,
-   "gzip": 67128
+   "raw": 507580,
+   "min": 204830,
+   "gzip": 67176
   },
   {
    "kind": "component",

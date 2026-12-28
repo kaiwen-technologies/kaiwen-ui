@@ -437,7 +437,7 @@ export const FullscreenWorkspaceExample = () => (
     }
   >
     <div className="grid h-full place-items-center">
-      <div className="grid grid-cols-3 gap-6 text-sm">
+      <div className="flex flex-col gap-6 text-sm sm:flex-row">
         {["Capture", "Review", "Publish"].map((s) => (
           <div key={s} className="bg-surface flex h-20 w-32 items-center justify-center rounded-md border">
             {s}
@@ -521,14 +521,14 @@ export function MasterDetailLayoutExample() {
       showDetail={value !== undefined}
       onBack={() => setValue(undefined)}
       list={
-        <div className="grid gap-0.5 p-2">
+        <div className="flex flex-col gap-0.5 p-2">
           {messages.map((m) => (
             <button
               key={m.id}
               type="button"
               aria-current={m === open || undefined}
               onClick={() => setValue(m.id)}
-              className="hover:bg-surface-hover aria-[current]:bg-surface-selected focus-visible:ring-ring rounded-md px-2.5 py-2 text-start text-sm outline-none focus-visible:ring-2"
+              className="hover:bg-surface-hover aria-[current]:bg-surface-selected focus-visible:ring-ring min-w-0 rounded-md px-2.5 py-2 text-start text-sm outline-none focus-visible:ring-2"
             >
               <span className="block font-medium">{m.title}</span>
               <span className="text-muted-foreground block truncate text-xs">

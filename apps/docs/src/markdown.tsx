@@ -14,17 +14,17 @@ export function Code({ code, language = "tsx", label }: { code: string; language
   const x = useText()
   const plain = <code>{code}</code>
   return (
-    <div dir="ltr" className="bg-surface-recessed relative rounded-lg border">
+    <div dir="ltr" className="bg-surface-recessed flex items-start rounded-lg border">
       <pre
         tabIndex={0}
         aria-label={label ?? x(["Code", "Kod"])}
-        className="focus-visible:ring-ring max-h-[32rem] overflow-auto rounded-lg p-3 pe-10 font-mono text-xs leading-5 outline-none focus-visible:ring-2"
+        className="focus-visible:ring-ring max-h-[32rem] min-w-0 flex-1 overflow-auto rounded-lg p-3 font-mono text-xs leading-5 outline-none focus-visible:ring-2"
       >
         <React.Suspense fallback={plain}>
           <Highlight code={code} language={language} />
         </React.Suspense>
       </pre>
-      <CopyButton value={code} className="absolute end-1.5 top-1.5" />
+      <CopyButton value={code} className="m-1.5 shrink-0" />
     </div>
   )
 }

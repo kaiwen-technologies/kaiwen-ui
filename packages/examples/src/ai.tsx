@@ -39,9 +39,21 @@ const agents: AgentNode[] = [
     id: "lead",
     name: "Lead",
     status: "running",
+    detail: "Release 2.4",
     children: [
-      { id: "tests", name: "Test writer", status: "success" },
-      { id: "docs", name: "Docs", status: "waiting", detail: "Waiting for approval" },
+      {
+        id: "research",
+        name: "Researcher",
+        status: "success",
+        detail: "Read 14 files",
+        children: [
+          { id: "docs-search", name: "Docs search", status: "success", detail: "6 results" },
+          { id: "code-search", name: "Code search", status: "success", detail: "31 matches" },
+        ],
+      },
+      { id: "tests", name: "Test writer", status: "running", detail: "Step 3 of 5" },
+      { id: "docs", name: "Docs", status: "waiting", detail: "Wants to edit README.md" },
+      { id: "deploy", name: "Deploy", status: "pending", detail: "After the tests" },
     ],
   },
 ]
@@ -54,7 +66,7 @@ const events = [
 export const AgentActivityExample = () => <AgentActivity events={events} limit={5} />
 export const AgentTimelineExample = () => <AgentTimeline events={events} />
 export const AgentTreeExample = () => {
-  const [selected, setSelected] = React.useState("lead")
+  const [selected, setSelected] = React.useState("tests")
   return <AgentTree agents={agents} selected={selected} onSelect={setSelected} />
 }
 export const MultiAgentStatusExample = () => <MultiAgentStatus agents={agents} />

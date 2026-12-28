@@ -93,7 +93,7 @@ export function Inspector({
     >
       <Tabs defaultValue={defaultTab ?? tabs[0]} className="min-h-0 flex-1 gap-0">
         <div className="flex min-h-(--k-toolbar) items-center gap-1 border-b px-1.5">
-          <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]">
+          <div data-scroll-x className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]">
             <TabsList variant="line">
               {tabs.map((tab) => (
                 <TabsTrigger key={tab} value={tab}>

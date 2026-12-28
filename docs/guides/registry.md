@@ -12,7 +12,7 @@ Every component, block, layout and page is also available as source through the 
 ```json
 {
   "registries": {
-    "@kaiwen": "https://kaiwen-technologies.github.io/kaiwen-ui/r/{name}.json"
+    "@kaiwen": "https://ui.kaiwen.com.tr/r/{name}.json"
   }
 }
 ```

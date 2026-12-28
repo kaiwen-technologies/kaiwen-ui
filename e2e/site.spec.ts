@@ -1,11 +1,14 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator } from "@playwright/test"
+import { layoutMistakes } from "./layout.ts"
 import { items, violations, watchErrors } from "./util.ts"
 
 test("every documentation page opens without errors", async ({ page }) => {
   const errors = watchErrors(page)
-  await page.goto("/")
+  await page.goto("/components")
   await expect(page.locator("main h1")).toBeVisible()
-  const links = await page.locator("nav a").evaluateAll((all) => all.map((a) => a.getAttribute("href")!))
+  const links = await page
+    .locator("aside nav a")
+    .evaluateAll((all) => all.map((a) => a.getAttribute("href")!))
   expect(links.length).toBeGreaterThan(20)
   for (const link of links) {
     // The Studio uses the whole window and keeps the navigation behind its button.
@@ -81,7 +84,7 @@ test("theme, density and language apply and are remembered", async ({ page }) =>
   await expect(page.getByRole("heading", { name: "Kurulum" })).toBeVisible()
 })
 test("right-to-left mirrors the page", async ({ page }) => {
-  await page.goto("/")
+  await page.goto("/components")
   await page.getByRole("button", { name: "Display settings" }).click()
   await page.getByRole("menuitemradio", { name: "العربية" }).click()
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
@@ -102,14 +105,40 @@ test("skip link and phone navigation", async ({ page }) => {
   await expect(page).toHaveURL(/\/templates$/)
   await expect(page.getByRole("dialog")).toHaveCount(0)
 })
-test("template preview changes size and follows the theme", async ({ page }) => {
+test("a template preview follows the theme", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" })
   await page.goto("/templates/admin-dashboard")
-  await page.getByRole("radio", { name: "Phone width" }).click()
-  await expect(page.locator("iframe")).toHaveCSS("width", "390px")
   await page.getByRole("button", { name: "Display settings" }).click()
   await page.getByRole("menuitemradio", { name: "Dark" }).click()
   await expect(page.frameLocator("iframe").locator("html")).toHaveClass(/dark/)
+})
+test("the Studio shows a page at phone width", async ({ page }) => {
+  await page.goto("/studio")
+  await page.getByRole("radio", { name: "Phone width" }).click()
+  await expect(page.locator("iframe").first()).toHaveCSS("width", "390px")
+})
+test("web components have a web preview and mobile components a phone", async ({ page }) => {
+  await page.goto("/components/button")
+  const preview = page.getByRole("region", { name: "Preview" })
+  await expect(preview.getByRole("button", { name: "Save changes" })).toBeVisible()
+  await expect(preview.getByRole("radio", { name: /width/ })).toHaveCount(0)
+  await page.goto("/components/native/button")
+  await expect(preview.locator("[data-slot=device-frame]")).toHaveCount(1)
+})
+test("the home page showcase takes a color and hands it to the Studio", async ({ page }) => {
+  await page.goto("/")
+  const button = page.getByRole("button", { name: "Create project" })
+  const color = (l: Locator) => l.evaluate((e) => getComputedStyle(e).backgroundColor)
+  const outside = page.getByRole("link", { name: "Get started" })
+  const before = [await color(button), await color(outside)]
+  await page.getByRole("radio", { name: "Green" }).click()
+  // The showcase changes, the page around it does not.
+  await expect.poll(() => color(button)).not.toBe(before[0])
+  expect(await color(outside)).toBe(before[1])
+  expect(await layoutMistakes(page)).toEqual([])
+  await page.getByRole("button", { name: "Continue in Theme Studio" }).click()
+  await expect(page).toHaveURL(/\/studio$/)
+  await expect(page.getByRole("button", { name: /From the home page/ })).toBeVisible()
 })
 test("overlays trap and return focus", async ({ page }) => {
   await page.goto("/frame/example/dialog")
@@ -151,10 +180,22 @@ test("popups of an example are not cut off by its box", async ({ page }) => {
   await preview.getByRole("link", { name: /Sync/ }).click({ trial: true })
 })
 test("a phone preview is as tall as its content", async ({ page }) => {
-  await page.goto("/components/alert")
-  const preview = page.getByRole("region", { name: "Preview" })
-  await preview.getByRole("radio").last().click()
+  await page.goto("/components/native/alert")
   await expect
-    .poll(async () => (await preview.locator("[data-slot=device-frame]").boundingBox())?.height ?? 1000)
-    .toBeLessThan(420)
+    .poll(async () => (await page.locator("[data-slot=device-frame]").boundingBox())?.height ?? 1000)
+    .toBeLessThan(500)
 })
+for (const [path, width, open] of [
+  ["example/voice-picker", 900, "[role=combobox]"],
+  ["example/model-selector", 900, "[role=combobox]"],
+  ["page/notes-workspace", 600, "button[aria-label=Sidebar]"],
+  ["example/settings-window-layout", 390, "button[aria-label='Settings sections']"],
+] as const)
+  test(`an opened list or panel is laid out well: ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.setViewportSize({ width, height: 760 })
+    await page.goto(`/frame/${path}`)
+    await page.locator(open).first().click()
+    await expect(page.locator("[role=dialog], [role=listbox]").first()).toBeVisible()
+    await expect.poll(() => layoutMistakes(page), { timeout: 3000 }).toEqual([])
+  })

@@ -1,12 +1,11 @@
-import { KaiwenLogo, Text } from "@kaiwen/ui"
+import { Text } from "@kaiwen/ui"
 import { useText } from "@kaiwen/ui-core"
 import { foundations } from "@kaiwen/ui-examples"
-import { manifest, upstreamCoverage } from "@kaiwen/ui-manifest"
+import { manifest } from "@kaiwen/ui-manifest"
 import { PageHeader } from "@kaiwen/ui-templates"
 import * as React from "react"
-import { guides, pathOf, templates } from "./catalog.ts"
-import { Code, headings, Markdown, slug } from "./markdown.tsx"
-import { PreviewFrame } from "./preview.tsx"
+import { guides, pathOf } from "./catalog.ts"
+import { headings, Markdown, slug } from "./markdown.tsx"
 import { href } from "./router.ts"
 
 export const Column = ({ children, toc }: { children: React.ReactNode; toc?: string[] }) => {
@@ -72,85 +71,6 @@ export function FoundationPage({ id }: { id: string }) {
       <div className="mt-6">
         <f.Component />
       </div>
-    </Column>
-  )
-}
-const count = (kind: string, native = false) =>
-  manifest.items.filter((i) => i.kind === kind && i.id.startsWith("native/") === native).length
-
-export function HomePage() {
-  const x = useText()
-  const rows: [string, number, string][] = [
-    [x(["Web and desktop components", "Web ve masaüstü bileşenleri"]), count("component"), "/components"],
-    [x(["Mobile components", "Mobil bileşenler"]), count("component", true), "/components"],
-    [x(["Blocks", "Bloklar"]), count("block"), "/components"],
-    [x(["Layouts", "Yerleşimler"]), count("layout") + count("layout", true), "/components"],
-    [x(["Page templates", "Sayfa şablonları"]), templates.length, "/templates"],
-  ]
-  return (
-    <Column>
-      <KaiwenLogo aria-hidden className="mb-4 h-10" />
-      <Text variant="heading" as="h1" className="text-2xl">
-        Kaiwen UI
-      </Text>
-      <p className="text-md text-muted-foreground mt-2 max-w-[60ch] leading-(--k-leading-content)">
-        {x([
-          "A compact, neutral design system for web, desktop and mobile apps. Every page of this site is built with it.",
-          "Web, masaüstü ve mobil uygulamalar için yoğun ve sade bir tasarım sistemi. Bu sitenin her sayfası onunla yapıldı.",
-        ])}
-      </p>
-      <div className="mt-6 max-w-xl">
-        <Code
-          language="bash"
-          label={x(["Install command", "Kurulum komutu"])}
-          code="npx @kaiwen/ui-cli create my-app --platform web --starter minimal"
-        />
-      </div>
-      <p className="text-muted-foreground mt-2 max-w-xl text-xs">
-        {x([
-          "Not on npm yet. Until the first release, build the packages from the repository.",
-          "Henüz npm'de değil. İlk sürüme kadar paketleri depodan derleyin.",
-        ])}{" "}
-        <a className="text-brand underline underline-offset-4" href={href("/docs/getting-started")}>
-          {x(["Getting started", "Başlangıç"])}
-        </a>
-      </p>
-      <PreviewFrame
-        src="page/notes-workspace"
-        title={x(["Notes workspace", "Not çalışma alanı"])}
-        minWidth={1120}
-        className="mt-8 h-[34rem] rounded-lg border"
-      />
-      <ul className="mt-8 divide-y border-y">
-        {rows.map(([label, n, to]) => (
-          <li key={label}>
-            <a
-              href={href(to)}
-              className="hover:bg-surface-hover focus-visible:ring-ring flex h-(--k-table-row) items-center justify-between px-2 outline-none focus-visible:ring-2"
-            >
-              {label}
-              <span className="text-muted-foreground tabular-nums">{n}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <Text variant="subheading" as="h2" className="mt-8">
-        {x(["Upstream coverage", "Kaynak kütüphane kapsamı"])}
-      </Text>
-      <ul className="mt-2 divide-y border-y">
-        {upstreamCoverage().map((c) => (
-          <li key={c.source} className="flex h-(--k-table-row) items-center justify-between px-2">
-            <span>
-              {{ shadcn: "shadcn/ui", elevenlabs: "ElevenLabs UI", rnr: "React Native Reusables" }[
-                c.source
-              ] ?? c.source}
-            </span>
-            <span className="text-muted-foreground tabular-nums">
-              {c.total - c.excluded} / {c.total}
-            </span>
-          </li>
-        ))}
-      </ul>
     </Column>
   )
 }

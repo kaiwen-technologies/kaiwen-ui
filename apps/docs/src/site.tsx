@@ -3,10 +3,11 @@ import { LocaleProvider } from "@kaiwen/ui-core"
 import { browserStorage, ThemeProvider } from "@kaiwen/ui/theme"
 import * as React from "react"
 import { ComponentPage, ComponentsPage } from "./components-page.tsx"
-import { ApiPage, FoundationPage, GuidePage, HomePage, NotFound } from "./guides-page.tsx"
+import { ApiPage, FoundationPage, GuidePage, NotFound } from "./guides-page.tsx"
 import { Shell } from "./shell.tsx"
 import { TemplatePage, TemplatesPage } from "./templates-page.tsx"
 
+const HomePage = React.lazy(() => import("./home.tsx").then((m) => ({ default: m.HomePage })))
 const Studio = React.lazy(() => import("./studio.tsx").then((m) => ({ default: m.Studio })))
 const Lab = React.lazy(() => import("./lab.tsx").then((m) => ({ default: m.Lab })))
 
