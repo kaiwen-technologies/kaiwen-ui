@@ -1,6 +1,6 @@
 {
   "name": "kaiwen-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Command line of Kaiwen UI: create projects, find components and check designs.",
   "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@kaiwen-ui/manifest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The catalog of Kaiwen UI as data: components, props, examples and guides.",
   "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",

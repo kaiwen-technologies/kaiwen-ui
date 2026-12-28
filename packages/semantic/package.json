@@ -1,6 +1,6 @@
 {
   "name": "@kaiwen-ui/semantic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional semantic application tree, runtime tree and action registry.",
   "homepage": "https://ui.kaiwen.com.tr",
   "license": "MIT",
